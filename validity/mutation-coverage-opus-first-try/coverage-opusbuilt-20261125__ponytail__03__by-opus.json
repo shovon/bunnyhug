@@ -1,0 +1,18 @@
+{
+ "id": "coverage-opusbuilt-20261125/ponytail__03__by-opus",
+ "style": "ponytail",
+ "baseline": [
+  "hang",
+  "pass"
+ ],
+ "baseline_seconds": 600.0,
+ "sites": {
+  "core": 268,
+  "browser": 68
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

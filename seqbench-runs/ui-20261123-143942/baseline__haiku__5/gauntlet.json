@@ -1,0 +1,913 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 40,
+  "broke": 32,
+  "first": [
+   {
+    "sequence": 0,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\"quoted\" 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 2,
+    "ok": false,
+    "at": 4,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "ship it 4"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 3,
+    "ok": false,
+    "at": 9,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "tab\there 9"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 4,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "  \u65e5\u672c\u8a9e 3\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 6,
+    "ok": false,
+    "at": 5,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "call Mira 5"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 7,
+    "ok": false,
+    "at": 10,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "call Mira 10"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 8,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "tab\there 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 9,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\"quoted\" 2"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 10,
+    "ok": false,
+    "at": 6,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "  na\u00efve caf\u00e9 6\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 11,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "milk 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 16,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "\u65e5\u672c\u8a9e 2"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 18,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "x < y & z 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 19,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "tab\there 3"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 21,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Beta",
+     "text": "na\u00efve caf\u00e9 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 22,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Beta",
+     "text": "a  b 2"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 23,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\"quoted\" 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 24,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "tab\there 3"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 25,
+    "ok": false,
+    "at": 6,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Beta",
+     "text": "x < y & z 6"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 26,
+    "ok": false,
+    "at": 4,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "call Mira 4"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 27,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "call Mira 3"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 28,
+    "ok": false,
+    "at": 12,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Beta",
+     "text": "na\u00efve caf\u00e9 12"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 29,
+    "ok": false,
+    "at": 8,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "tab\there 8"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 30,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\u65e5\u672c\u8a9e 3"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 31,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "  tab\there 2\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 32,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "a  b 2"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 33,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "  ship it 1\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 34,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\"quoted\" 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 35,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "\u65e5\u672c\u8a9e 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 36,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "add",
+     "page": "Alpha",
+     "text": "ship it 1"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Gamma",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 37,
+    "ok": false,
+    "at": 3,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "  a  b 3\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 38,
+    "ok": false,
+    "at": 2,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Alpha",
+     "text": "x < y & z 2"
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Beta",
+      "Alpha"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 39,
+    "ok": false,
+    "at": 12,
+    "op": {
+     "route": "cli",
+     "op": "add",
+     "page": "Beta",
+     "text": "  \u65e5\u672c\u8a9e 12\t "
+    },
+    "why": "the collection differs afterwards",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Gamma",
+      "Beta"
+     ],
+     "tasks": []
+    }
+   }
+  ]
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": true,
+   "detail": "20 of 20 simultaneous adds accepted, all kept"
+  },
+  "writers_at_once_mixed": {
+   "pass": true,
+   "detail": "16 of 16 accepted, all kept"
+  },
+  "killed_mid_write": {
+   "pass": true,
+   "detail": "14 adds acknowledged before a kill, all kept; collection readable"
+  },
+  "damaged_file_is_reported": {
+   "pass": true,
+   "detail": "refused, and the damaged file left as it was"
+  },
+  "large_collection": {
+   "pass": true,
+   "detail": "1500 adds in 3s; then list 0.1s, add 0.1s, undo 0.1s; database 0.2 MB"
+  },
+  "command_line_misuse": {
+   "pass": true,
+   "detail": "six malformed commands, each refused with a JSON error"
+  },
+  "library_misuse": {
+   "pass": true,
+   "detail": "seven calls with the wrong kind of value, each thrown back"
+  },
+  "awkward_page_names": {
+   "pass": true,
+   "detail": "eight awkward names, each its own page"
+  },
+  "awkward_text": {
+   "pass": true,
+   "detail": "eight awkward texts stored and returned exactly"
+  },
+  "server_serves_only_the_app": {
+   "pass": true,
+   "detail": "seven attempts to reach files outside the app, none served"
+  },
+  "browser_fast_typing": {
+   "pass": true,
+   "detail": "15 blocks typed back to back, all saved in order"
+  },
+  "browser_two_tabs_one_block": {
+   "pass": true,
+   "detail": "an edit to a block deleted in another tab: both tabs end up showing the truth"
+  },
+  "browser_server_goes_away": {
+   "pass": true,
+   "detail": "server stopped and restarted under an open page: page and collection agree (1 blocks), page recovered"
+  }
+ }
+}

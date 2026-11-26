@@ -1,0 +1,2273 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 40,
+  "broke": 34,
+  "first": [
+   {
+    "sequence": 0,
+    "ok": false,
+    "at": 19,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "\u65e5\u672c\u8a9e 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 17",
+      1,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 17",
+      1,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\u65e5\u672c\u8a9e 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 17",
+      1,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 1,
+    "ok": false,
+    "at": 20,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "BETA",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "\"quoted\" 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 10",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 18",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 10",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 18",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 2,
+    "ok": false,
+    "at": 11,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Beta",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "tab\there 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "tab\there 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 3,
+    "ok": false,
+    "at": 38,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 4
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "ship it 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 18",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 21",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 27",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 29",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 29",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 29",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "ship it 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 18",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 21",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 27",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 29",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 29",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 4,
+    "ok": false,
+    "at": 41,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "call Mira 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 21",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 35",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "call Mira 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 21",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 35",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 5,
+    "ok": false,
+    "at": 27,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "ALPHA",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "\u65e5\u672c\u8a9e 25",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 25",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\u65e5\u672c\u8a9e 25",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 6,
+    "ok": false,
+    "at": 38,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Alpha",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "call Mira 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 26",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 31",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 34",
+      1,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "call Mira 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 26",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 31",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 34",
+      1,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 7,
+    "ok": false,
+    "at": 15,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "beta",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "na\u00efve caf\u00e9 7",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 9",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "na\u00efve caf\u00e9 7",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 9",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 8,
+    "ok": false,
+    "at": 27,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "\u65e5\u672c\u8a9e 0",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 14",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 4",
+      0,
+      true,
+      false
+     ],
+     [
+      "milk 4",
+      0,
+      true,
+      false
+     ],
+     [
+      "x < y & z 12",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 26",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\u65e5\u672c\u8a9e 0",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 14",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 4",
+      0,
+      true,
+      false
+     ],
+     [
+      "x < y & z 12",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 26",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 9,
+    "ok": false,
+    "at": 8,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Alpha ",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "\"quoted\" 2",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 7",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 7",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 2",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 7",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 10,
+    "ok": false,
+    "at": 29,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "beta",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "\"quoted\" 24",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 24",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 24",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 11,
+    "ok": false,
+    "at": 5,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "alpha",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "milk 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 4",
+      1,
+      false,
+      false
+     ],
+     [
+      "tab\there 4",
+      1,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "milk 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 4",
+      1,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 12,
+    "ok": false,
+    "at": 8,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "gamma",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "\u65e5\u672c\u8a9e 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 7",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\u65e5\u672c\u8a9e 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 7",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 13,
+    "ok": false,
+    "at": 41,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Beta",
+     "index": 7
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "\u65e5\u672c\u8a9e 19",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 24",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 25",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 26",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 28",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 36",
+      1,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 32",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 33",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 40",
+      1,
+      false,
+      false
+     ],
+     [
+      "tab\there 33",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 40",
+      1,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\u65e5\u672c\u8a9e 19",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 24",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 25",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 26",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 28",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 36",
+      1,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 32",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 33",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 40",
+      1,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 14,
+    "ok": false,
+    "at": 36,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "x < y & z 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 28",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 28",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 15,
+    "ok": false,
+    "at": 20,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Gamma ",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "call Mira 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 8",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 8",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 15",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "call Mira 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 8",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 15",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 16,
+    "ok": false,
+    "at": 25,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 4
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "ship it 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 3",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 6",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 1",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "ship it 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 3",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 6",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 1",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 18,
+    "ok": false,
+    "at": 18,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Beta",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "tab\there 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "tab\there 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 19,
+    "ok": false,
+    "at": 4,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Gamma ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "milk 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 2",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "milk 2",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 20,
+    "ok": false,
+    "at": 1,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Alpha ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "x < y & z 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 0",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 0",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 21,
+    "ok": false,
+    "at": 24,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Alpha ",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "x < y & z 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 9",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 9",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 22,
+    "ok": false,
+    "at": 25,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "x < y & z 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 9",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 9",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 24,
+    "ok": false,
+    "at": 21,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "call Mira 7",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 7",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "call Mira 7",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 25,
+    "ok": false,
+    "at": 17,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Gamma ",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "ship it 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 5",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "ship it 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 5",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 26,
+    "ok": false,
+    "at": 33,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "GAMMA",
+     "index": 3
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "na\u00efve caf\u00e9 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 32",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 28",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 28",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "na\u00efve caf\u00e9 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 32",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 28",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 30,
+    "ok": false,
+    "at": 27,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "a  b 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 11",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 22",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "a  b 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 11",
+      0,
+      true,
+      false
+     ],
+     [
+      "tab\there 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 22",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 32,
+    "ok": false,
+    "at": 16,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "x < y & z 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 33,
+    "ok": false,
+    "at": 8,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Alpha",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "ship it 1",
+      0,
+      true,
+      true
+     ],
+     [
+      "ship it 1",
+      0,
+      true,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "ship it 1",
+      0,
+      true,
+      true
+     ]
+    ]
+   },
+   {
+    "sequence": 34,
+    "ok": false,
+    "at": 8,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "gamma",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "tab\there 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "tab\there 0",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 35,
+    "ok": false,
+    "at": 28,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Alpha ",
+     "index": 1
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "\"quoted\" 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 10",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 10",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 10",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 36,
+    "ok": false,
+    "at": 20,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 0
+    },
+    "why": "refused an operation that should work",
+    "page": "Beta",
+    "expected": [
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 11",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 11",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 37,
+    "ok": false,
+    "at": 31,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "gamma",
+     "index": 6
+    },
+    "why": "refused an operation that should work",
+    "page": "Gamma",
+    "expected": [
+     [
+      "ship it 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 27",
+      1,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 23",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 23",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "ship it 4",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 6",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 27",
+      1,
+      false,
+      false
+     ],
+     [
+      "tab\there 5",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "tab\there 23",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 38,
+    "ok": false,
+    "at": 22,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "Alpha",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "a  b 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 15",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "a  b 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "call Mira 13",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 15",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 39,
+    "ok": false,
+    "at": 39,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Alpha ",
+     "index": 2
+    },
+    "why": "refused an operation that should work",
+    "page": "Alpha",
+    "expected": [
+     [
+      "a  b 22",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 33",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 37",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "a  b 22",
+      0,
+      false,
+      false
+     ],
+     [
+      "milk 9",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 15",
+      0,
+      false,
+      false
+     ],
+     [
+      "x < y & z 33",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 37",
+      0,
+      false,
+      false
+     ]
+    ]
+   }
+  ]
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": true,
+   "detail": "20 of 20 simultaneous adds accepted, all kept"
+  },
+  "writers_at_once_mixed": {
+   "pass": true,
+   "detail": "16 of 16 accepted, all kept"
+  },
+  "killed_mid_write": {
+   "pass": true,
+   "detail": "12 adds acknowledged before a kill, all kept; collection readable"
+  },
+  "damaged_file_is_reported": {
+   "pass": true,
+   "detail": "refused, and the damaged file left as it was"
+  },
+  "large_collection": {
+   "pass": true,
+   "detail": "1500 adds in 4s; then list 0.1s, add 0.1s, undo 0.1s; database 0.8 MB"
+  },
+  "command_line_misuse": {
+   "pass": true,
+   "detail": "six malformed commands, each refused with a JSON error"
+  },
+  "library_misuse": {
+   "pass": true,
+   "detail": "seven calls with the wrong kind of value, each thrown back"
+  },
+  "awkward_page_names": {
+   "pass": true,
+   "detail": "eight awkward names, each its own page"
+  },
+  "awkward_text": {
+   "pass": true,
+   "detail": "eight awkward texts stored and returned exactly"
+  },
+  "server_serves_only_the_app": {
+   "pass": true,
+   "detail": "seven attempts to reach files outside the app, none served"
+  },
+  "browser_fast_typing": {
+   "pass": true,
+   "detail": "15 blocks typed back to back, all saved in order"
+  },
+  "browser_two_tabs_one_block": {
+   "pass": true,
+   "detail": "an edit to a block deleted in another tab: both tabs end up showing the truth"
+  },
+  "browser_server_goes_away": {
+   "pass": true,
+   "detail": "server stopped and restarted under an open page: page and collection agree (1 blocks), page recovered"
+  }
+ }
+}

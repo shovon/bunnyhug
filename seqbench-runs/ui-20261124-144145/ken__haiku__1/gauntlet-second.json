@@ -1,0 +1,14 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "awkward_page_names": {
+   "pass": false,
+   "detail": "adding to the page \"__proto__\" failed"
+  }
+ }
+}

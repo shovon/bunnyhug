@@ -1,0 +1,18 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "command_line_misuse": {
+   "pass": false,
+   "detail": "`add Inbox x --parent` should fail with one line of JSON, got exit 0: {\"id\":\"2\"}"
+  },
+  "awkward_page_names": {
+   "pass": false,
+   "detail": "adding to the page \"constructor\" failed"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ui-20261123-124603/baseline__haiku__5",
+ "built_by": "baseline",
+ "n": 5,
+ "ticket": "blank-in-browser",
+ "cost": 0.02008916,
+ "seconds": 64.60972809791565,
+ "out_tokens": 10706,
+ "denials": 1,
+ "session_error": false,
+ "turns": 19,
+ "tokens_read": 531019,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 25,
+ "src_deleted": 5,
+ "src_touched": 3,
+ "test_added": 100,
+ "test_deleted": 0
+}

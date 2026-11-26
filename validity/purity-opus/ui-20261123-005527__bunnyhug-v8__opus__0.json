@@ -1,0 +1,114 @@
+{
+ "id": "ui-20261123-005527/bunnyhug-v8__opus__0",
+ "style": "bunnyhug",
+ "files": {
+  "lib.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/lib/http.node.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/lib/sqlite-cell.node.ts": {
+   "sites": 3,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/PageScreen.tsx": {
+   "sites": 45,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/api.node.ts": {
+   "sites": 21,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/cli.node.ts": {
+   "sites": 14,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/lib.node.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/rules.ts": {
+   "sites": 130,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/TasksScreen.tsx": {
+   "sites": 19,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/api.node.ts": {
+   "sites": 11,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/rules.ts": {
+   "sites": 9,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/UndoButton.tsx": {
+   "sites": 24,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/undo/api.node.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/cli.node.ts": {
+   "sites": 5,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/rules.ts": {
+   "sites": 39,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/store.node.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  }
+ }
+}

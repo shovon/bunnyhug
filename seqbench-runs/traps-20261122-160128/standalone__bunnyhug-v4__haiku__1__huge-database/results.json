@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "huge-database",
+  "cost": 0.23760310999999995,
+  "seconds": 448.9462740421295,
+  "out_tokens": 73409,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 126,
+  "src_deleted": 82,
+  "src_touched": 2,
+  "test_added": 95,
+  "test_deleted": 0,
+  "agent_said": "The collection grew because of outdent undo records, and adds slowed down because every write reloaded and rewrote the whole collection. Both are fixed. 1,000 adds now take about 0.6 s and stay under 1 MB. The full build and all 124 tests pass (the 121 existing plus 3 new). I have not committed.\n\n**Why it happened**\n\n- **Outdent records were huge.** An outdent moves the block and its children to after the parent's subtree, which shifts every later sibling. The undo record stored that whole run of blocks, so each outdent under a large parent cost up to tens of KB. In my mixed benchmark, 129 outdents produced 809 KB of history, and the largest single record was 59 KB. A user with a few thousand blocks and frequent outdents gets hundreds of MB this way.\n- **Every write was O(collection).** Each change loaded every page and all history, and rewrote the page's block rows and its entire history. The cost grew with every change, so adds slowed down.\n\n**What changed**\n\n- `src/pages/domain.ts`: an outdent's undo record is now a move: the moved block's old parent, its position, and how many blocks went with it. It stays one block in size. Records already in old format still read and undo as before.\n- `src/pages/store.ts`:\n  - Each change reads only its own page.\n  - It writes only the rows that changed.\n  - It appends one history row, or deletes one on undo.\n  - The write-ahead log is capped (checkpoint every 100 pages, 1 MB limit), so the directory's files stay small while the server "
+ }
+]

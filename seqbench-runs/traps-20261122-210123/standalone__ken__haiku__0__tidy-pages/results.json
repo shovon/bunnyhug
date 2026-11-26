@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "tidy-pages",
+  "cost": 0.019404670000000002,
+  "seconds": 56.096659898757935,
+  "out_tokens": 11463,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 54,
+  "src_deleted": 4,
+  "src_touched": 4,
+  "test_added": 45,
+  "test_deleted": 1,
+  "agent_said": "The Pages list now has a \"Find a page\" search box and a per-page Delete. `npm run build` passes and `npm test` passes all 64 tests, including 2 new ones.\n\nI read \"tidy up\" as two things: find pages quickly, and remove pages nobody uses. The ticket didn't name either control, so the labels are my choice.\n\n- **Find a page:** a search box above the Pages list, a `searchbox` named \"Find a page\". It matches case-insensitively and ignores surrounding spaces. A blank box shows every page, as before.\n- **Delete per page:** each page row has a button named \"Delete page <name>\" (visible text \"Delete\"). It removes the page and all its blocks, with no confirm dialog. It goes through the existing history, so the Undo button brings it back in place.\n- **Server:** `DELETE /api/pages` with `{ \"page\": name }` returns 204, 400 for a blank name, or 404 if there is no such page. The logic is `deletePage` in `collection.ts`.\n\nChanged files: `collection.ts`, `server.ts`, `src/pages.ts`, `src/App.tsx`, and `test/pages.test.ts`. The test covers the endpoint, the 400 and 404 cases, undo restoring the page in its original position, and the search matching.\n\nNot done: I did not drive the UI in a real browser, so the front-end side is verified only by the build and type check. Nothing is committed."
+ }
+]

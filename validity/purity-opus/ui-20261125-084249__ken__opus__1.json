@@ -1,0 +1,42 @@
+{
+ "id": "ui-20261125-084249/ken__opus__1",
+ "style": "ken",
+ "files": {
+  "lib.ts": {
+   "sites": 36,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 42,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 131,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 101,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/outline.ts": {
+   "sites": 28,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "store.ts": {
+   "sites": 65,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

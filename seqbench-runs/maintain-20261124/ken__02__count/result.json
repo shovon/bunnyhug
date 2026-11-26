@@ -1,0 +1,27 @@
+{
+ "id": "ui-20261124-144145/ken__haiku__10",
+ "built_by": "ken",
+ "n": 2,
+ "ticket": "count",
+ "cost": 0.01566277,
+ "seconds": 44.87859916687012,
+ "out_tokens": 7745,
+ "denials": 0,
+ "session_error": false,
+ "turns": 22,
+ "tokens_read": 431179,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 25,
+ "src_deleted": 2,
+ "src_touched": 4,
+ "test_added": 67,
+ "test_deleted": 0
+}

@@ -1,0 +1,329 @@
+{
+ "id": "ui-20261125-084249/bunnyhug-v8__opus__0",
+ "style": "bunnyhug",
+ "suite": "pass",
+ "mutants": [
+  {
+   "class": "core",
+   "file": "src/pages/pages.server.ts",
+   "line": 64,
+   "op": "false to true",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/tasks/tasks.server.ts",
+   "line": 86,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/collection.ts",
+   "line": 149,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 82,
+   "op": "false to true",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.server.ts",
+   "line": 33,
+   "op": ">= to >",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/undo/undo.server.ts",
+   "line": 18,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/commands.server.ts",
+   "line": 92,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.server.ts",
+   "line": 22,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/collection.ts",
+   "line": 234,
+   "op": "true to false",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 108,
+   "op": "&& to ||",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.server.ts",
+   "line": 92,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/tasks/tasks.server.ts",
+   "line": 76,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 93,
+   "op": "!== to ===",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/undo/undo.server.ts",
+   "line": 20,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/outline.ts",
+   "line": 61,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/library/library.server.ts",
+   "line": 20,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/outline.ts",
+   "line": 71,
+   "op": "< to <=",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/collection.ts",
+   "line": 181,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/commands.server.ts",
+   "line": 15,
+   "op": "a throw that does not throw",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.server.ts",
+   "line": 33,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.server.ts",
+   "line": 59,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.server.ts",
+   "line": 79,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/collection.ts",
+   "line": 70,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 118,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 55,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 256,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 143,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 17,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 23,
+   "op": "drop a negation",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 64,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 172,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 139,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 168,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 180,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/Undo.tsx",
+   "line": 20,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksApp.tsx",
+   "line": 26,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 64,
+   "op": "< to <=",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 205,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksApp.tsx",
+   "line": 98,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/Undo.tsx",
+   "line": 25,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  }
+ ],
+ "same_bugs": true,
+ "files_loaded": 23
+}

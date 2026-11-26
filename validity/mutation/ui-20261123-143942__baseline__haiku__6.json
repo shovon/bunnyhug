@@ -1,0 +1,340 @@
+{
+ "id": "ui-20261123-143942/baseline__haiku__6",
+ "style": "baseline",
+ "baseline": [
+  "pass",
+  "pass"
+ ],
+ "baseline_seconds": 4.7,
+ "sites": {
+  "core": 401,
+  "browser": 88
+ },
+ "mutants": [
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 137,
+   "op": "a number one higher",
+   "result": "pass",
+   "seconds": 4.7
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 88,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 5.0
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 241,
+   "op": "&& to ||",
+   "result": "fail",
+   "seconds": 4.8
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 28,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 233,
+   "op": "false to true",
+   "result": "pass",
+   "seconds": 4.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 290,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "src/routing.ts",
+   "line": 17,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.8
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 126,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 4.5
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 244,
+   "op": "a number one higher",
+   "result": "pass",
+   "seconds": 4.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 201,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.7
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 274,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 205,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 280,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 4.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 290,
+   "op": "|| to &&",
+   "result": "fail",
+   "seconds": 4.9
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 160,
+   "op": "a throw that does not throw",
+   "result": "fail",
+   "seconds": 5.5
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 292,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.8
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 346,
+   "op": "false to true",
+   "result": "fail",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 319,
+   "op": "drop a negation",
+   "result": "pass",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 315,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 4.6
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 365,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 4.5
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 102,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 3.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 117,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 3.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 227,
+   "op": ">= to >",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 17,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 3.5
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 92,
+   "op": "a number one higher",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 173,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "browser",
+   "file": "src/TasksView.tsx",
+   "line": 9,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "browser",
+   "file": "src/TasksView.tsx",
+   "line": 9,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 179,
+   "op": "|| to &&",
+   "result": "pass",
+   "seconds": 5.3
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 46,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 5.3
+  },
+  {
+   "class": "browser",
+   "file": "src/TasksView.tsx",
+   "line": 39,
+   "op": "true to false",
+   "result": "pass",
+   "seconds": 4.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 35,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 134,
+   "op": "true to false",
+   "result": "pass",
+   "seconds": 4.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 311,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 4.7
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 309,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 4.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 34,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "browser",
+   "file": "src/TasksView.tsx",
+   "line": 9,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.6
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 113,
+   "op": "false to true",
+   "result": "pass",
+   "seconds": 4.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 357,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 4.7
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 221,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 5.0
+  }
+ ],
+ "baseline_after": "pass",
+ "core_caught": 19,
+ "core_mutants": 25,
+ "browser_caught": 0,
+ "browser_mutants": 15
+}

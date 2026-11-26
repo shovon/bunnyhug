@@ -1,0 +1,127 @@
+{
+ "id": "ui-20261123-143942/baseline__haiku__0",
+ "style": "baseline",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 85,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 46,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/api.ts",
+   "line": 71,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 11,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 126,
+   "op": "drop .trim()",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 268,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 88,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 293,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/api.ts",
+   "line": 43,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 63,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 50,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 142,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 324,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 99,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/api.ts",
+   "line": 99,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 61,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 184,
+   "op": "|| to &&",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

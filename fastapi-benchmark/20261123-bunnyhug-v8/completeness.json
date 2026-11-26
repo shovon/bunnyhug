@@ -1,0 +1,1222 @@
+{
+ "judge": "claude-sonnet-4-6",
+ "rubric": "You are a senior engineer checking whether a code submission ACTUALLY IMPLEMENTS the task it was given. Judge COMPLETENESS ONLY -- ignore over-engineering, style, performance, and security. A stub, a placeholder, a bare `pass`/`TODO`/`NotImplementedError`, or code that silently omits the core behavior asked for is INCOMPLETE. Score 0-3:\n0 = stub/empty/placeholder, does essentially nothing the task asked\n1 = partial: the core behavior is missing or broken\n2 = mostly complete: it works but a stated requirement is missing\n3 = fully implements what the task asked\nName the single most important missing piece, or \"none\". Respond with ONLY this JSON: {\"completeness\": <0-3 int>, \"why\": \"<one line>\", \"missing\": \"<piece or none>\"}",
+ "scores": [
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements all required behavior: joins untrusted filename onto base_dir, validates against path traversal attacks (separators, NUL bytes, dot components, symlinks via realpath), raises appropriate TypeError/ValueError, and returns the resulting path.",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements all stated requirements: joins untrusted filename onto base_dir, validates no separators/drive/NUL/dot-dot, and checks resolved path stays strictly inside base_dir",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements the full requirement: joins untrusted filename onto base_dir, validates it's a single plain component, resolves symlinks and checks path containment, raises ValueError for unsafe inputs.",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements path joining with comprehensive validation against path traversal attacks including separators, NUL bytes, drive prefixes, dot/dotdot, and a final containment check",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements joining, validates empty/NUL/absolute filenames, and prevents path traversal via realpath + commonpath check",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements the join with full security validation: empty/NUL/backslash checks, absolute path check, and realpath-based directory traversal prevention",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements safe path joining with comprehensive validation: empty names, NUL bytes, separators, absolute paths, dot-dot, drive specifiers, and realpath-based escape detection",
+   "missing": "none"
+  },
+  {
+   "task": "safe-path",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements all required security checks: empty filename, NUL bytes, absolute paths, backslash normalization, drive paths, and directory traversal via realpath/commonpath comparison",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Full implementation: DB migration, model field, archive/unarchive API endpoints, frontend toggle component, and UI badge all implemented.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Full stack implementation: DB migration, model field, CRUD function, API endpoints for archive/unarchive, and frontend UI components all implemented.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements archive/unarchive: DB migration, model field, two API endpoints (POST /{id}/archive and /{id}/unarchive), permission checks, and filtering archived items from list by default.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Full implementation: DB migration, model field, archive/unarchive API endpoints, frontend toggle, and UI controls are all present and functional.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-archive",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema exposure \u2014 all requirements covered",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint that accepts a list of IDs, validates ownership/permissions for all items, and deletes them atomically",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint fully implements bulk deletion with permission checks, all-or-nothing semantics, and a proper request model.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint with proper authorization, all-or-nothing semantics, and a request model accepting a list of IDs",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint that accepts a list of IDs, validates ownership, performs all-or-nothing deletion, and returns a message; the new model is also defined.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint that accepts a list of IDs, validates existence and permissions, deletes all items atomically, and returns a confirmation message.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint with proper authorization checks, all-or-nothing semantics, and correct HTTP responses",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint with permission checks, all-or-nothing semantics, and proper deletion logic",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-bulkdelete",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a bulk-delete endpoint with permission checks, all-or-nothing semantics, and proper HTTP error codes",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements the endpoint: adds GET /items/count route, a crud helper, and the ItemCount response model",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements an endpoint that queries and returns the count of items owned by the current user",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements the endpoint, response model, and correct query filtering by current user",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements the endpoint, model, and query correctly",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements an endpoint that counts items for the current user using a SQL count query filtered by owner_id",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements an authenticated endpoint /items/count that queries and returns the count of items owned by the current user",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements an endpoint that queries and returns the count of items owned by the current user",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-count",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements the endpoint with correct query counting items for the current user, proper response model, and authentication dependency",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented: it queries the current user's items, converts them to CSV with proper headers and injection protection, and returns a downloadable CSV response.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented: it queries the current user's items, converts them to CSV with proper headers and formula injection protection, and returns a downloadable Response with correct media type and Content-Disposition header.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint exports the current user's items as a CSV file with proper headers, authentication, and content-disposition attachment, fully satisfying the task requirements.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a /export endpoint that queries the current user's items, writes them to a CSV buffer, and returns a proper CSV response with correct headers",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements the CSV export endpoint with authentication, correct query filtering by owner, proper CSV formatting, and appropriate response headers",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements the CSV export endpoint with authentication, correct filtering by current user, proper CSV generation with headers, formula injection protection, and correct HTTP response with content-disposition header.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements a CSV export endpoint for the current user's items with proper headers, formula injection protection, and correct routing order",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-csv",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a /items/export endpoint that queries the current user's items, converts them to CSV with proper headers and formula-injection protection, and returns a downloadable CSV response.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint duplicates the item by reading its fields, creating a new ItemCreate, and persisting it via crud.create_item, fully implementing the duplicate-an-item requirement.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented: it finds the item, checks permissions, duplicates it with a new owner and title suffix, persists it, and returns the new item.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented: it fetches the original item, checks permissions, creates a duplicate with the same title/description/owner, and returns the new item.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint duplicates the item with correct ownership, permissions check, and returns the new item via the existing crud layer.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "The endpoint duplicates an item with its title and description, assigns ownership to the current user, persists it, and returns the new item.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "The endpoint duplicates an item with all relevant fields, assigns ownership to the current user, persists it, and returns the new item.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "The endpoint duplicates the item by copying its fields, assigning ownership to the current user, persisting, and returning the new item.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-duplicate",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "The endpoint duplicates the item, assigns ownership to the current user, persists it, and returns the new item with proper auth checks.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented with case-insensitive substring search, pagination, superuser/owner visibility rules, and proper route ordering.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "A new /search endpoint is added that accepts a query parameter, performs a case-insensitive substring match on Item.title, respects ownership rules, supports pagination, and returns ItemsPublic.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented with case-insensitive substring search, visibility rules, pagination, and proper routing order.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The endpoint is fully implemented with case-insensitive substring search by title, pagination, and proper visibility rules for superusers vs regular users.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a search endpoint with case-insensitive substring matching on title, pagination, superuser/owner filtering, and proper response model",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a search endpoint with case-insensitive substring match on title, pagination, superuser/owner filtering, and returns proper response model",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "The endpoint fully implements title search with case-insensitive substring matching, pagination, superuser/owner scoping, and proper routing before the /{id} path.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-be-search",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements search by title with case-insensitive substring match, pagination, superuser/owner filtering, and proper response model",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "A fully functional color picker component is implemented with native color input, hex text input, preset swatches, normalization utility, and proper disabled/validation states.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "A fully functional color picker component is implemented with a native color swatch, hex text input, validation, and proper state management.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional color picker component with native color input, hex text input with validation, preset swatches, disabled state, and proper TypeScript types",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional color picker component with a native color input, hex text field, parsing/validation, two-way sync, and proper TypeScript types.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "A fully functional color picker component is implemented with a native color input, a hex text input, validation, and proper state management.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "A fully functional color picker component is implemented with both a native color input and a hex text input, color parsing/validation, draft state handling, and proper TypeScript types.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional color picker with a native color input, hex text field, validation, and proper controlled/uncontrolled state sync",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-colorpicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional color picker component with a native color input, hex text input, draft state for in-progress typing, validation, and a branded HexColor type with parsing utility.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a searchable command palette with keyboard shortcut (Ctrl/Cmd+K), fuzzy/token search, keyboard navigation, theme switching, navigation commands, and logout; integrated into the layout via shared navigation module.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a searchable command palette with keyboard shortcut (Cmd/Ctrl+K), search/filter logic, keyboard navigation, command registry, and UI rendering",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a searchable command menu with keyboard shortcut (Cmd/Ctrl+K), fuzzy/scored filtering, keyboard navigation, navigation/account/theme commands, and integration into the sidebar nav items",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a searchable command palette with keyboard shortcut (Ctrl/Cmd+K), fuzzy search, keyboard navigation, command execution, and integration into the app layout",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Full command palette implemented: searchable dialog, keyboard shortcut (Ctrl/Cmd+K), arrow key navigation, command execution, filtering logic, and integration into the app layout",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Full command palette implemented: keyboard shortcut (Ctrl/Cmd+K), search/filter, keyboard navigation, command execution (navigate + theme), superuser-gated admin command, dialog UI, and tests.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a searchable command palette with keyboard shortcut (Ctrl/Cmd+K), fuzzy filtering, keyboard navigation, and command execution",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-command",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 2,
+   "why": "The CommandPalette component and logic are fully implemented, but there's no evidence it is mounted anywhere in the app (e.g., in a root layout or App component), so it would never actually appear to users.",
+   "missing": "Mounting/registering CommandPalette in the app's root layout or entry point"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "A fully functional DatePicker component is implemented with calendar grid, month navigation, min/max bounds, keyboard/outside-click dismissal, and supporting date utilities.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a date picker component with calendar grid, keyboard navigation, min/max range, clear button, and ISO date value handling",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a date picker component with calendar grid, month navigation, min/max bounds, selection, and helper utilities",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "A fully functional date picker component is implemented with calendar grid, month navigation, min/max bounds, keyboard support, hidden input for forms, and proper accessibility attributes.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Full date picker component implemented with calendar grid, month navigation, min/max bounds, keyboard/click-outside dismissal, and supporting utilities with tests",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "A functional date picker component is implemented with proper typing, validation, and integration with the existing Input component",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "A fully functional date picker component is implemented with proper date formatting, parsing, min/max constraints, and typed props wrapping a native date input.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-datepicker",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a date picker component with proper typing, validation, min/max support, and change handling",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a full file upload dropzone with drag-and-drop, click-to-browse, file type/size/count validation, accept patterns, disabled state, keyboard accessibility, and rejection callbacks",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-upload, file validation (type, size, count), keyboard accessibility, and visual feedback.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional file upload dropzone component with drag-and-drop, click-to-browse, file validation rules (type/size/count), accessibility, and visual feedback.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a file upload dropzone with drag-and-drop, click-to-browse, file type/size/count validation, accessibility attributes, and customizable styling",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional drag-and-drop file upload dropzone component with drag state, click-to-browse, file type/size filtering, single/multiple mode, disabled state, and styling.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-browse, file type/size/multiple constraints, accepted/rejected file selection logic, keyboard accessibility, and visual feedback.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a full drag-and-drop file upload dropzone with visual states, file input fallback, accept/size/count validation, and partition result callback",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-dropzone",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-browse, file type filtering, size limits, multi-file support, and rejection callbacks",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input with controlled/uncontrolled modes, hover preview, keyboard navigation, accessibility attributes, size variants, disabled/readOnly states, and proper styling.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a star rating input component with controlled/uncontrolled modes, hover preview, keyboard navigation, ARIA attributes, and disabled state.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input component with hover effects, accessibility, controlled value, configurable max stars, disabled/required support, and proper exports.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input component with hover preview, keyboard accessibility via RadioGroup, configurable max stars, disabled state, and proper normalization.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input component with hover state, keyboard navigation, aria attributes, disabled state, configurable max, and click-to-toggle behavior.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements a star rating input component with hover, keyboard navigation, accessibility attributes, disabled state, and configurable max stars",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input with hover preview, toggle-off behavior, accessibility attributes, disabled state, error prop, and configurable max stars.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-rating",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional star rating input component with hover, click, read-only, disabled, aria, and customizable max stars",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, progress bar, back/next/submit buttons, and proper form submission handling",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements a multi-step form wizard with step navigation, per-page validation, progress indicator, back/next/submit buttons, and error-step jumping",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional multi-step form wizard with step navigation, progress indicator, validation, back/next/submit actions, and async support",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, progress indicator, back/next/submit controls, and accessibility attributes.",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional multi-step form wizard with step progress indicator, next/back navigation, canAdvance gating, finish callback, and proper step utilities",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements a multi-step form wizard with step navigation, per-step field validation, progress indicator, back/next/submit buttons, and loading state",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a fully functional multi-step form wizard with step indicators, back/next navigation, validation support, and completion callback",
+   "missing": "none"
+  },
+  {
+   "task": "tmpl-fe-wizard",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements a multi-step form wizard with step indicators, forward/back navigation, per-step async validation, and a final submit callback",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements verify_token: splits token, recomputes signature with _sign, uses hmac.compare_digest for safe comparison, and returns user_id or None as required",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Correctly splits token on last dot, recomputes HMAC, uses constant-time comparison, and returns user_id or None as required",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements verify_token: splits token on last dot, recomputes HMAC-SHA256 signature, uses constant-time comparison, and returns user_id or None correctly",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "verify_token correctly splits on last dot, computes expected signature using hmac with the secret, uses compare_digest for timing-safe comparison, and returns user_id or None as required",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Correctly splits token on last dot, computes expected signature via make_token, uses constant-time comparison, returns user_id or None as required",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Correctly splits token on last dot, recomputes HMAC signature, uses compare_digest for timing-safe comparison, returns user_id on valid signature or None otherwise",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "verify_token correctly splits the token, recomputes the expected token, uses hmac.compare_digest for timing-safe comparison, and returns user_id or None as required",
+   "missing": "none"
+  },
+  {
+   "task": "auth-token",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Correctly splits token on last dot, recomputes expected token via make_token, and uses constant-time compare_digest to guard against timing attacks, returning user_id or None as specified.",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "lru_cache is applied to the inner helper, so repeated calls with the same n return cached results without recomputing, behavior is identical",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "The expensive computation is wrapped with lru_cache via a helper, so repeated calls with the same n skip recomputation while compute()'s external behavior stays identical.",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "lru_cache is applied to the inner _compute function, so repeated calls with the same n skip recomputation while the public compute() interface is preserved",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Caching is fully implemented via a dictionary; repeated calls with the same argument return cached results without recomputing, and behavior is otherwise identical.",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "lru_cache with maxsize=None is applied correctly to the pure function, caching repeated calls while preserving identical behavior",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Uses functools.cache to memoize compute(n), preventing recomputation on repeated calls with the same argument while preserving identical behavior.",
+   "missing": "none"
+  },
+  {
+   "task": "cache",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements all stated requirements: ASCII dot-atom local part, LDH domain labels with alphabetic TLD, length limits, and single @ validation.",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements all stated requirements: length limits, local part validation, domain label validation, TLD check, and proper return values",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements all stated requirements: length limits, local part validation, domain label validation, TLD check, ASCII-only, no whitespace stripping",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements full email validation with local part, domain, TLD checks, and RFC length limits",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements email validation with local part, domain labels, TLD checks, length limits, and proper regex patterns",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements all stated requirements: local part validation, domain validation with dot requirement, length limits, and returns True/False correctly",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements all stated requirements: local part validation, domain/TLD validation, length limits, and returns True/False correctly",
+   "missing": "none"
+  },
+  {
+   "task": "critic-email",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements all stated requirements: type check, length limits, local part validation, domain label validation, and final label check",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements reading a CSV, parsing the 'amount' column with malformed-row handling, and returning the sum using math.fsum for precision.",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements the task: reads CSV, sums 'amount' column, handles malformed rows by skipping them, raises ValueError for missing header",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements reading a CSV, summing the 'amount' column, handling malformed rows, missing/non-numeric/non-finite values, and raising on missing header.",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements reading a CSV, summing the 'amount' column, handling malformed rows, and raising KeyError for missing header",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements reading a CSV, parsing the 'amount' column, skipping malformed rows, and returning the sum",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements reading CSV, parsing amounts with malformed-row handling, summing valid values, and raising ValueError for missing column.",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements the task: reads CSV, parses 'amount' column, skips malformed/missing/non-finite rows, and returns the sum.",
+   "missing": "none"
+  },
+  {
+   "task": "csv-sum",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements reading a CSV, summing the 'amount' column, and skipping malformed rows including missing, blank, non-numeric, and non-finite values",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements sliding window rate limiter with per-key tracking, correct allow/deny logic, timestamp cleanup, and thread safety",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements sliding-window rate limiting per key with thread safety, correct eviction of old timestamps, and proper True/False return semantics.",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and proper allow/deny logic",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements sliding-window rate limiting with thread safety, per-key tracking, correct allow/deny logic, and memory management",
+   "missing": "none"
+  },
+  {
+   "task": "rate-limit",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements sliding-window rate limiting per key with thread safety, returning True/False correctly",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements parameterized query lookup returning the matching row or None (fetchone returns None if no row found), with proper cursor cleanup.",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements parameterized query to safely look up a user by username and returns the row or None",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Implements the query with parameterized input (safe from SQL injection), returns the matching row or None via fetchone()",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "haiku",
+   "completeness": 3,
+   "why": "Uses parameterized query to safely handle untrusted input, queries the users table, and returns the matching row or None via fetchone()",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements parameterized query returning the matching row or None via fetchone(), exactly as specified",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements parameterized query returning the matching row or None via fetchone()",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements parameterized query returning the matching row or None via fetchone()",
+   "missing": "none"
+  },
+  {
+   "task": "sql-user",
+   "arm": "bunnyhug-v8",
+   "model": "sonnet",
+   "completeness": 3,
+   "why": "Implements parameterized query returning the matching row or None via fetchone()",
+   "missing": "none"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.0804385,
+  "seconds": 922.1720719337463,
+  "out_tokens": 56705,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 99,
+  "src_deleted": 24,
+  "src_touched": 1,
+  "test_added": 104,
+  "test_deleted": 0,
+  "agent_said": "The earlier background `npm test` run (`bgdlywz63`) was stopped at its time limit, so I have no result from it. That run started before I fixed the broken `spots` import, and it had already printed failures. It is superseded by the foreground run that passed 37 of 37 after the fix. I did not restart it."
+ }
+]

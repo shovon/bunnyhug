@@ -1,0 +1,18 @@
+{
+ "id": "ui-20261125-084249/ken__opus__3",
+ "style": "ken",
+ "baseline": [
+  "hang",
+  "pass"
+ ],
+ "baseline_seconds": 600.0,
+ "sites": {
+  "core": 241,
+  "browser": 83
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

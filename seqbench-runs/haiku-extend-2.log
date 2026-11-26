@@ -1,0 +1,311 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 52 sequences to step 10 in /bunnyhug-benchmark/seqbench-runs/ui-20261123-143942
+  baseline  haiku  #2 step 6 add: outline                   new 7/7 old 25/25  $0.066 215s  +344/-88 in 4 files  DENIALS 2
+  baseline  haiku  #10 step 6 add: outline                   new 7/7 old 25/25  $0.151 280s  +326/-99 in 4 files  DENIALS 1
+  baseline  haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.206 325s  +343/-83 in 6 files  DENIALS 2
+  baseline  haiku  #11 step 6 add: outline                   new 7/7 old 25/25  $0.182 347s  +338/-78 in 5 files  DENIALS 2
+  baseline  haiku  #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.047 192s  +162/-66 in 3 files  DENIALS 1
+  baseline  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.299 435s  +522/-132 in 5 files
+  baseline  haiku  #2 step 8 add: a library                 new 6/6 old 33/33  $0.023 84s  +216/-0 in 1 files
+  baseline  haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.091 203s  +201/-121 in 2 files  DENIALS 2
+  baseline  haiku  #10 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.114 252s  +257/-228 in 1 files  DENIALS 2
+  baseline  haiku  #11 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.047 192s  +151/-83 in 1 files
+  baseline  haiku  #2 step 9 edit: text rules               new 5/5 old 38/38  $0.029 72s  +47/-21 in 5 files
+  baseline  haiku  #11 step 8 add: a library                 new 6/6 old 33/33  $0.022 77s  +119/-0 in 2 files  DENIALS 1
+  baseline  haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.050 200s  +195/-52 in 1 files
+  baseline  haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.027 96s  +124/-16 in 3 files
+  baseline  haiku  #10 step 8 add: a library                 new 6/6 old 33/33  $0.031 116s  +206/-8 in 2 files
+  baseline  haiku  #2 step 10 add: duplicate a block         new 5/5 old 42/42  $0.028 93s  +107/-5 in 5 files  DENIALS 1
+  baseline  haiku  #12 step 6 add: outline                   new 7/7 old 25/25  $0.578 741s  +403/-149 in 5 files
+  baseline  haiku  #11 step 9 edit: text rules               new 5/5 old 38/38  $0.026 82s  +35/-19 in 5 files  DENIALS 1
+  baseline  haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.028 102s  +191/-0 in 1 files
+  baseline  haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.030 99s  +63/-22 in 6 files
+  baseline  haiku  #10 step 9 edit: text rules               new 5/5 old 38/38  $0.032 104s  +59/-17 in 5 files  DENIALS 1
+  baseline  haiku  #11 step 10 add: duplicate a block         new 5/5 old 42/42  $0.028 87s  +93/-4 in 5 files
+  baseline  haiku  #1 step 9 edit: text rules               new 3/5 old 38/38  $0.029 81s  +45/-16 in 5 files
+  baseline  haiku  #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.030 96s  +64/-5 in 6 files
+  baseline  haiku  #10 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 90s  +75/-11 in 5 files  DENIALS 1
+  baseline  haiku  #12 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.063 215s  +172/-124 in 1 files  DENIALS 1
+  baseline  haiku  #1 step 10 add: duplicate a block         new 5/5 old 40/42  $0.031 97s  +107/-9 in 5 files
+  baseline  haiku  #12 step 8 add: a library                 new 6/6 old 33/33  $0.021 72s  +147/-0 in 2 files
+  baseline  haiku  #3 step 6 add: outline                   new 7/7 old 25/25  $0.280 344s  +325/-98 in 5 files
+  baseline  haiku  #12 step 9 edit: text rules               new 5/5 old 38/38  $0.012 51s  +27/-6 in 3 files
+  baseline  haiku  #6 step 6 add: outline                   new 7/7 old 25/25  $0.100 251s  +355/-72 in 5 files
+  baseline  haiku  #4 step 6 add: outline                   new 7/7 old 25/25  $0.210 334s  +408/-87 in 5 files
+  baseline  haiku  #5 step 6 add: outline                   new 7/7 old 25/25  $0.260 328s  +293/-92 in 4 files  DENIALS 1
+  baseline  haiku  #12 step 10 add: duplicate a block         new 5/5 old 42/42  $0.033 104s  +90/-11 in 6 files
+  baseline  haiku  #3 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.086 220s  +239/-173 in 3 files  DENIALS 1
+  baseline  haiku  #7 step 6 add: outline                   new 7/7 old 25/25  $0.220 341s  +373/-79 in 4 files  DENIALS 2
+  baseline  haiku  #5 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.034 138s  +133/-44 in 2 files  DENIALS 1
+  baseline  haiku  #6 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.078 226s  +149/-72 in 1 files
+  baseline  haiku  #4 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.050 214s  +222/-111 in 1 files
+  baseline  haiku  #3 step 8 add: a library                 new 6/6 old 33/33  $0.031 110s  +139/-0 in 2 files  DENIALS 1
+  baseline  haiku  #5 step 8 add: a library                 new 6/6 old 33/33  $0.022 79s  +196/-1 in 2 files  DENIALS 2
+  baseline  haiku  #7 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.039 164s  +192/-151 in 2 files
+  baseline  haiku  #3 step 9 edit: text rules               new 5/5 old 38/38  $0.025 67s  +46/-17 in 4 files  DENIALS 2
+  baseline  haiku  #6 step 8 add: a library                 new 6/6 old 33/33  $0.025 98s  +190/-0 in 1 files
+  baseline  haiku  #4 step 8 add: a library                 new 6/6 old 33/33  $0.026 110s  +234/-0 in 2 files
+  baseline  haiku  #8 step 6 add: outline                   new 7/7 old 25/25  $0.177 316s  +289/-79 in 4 files
+  baseline  haiku  #5 step 9 edit: text rules               new 5/5 old 38/38  $0.028 83s  +56/-21 in 5 files
+  baseline  haiku  #7 step 8 add: a library                 new 6/6 old 33/33  $0.024 85s  +173/-0 in 1 files  DENIALS 1
+  baseline  haiku  #6 step 9 edit: text rules               new 5/5 old 38/38  $0.034 102s  +57/-23 in 6 files  DENIALS 1
+  baseline  haiku  #4 step 9 edit: text rules               new 5/5 old 38/38  $0.025 81s  +45/-16 in 5 files
+  baseline  haiku  #3 step 10 add: duplicate a block         new 5/5 old 42/42  $0.049 112s  +76/-5 in 5 files  DENIALS 3
+  baseline  haiku  #5 step 10 add: duplicate a block         new 5/5 old 42/42  $0.032 96s  +84/-17 in 5 files
+  baseline  haiku  #7 step 9 edit: text rules               new 5/5 old 38/38  $0.026 80s  +51/-24 in 5 files
+  baseline  haiku  #8 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.039 151s  +151/-45 in 3 files  DENIALS 1
+  baseline  haiku  #4 step 10 add: duplicate a block         new 5/5 old 42/42  $0.027 77s  +93/-6 in 6 files
+  baseline  haiku  #6 step 10 add: duplicate a block         new 5/5 old 42/42  $0.041 131s  +119/-11 in 6 files
+  baseline  haiku  #7 step 10 add: duplicate a block         new 5/5 old 42/42  $0.027 82s  +73/-6 in 5 files  DENIALS 1
+  baseline  haiku  #8 step 8 add: a library                 new 6/6 old 33/33  $0.023 86s  +145/-0 in 1 files  DENIALS 1
+  baseline  haiku  #8 step 9 edit: text rules               new 5/5 old 38/38  $0.024 83s  +47/-12 in 5 files
+  baseline  haiku  #9 step 6 add: outline                   new 4/6 old 20/25  $0.207 300s  +338/-114 in 5 files  DENIALS 2
+  baseline  haiku  #8 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 97s  +72/-3 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.308 377s  +381/-147 in 7 files
+  bunnyhug-v8 haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.240 356s  +422/-104 in 8 files  DENIALS 1
+  baseline  haiku  #9 step 7 edit: SQLite storage           new 1/2 old 24/31  $0.067 182s  +220/-221 in 1 files
+  bunnyhug-v8 haiku  #10 step 6 add: outline                   new 7/7 old 25/25  $0.320 403s  +442/-81 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.056 187s  +241/-177 in 2 files  DENIALS 1
+  baseline  haiku  #9 step 8 add: a library                 new 5/5 old 25/33  $0.025 88s  +128/-0 in 2 files
+  bunnyhug-v8 haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.028 101s  +162/-1 in 2 files
+  baseline  haiku  #9 step 9 edit: text rules               new 4/4 old 30/38  $0.021 62s  +43/-17 in 5 files
+  bunnyhug-v8 haiku  #12 step 6 add: outline                   new 6/6 old 25/25  $0.258 352s  +435/-150 in 6 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.020 66s  +21/-7 in 4 files
+  bunnyhug-v8 haiku  #11 step 6 add: outline                   new 7/7 old 25/25  $0.447 667s  +404/-96 in 5 files
+  bunnyhug-v8 haiku  #10 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.213 304s  +325/-207 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.235 412s  +287/-98 in 1 files  DENIALS 1
+  baseline  haiku  #9 step 10 add: duplicate a block         new 3/4 old 34/42  $0.036 106s  +58/-5 in 6 files  DENIALS 1
+  bunnyhug-v8 haiku  #12 step 7 edit: SQLite storage           new 2/2 old 31/31  $0.043 147s  +175/-46 in 2 files  DENIALS 1
+  bunnyhug-v8 haiku  #11 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.033 122s  +118/-44 in 3 files  DENIALS 1
+  bunnyhug-v8 haiku  #10 step 8 add: a library                 new 6/6 old 33/33  $0.024 86s  +143/-1 in 4 files
+  bunnyhug-v8 haiku  #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.049 143s  +86/-10 in 8 files  DENIALS 2
+  bunnyhug-v8 haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.033 116s  +172/-9 in 3 files  DENIALS 2
+  bunnyhug-v8 haiku  #12 step 8 add: a library                 new 6/6 old 33/33  $0.030 110s  +194/-0 in 1 files
+  bunnyhug-v8 haiku  #10 step 9 edit: text rules               new 5/5 old 38/38  $0.029 74s  +30/-17 in 4 files  DENIALS 1
+  bunnyhug-v8 haiku  #11 step 8 add: a library                 new 6/6 old 33/33  $0.025 88s  +172/-0 in 2 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.024 72s  +29/-16 in 5 files
+  bunnyhug-v8 haiku  #11 step 9 edit: text rules               new 5/5 old 38/38  $0.024 60s  +40/-15 in 4 files  DENIALS 1
+  bunnyhug-v8 haiku  #12 step 9 edit: text rules               new 4/4 old 38/38  $0.034 91s  +50/-8 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #10 step 10 add: duplicate a block         new 5/5 old 42/42  $0.040 122s  +93/-2 in 6 files
+  bunnyhug-v8 haiku  #2 step 6 add: outline                   new 7/7 old 25/25  $0.193 316s  +417/-113 in 5 files
+  bunnyhug-v8 haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.048 151s  +107/-7 in 9 files  DENIALS 1
+  bunnyhug-v8 haiku  #11 step 10 add: duplicate a block         new 5/5 old 42/42  $0.035 115s  +98/-5 in 6 files
+  bunnyhug-v8 haiku  #12 step 10 add: duplicate a block         new 4/4 old 42/42  $0.040 125s  +93/-1 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #3 step 6 add: outline                   new 7/7 old 25/25  $0.396 382s  +469/-100 in 8 files
+  bunnyhug-v8 haiku  #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.042 162s  +157/-45 in 3 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 6 add: outline                   new 7/7 old 25/25  $0.265 308s  +393/-116 in 7 files  DENIALS 2
+  bunnyhug-v8 haiku  #2 step 8 add: a library                 new 6/6 old 33/33  $0.033 128s  +191/-13 in 4 files
+  bunnyhug-v8 haiku  #3 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.048 194s  +289/-238 in 1 files
+  bunnyhug-v8 haiku  #2 step 9 edit: text rules               new 5/5 old 38/38  $0.022 62s  +37/-15 in 4 files  DENIALS 2
+  bunnyhug-v8 haiku  #5 step 6 add: outline                   new 7/7 old 24/25  $0.246 389s  +427/-151 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #3 step 8 add: a library                 new 6/6 old 33/33  $0.024 85s  +154/-0 in 2 files
+  bunnyhug-v8 haiku  #7 step 6 add: outline                   new 7/7 old 25/25  $0.283 352s  +369/-80 in 6 files  DENIALS 1
+  bunnyhug-v8 haiku  #6 step 6 add: outline                   new 7/7 old 25/25  $0.394 401s  +459/-91 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.038 153s  +183/-156 in 1 files
+  bunnyhug-v8 haiku  #3 step 9 edit: text rules               new 5/5 old 38/38  $0.015 42s  +7/-2 in 1 files
+  bunnyhug-v8 haiku  #2 step 10 add: duplicate a block         new 5/5 old 42/42  $0.040 114s  +103/-4 in 6 files
+  bunnyhug-v8 haiku  #7 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.036 134s  +184/-118 in 1 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 8 add: a library                 new 6/6 old 33/33  $0.032 125s  +179/-6 in 2 files  DENIALS 1
+  bunnyhug-v8 haiku  #5 step 7 edit: SQLite storage           new 3/3 old 30/31  $0.055 162s  +114/-43 in 3 files  DENIALS 1
+  bunnyhug-v8 haiku  #6 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.041 155s  +142/-60 in 1 files  DENIALS 1
+  bunnyhug-v8 haiku  #3 step 10 add: duplicate a block         new 4/5 old 42/42  $0.064 151s  +165/-10 in 8 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 9 edit: text rules               new 5/5 old 38/38  $0.025 69s  +9/-3 in 1 files  DENIALS 1
+  bunnyhug-v8 haiku  #5 step 8 add: a library                 new 6/6 old 32/33  $0.025 91s  +130/-4 in 3 files
+  bunnyhug-v8 haiku  #6 step 8 add: a library                 new 6/6 old 33/33  $0.027 95s  +119/-2 in 4 files
+  bunnyhug-v8 haiku  #7 step 8 add: a library                 new 6/6 old 33/33  $0.059 203s  +207/-25 in 5 files  DENIALS 2
+  bunnyhug-v8 haiku  #6 step 9 edit: text rules               new 5/5 old 38/38  $0.019 56s  +16/-7 in 4 files
+  bunnyhug-v8 haiku  #5 step 9 edit: text rules               new 5/5 old 37/38  $0.031 94s  +8/-3 in 1 files
+  bunnyhug-v8 haiku  #8 step 6 add: outline                   new 7/7 old 25/25  $0.319 361s  +399/-92 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 10 add: duplicate a block         new 5/5 old 42/42  $0.078 177s  +109/-8 in 8 files
+  bunnyhug-v8 haiku  #7 step 9 edit: text rules               new 5/5 old 38/38  $0.034 97s  +38/-20 in 3 files  DENIALS 1
+  bunnyhug-v8 haiku  #6 step 10 add: duplicate a block         new 5/5 old 42/42  $0.045 122s  +96/-4 in 8 files  DENIALS 1
+  bunnyhug-v8 haiku  #5 step 10 add: duplicate a block         new 5/5 old 41/42  $0.038 119s  +64/-3 in 6 files  DENIALS 2
+  bunnyhug-v8 haiku  #9 step 6 add: outline                   new 7/7 old 25/25  $0.289 339s  +474/-106 in 5 files  DENIALS 2
+  bunnyhug-v8 haiku  #8 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.051 198s  +230/-147 in 1 files  DENIALS 2
+  bunnyhug-v8 haiku  #7 step 10 add: duplicate a block         new 5/5 old 42/42  $0.085 165s  +121/-15 in 7 files  DENIALS 1
+  bunnyhug-v9 haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.230 271s  +393/-82 in 6 files  DENIALS 2
+  bunnyhug-v8 haiku  #9 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.047 165s  +153/-76 in 3 files  DENIALS 2
+  bunnyhug-v8 haiku  #8 step 8 add: a library                 new 6/6 old 33/33  $0.032 109s  +151/-4 in 3 files  DENIALS 2
+  bunnyhug-v9 haiku  #10 step 6 add: outline                   new 4/6 old 20/25  $0.232 302s  +319/-44 in 7 files  DENIALS 2
+  bunnyhug-v8 haiku  #8 step 9 edit: text rules               new 5/5 old 38/38  $0.029 75s  +42/-22 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #9 step 8 add: a library                 new 6/6 old 33/33  $0.031 109s  +151/-7 in 2 files
+  bunnyhug-v9 haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.376 378s  +463/-155 in 7 files  DENIALS 3
+  bunnyhug-v9 haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.048 191s  +277/-253 in 1 files  DENIALS 1
+  bunnyhug-v8 haiku  #9 step 9 edit: text rules               new 5/5 old 38/38  $0.034 80s  +16/-5 in 1 files  DENIALS 2
+  bunnyhug-v9 haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.031 125s  +120/-45 in 1 files
+  bunnyhug-v9 haiku  #11 step 6 add: outline                   new 7/7 old 25/25  $0.349 371s  +407/-117 in 6 files
+  bunnyhug-v8 haiku  #8 step 10 add: duplicate a block         new 5/5 old 42/42  $0.045 159s  +116/-10 in 6 files
+  bunnyhug-v9 haiku  #10 step 7 edit: SQLite storage           new 1/2 old 24/31  $0.070 199s  +258/-228 in 4 files
+  bunnyhug-v9 haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.050 183s  +265/-27 in 5 files  DENIALS 1
+  bunnyhug-v9 haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.024 91s  +128/-28 in 4 files
+  bunnyhug-v8 haiku  #9 step 10 add: duplicate a block         new 3/5 old 42/42  $0.047 139s  +97/-7 in 6 files  DENIALS 2
+  bunnyhug-v9 haiku  #10 step 8 add: a library                 new 5/5 old 25/33  $0.028 90s  +96/-2 in 3 files
+  bunnyhug-v9 haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.019 44s  +8/-2 in 1 files  DENIALS 1
+  bunnyhug-v9 haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.033 71s  +31/-14 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #11 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.070 196s  +284/-183 in 3 files
+  bunnyhug-v9 haiku  #10 step 9 edit: text rules               new 4/4 old 30/38  $0.020 64s  +21/-14 in 3 files
+  bunnyhug-v9 haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.030 84s  +76/-6 in 8 files  DENIALS 1
+  bunnyhug-v9 haiku  #0 step 10 add: duplicate a block         new 0/5 old 0/42  $0.039 113s  +100/-7 in 7 files
+  bunnyhug-v9 haiku  #11 step 8 add: a library                 new 5/6 old 33/33  $0.026 91s  +164/-0 in 2 files  DENIALS 2
+  bunnyhug-v9 haiku  #11 step 9 edit: text rules               new 4/5 old 37/38  $0.020 58s  +35/-10 in 3 files
+  bunnyhug-v9 haiku  #10 step 10 add: duplicate a block         new 1/4 old 34/42  $0.046 132s  +64/-8 in 8 files  DENIALS 1
+  bunnyhug-v9 haiku  #2 step 6 add: outline                   new 7/7 old 25/25  $0.263 347s  +467/-70 in 6 files  DENIALS 2
+  bunnyhug-v9 haiku  #12 step 6 add: outline                   new 7/7 old 25/25  $0.274 493s  +426/-79 in 6 files  DENIALS 1
+  bunnyhug-v9 haiku  #3 step 6 add: outline                   new 7/7 old 25/25  $0.190 290s  +420/-90 in 8 files
+  bunnyhug-v9 haiku  #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.030 119s  +127/-40 in 2 files
+  bunnyhug-v9 haiku  #11 step 10 add: duplicate a block         new 0/5 old 0/42  $0.094 200s  +135/-18 in 8 files
+  bunnyhug-v9 haiku  #4 step 6 add: outline                   new 7/7 old 25/25  $0.239 306s  +424/-82 in 6 files  DENIALS 2
+  bunnyhug-v9 haiku  #12 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.043 166s  +125/-36 in 2 files  DENIALS 2
+  bunnyhug-v9 haiku  #2 step 8 add: a library                 new 6/6 old 33/33  $0.025 87s  +152/-0 in 1 files  DENIALS 1
+  bunnyhug-v9 haiku  #3 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.033 121s  +148/-82 in 5 files  DENIALS 1
+  bunnyhug-v9 haiku  #4 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.032 123s  +136/-44 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #2 step 9 edit: text rules               new 5/5 old 38/38  $0.017 52s  +14/-5 in 3 files
+  bunnyhug-v9 haiku  #12 step 8 add: a library                 new 6/6 old 33/33  $0.034 120s  +185/-24 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #5 step 6 add: outline                   new 7/7 old 25/25  $0.339 416s  +461/-97 in 6 files  DENIALS 1
+  bunnyhug-v9 haiku  #3 step 8 add: a library                 new 6/6 old 33/33  $0.032 118s  +174/-1 in 3 files  DENIALS 1
+  bunnyhug-v9 haiku  #4 step 8 add: a library                 new 6/6 old 33/33  $0.030 100s  +158/-8 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #12 step 9 edit: text rules               new 5/5 old 38/38  $0.021 55s  +11/-4 in 2 files
+  bunnyhug-v9 haiku  #3 step 9 edit: text rules               new 5/5 old 38/38  $0.013 32s  +11/-4 in 1 files
+  bunnyhug-v9 haiku  #6 step 6 add: outline                   new 7/7 old 25/25  $0.252 316s  +386/-136 in 5 files  DENIALS 1
+  bunnyhug-v9 haiku  #4 step 9 edit: text rules               new 5/5 old 38/38  $0.015 47s  +9/-4 in 2 files
+  bunnyhug-v9 haiku  #2 step 10 add: duplicate a block         new 5/5 old 42/42  $0.049 147s  +107/-5 in 7 files  DENIALS 2
+  bunnyhug-v9 haiku  #5 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.034 134s  +116/-54 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #12 step 10 add: duplicate a block         new 5/5 old 42/42  $0.040 120s  +94/-8 in 8 files
+  bunnyhug-v9 haiku  #4 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 89s  +106/-3 in 7 files  DENIALS 1
+  bunnyhug-v9 haiku  #3 step 10 add: duplicate a block         new 5/5 old 42/42  $0.062 144s  +102/-3 in 9 files  DENIALS 1
+  bunnyhug-v9 haiku  #6 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.038 159s  +217/-46 in 1 files  DENIALS 1
+  bunnyhug-v9 haiku  #5 step 8 add: a library                 new 6/6 old 33/33  $0.051 192s  +239/-13 in 5 files  DENIALS 2
+  bunnyhug-v9 haiku  #6 step 8 add: a library                 new 6/6 old 33/33  $0.032 115s  +206/-0 in 3 files
+  bunnyhug-v9 haiku  #7 step 6 add: outline                   new 7/7 old 25/25  $0.214 308s  +441/-87 in 5 files  DENIALS 1
+  bunnyhug-v9 haiku  #5 step 9 edit: text rules               new 5/5 old 38/38  $0.028 92s  +57/-30 in 5 files  DENIALS 1
+  ponytail  haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.055 248s  +245/-85 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #6 step 9 edit: text rules               new 5/5 old 38/38  $0.037 88s  +63/-21 in 4 files
+  bunnyhug-v9 haiku  #7 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.031 121s  +159/-50 in 4 files  DENIALS 2
+  bunnyhug-v9 haiku  #8 step 6 add: outline                   new 7/7 old 25/25  $0.348 412s  +440/-96 in 5 files  DENIALS 2
+  ponytail  haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.032 126s  +115/-24 in 1 files  DENIALS 1
+  bunnyhug-v9 haiku  #6 step 10 add: duplicate a block         new 5/5 old 42/42  $0.053 117s  +101/-3 in 6 files  DENIALS 1
+  bunnyhug-v9 haiku  #9 step 6 add: outline                   new 7/7 old 25/25  $0.464 438s  +379/-51 in 12 files  DENIALS 2
+  bunnyhug-v9 haiku  #5 step 10 add: duplicate a block         new 4/5 old 42/42  $0.089 146s  +118/-5 in 7 files  DENIALS 2
+  bunnyhug-v9 haiku  #7 step 8 add: a library                 new 6/6 old 33/33  $0.033 112s  +224/-0 in 3 files
+  ponytail  haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.024 88s  +94/-1 in 2 files
+  bunnyhug-v9 haiku  #7 step 9 edit: text rules               new 5/5 old 38/38  $0.017 53s  +17/-7 in 4 files  DENIALS 2
+  bunnyhug-v9 haiku  #8 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.037 142s  +168/-61 in 4 files
+  ponytail  haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.019 59s  +42/-17 in 5 files  DENIALS 1
+  ponytail  haiku  #10 step 6 add: outline                   new 7/7 old 25/25  $0.046 207s  +172/-71 in 4 files  DENIALS 2
+  bunnyhug-v9 haiku  #9 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.113 226s  +284/-279 in 5 files  DENIALS 2
+  bunnyhug-v9 haiku  #7 step 10 add: duplicate a block         new 5/5 old 42/42  $0.034 106s  +109/-4 in 6 files
+  ponytail  haiku  #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.025 75s  +56/-2 in 5 files  DENIALS 2
+  ponytail  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.087 268s  +173/-71 in 4 files  DENIALS 1
+  bunnyhug-v9 haiku  #8 step 8 add: a library                 new 6/6 old 33/33  $0.039 145s  +215/-0 in 2 files
+  bunnyhug-v9 haiku  #8 step 9 edit: text rules               new 5/5 old 38/38  $0.026 56s  +13/-4 in 2 files
+  bunnyhug-v9 haiku  #9 step 8 add: a library                 new 6/6 old 33/33  $0.037 132s  +199/-27 in 7 files  DENIALS 1
+  ponytail  haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.033 130s  +76/-35 in 2 files
+  ponytail  haiku  #12 step 6 add: outline                   new 7/7 old 25/25  $0.048 196s  +187/-71 in 4 files  DENIALS 1
+  ponytail  haiku  #10 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.041 252s  +86/-37 in 2 files  DENIALS 1
+  bunnyhug-v9 haiku  #9 step 9 edit: text rules               new 5/5 old 38/38  $0.026 86s  +38/-23 in 4 files  DENIALS 2
+  ponytail  haiku  #11 step 6 add: outline                   new 7/7 old 25/25  $0.155 276s  +207/-62 in 4 files
+  bunnyhug-v9 haiku  #8 step 10 add: duplicate a block         new 5/5 old 42/42  $0.057 157s  +115/-4 in 6 files  DENIALS 1
+  ponytail  haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.025 103s  +114/-25 in 3 files
+  ponytail  haiku  #12 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.022 87s  +69/-16 in 1 files
+  ponytail  haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.023 69s  +35/-22 in 5 files  DENIALS 1
+  ponytail  haiku  #10 step 8 add: a library                 new 6/6 old 33/33  $0.033 137s  +178/-32 in 2 files  DENIALS 1
+  ponytail  haiku  #12 step 8 add: a library                 new 6/6 old 33/33  $0.020 74s  +133/-0 in 1 files
+  ponytail  haiku  #11 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.030 118s  +102/-31 in 1 files  DENIALS 1
+  bunnyhug-v9 haiku  #9 step 10 add: duplicate a block         new 5/5 old 42/42  $0.110 164s  +110/-14 in 12 files  DENIALS 1
+  ponytail  haiku  #10 step 9 edit: text rules               new 5/5 old 38/38  $0.023 66s  +34/-17 in 4 files  DENIALS 1
+  ponytail  haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.024 86s  +52/-4 in 5 files  DENIALS 2
+  ponytail  haiku  #12 step 9 edit: text rules               new 5/5 old 38/38  $0.018 62s  +30/-19 in 5 files  DENIALS 1
+  ponytail  haiku  #2 step 6 add: outline                   new 7/7 old 25/25  $0.052 222s  +173/-63 in 4 files
+  ponytail  haiku  #10 step 10 add: duplicate a block         new 5/5 old 42/42  $0.016 48s  +59/-4 in 5 files  DENIALS 1
+  ponytail  haiku  #11 step 8 add: a library                 new 6/6 old 33/33  $0.031 122s  +178/-10 in 3 files
+  ponytail  haiku  #12 step 10 add: duplicate a block         new 4/5 old 42/42  $0.023 87s  +56/-8 in 5 files
+  ponytail  haiku  #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.029 111s  +136/-71 in 1 files
+  ponytail  haiku  #11 step 9 edit: text rules               new 5/5 old 38/38  $0.026 76s  +36/-21 in 5 files  DENIALS 2
+  ponytail  haiku  #3 step 6 add: outline                   new 7/7 old 25/25  $0.082 257s  +269/-74 in 4 files  DENIALS 1
+  ponytail  haiku  #11 step 10 add: duplicate a block         new 4/5 old 42/42  $0.022 75s  +78/-7 in 5 files
+  ponytail  haiku  #4 step 6 add: outline                   new 7/7 old 24/25  $0.050 183s  +160/-73 in 4 files  DENIALS 1
+  ponytail  haiku  #5 step 6 add: outline                   new 7/7 old 25/25  $0.054 245s  +182/-83 in 4 files  DENIALS 1
+  ponytail  haiku  #3 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.037 143s  +147/-145 in 1 files  DENIALS 1
+  ponytail  haiku  #6 step 6 add: outline                   new 7/7 old 25/25  $0.058 241s  +170/-72 in 4 files  DENIALS 1
+  ponytail  haiku  #4 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.028 108s  +133/-54 in 1 files  DENIALS 1
+  ponytail  haiku  #3 step 8 add: a library                 new 6/6 old 33/33  $0.021 69s  +97/-0 in 2 files  DENIALS 2
+  ponytail  haiku  #5 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.032 133s  +130/-63 in 2 files  DENIALS 1
+  ponytail  haiku  #7 step 6 add: outline                   new 7/7 old 25/25  $0.048 202s  +202/-63 in 4 files  DENIALS 2
+  ponytail  haiku  #2 step 8 add: a library                 new 6/6 old 33/33  $0.052 308s  +238/-73 in 4 files  DENIALS 1
+  ponytail  haiku  #6 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.027 103s  +108/-19 in 2 files
+  ponytail  haiku  #3 step 9 edit: text rules               new 5/5 old 38/38  $0.018 55s  +44/-21 in 5 files
+  ponytail  haiku  #4 step 8 add: a library                 new 6/6 old 33/33  $0.032 126s  +127/-39 in 4 files
+  ponytail  haiku  #2 step 9 edit: text rules               new 5/5 old 38/38  $0.024 85s  +29/-14 in 4 files
+  ponytail  haiku  #7 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.025 110s  +88/-20 in 1 files
+  ponytail  haiku  #6 step 8 add: a library                 new 6/6 old 33/33  $0.025 99s  +154/-18 in 3 files
+  ponytail  haiku  #5 step 8 add: a library                 new 6/6 old 33/33  $0.030 126s  +170/-12 in 3 files
+  ponytail  haiku  #3 step 10 add: duplicate a block         new 5/5 old 42/42  $0.025 86s  +50/-4 in 5 files  DENIALS 2
+  ponytail  haiku  #4 step 9 edit: text rules               new 5/5 old 38/38  $0.016 56s  +21/-8 in 4 files  DENIALS 1
+  ponytail  haiku  #6 step 9 edit: text rules               new 5/5 old 38/38  $0.025 75s  +35/-16 in 5 files  DENIALS 1
+  ponytail  haiku  #5 step 9 edit: text rules               new 5/5 old 38/38  $0.022 65s  +34/-19 in 5 files  DENIALS 2
+  ponytail  haiku  #2 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 107s  +44/-3 in 5 files
+  ponytail  haiku  #7 step 8 add: a library                 new 6/6 old 33/33  $0.023 93s  +137/-11 in 3 files  DENIALS 1
+  ponytail  haiku  #4 step 10 add: duplicate a block         new 5/5 old 42/42  $0.026 90s  +43/-8 in 5 files  DENIALS 1
+  ponytail  haiku  #6 step 10 add: duplicate a block         new 5/5 old 42/42  $0.027 91s  +53/-19 in 5 files  DENIALS 2
+  ponytail  haiku  #5 step 10 add: duplicate a block         new 4/5 old 42/42  $0.030 92s  +75/-19 in 5 files  DENIALS 1
+  ponytail  haiku  #7 step 9 edit: text rules               new 5/5 old 38/38  $0.031 88s  +36/-14 in 5 files  DENIALS 1
+  ponytail  haiku  #8 step 6 add: outline                   new 7/7 old 25/25  $0.057 231s  +200/-78 in 4 files  DENIALS 2
+  ponytail  haiku  #7 step 10 add: duplicate a block         new 5/5 old 42/42  $0.022 76s  +59/-1 in 5 files  DENIALS 2
+  ponytail  haiku  #9 step 6 add: outline                   new 7/7 old 25/25  $0.056 240s  +224/-70 in 4 files
+  ponytail  haiku  #8 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.033 125s  +108/-51 in 2 files  DENIALS 1
+  ponytail  haiku  #9 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.029 113s  +103/-63 in 1 files  DENIALS 1
+  ponytail  haiku  #8 step 8 add: a library                 new 5/6 old 33/33  $0.026 105s  +131/-45 in 4 files  DENIALS 1
+  ponytail  haiku  #9 step 8 add: a library                 new 6/6 old 33/33  $0.023 86s  +119/-0 in 1 files
+  ponytail  haiku  #8 step 9 edit: text rules               new 4/5 old 37/38  $0.020 60s  +22/-11 in 4 files  DENIALS 1
+  ponytail  haiku  #9 step 9 edit: text rules               new 5/5 old 38/38  $0.023 68s  +25/-10 in 5 files
+  ponytail  haiku  #8 step 10 add: duplicate a block         new 5/5 old 40/42  $0.031 96s  +49/-11 in 5 files  DENIALS 1
+  ponytail  haiku  #9 step 10 add: duplicate a block         new 5/5 old 42/42  $0.022 66s  +53/-4 in 5 files  DENIALS 1
+
+=== haiku: baseline n=13, ponytail n=13, bunnyhug-v8 n=13, bunnyhug-v9 n=13  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                 bunnyhug-v8                  |                 bunnyhug-v9                  
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |    92%   100%   0.024   115    252     3   250 |    92%   100%   0.019    93    132     2   152 |    92%   100%   0.037   166    294     6   283 |   100%   100%   0.033   162    309     7   308 
+1 add: edit and delete    |   100%   100%   0.017    73    149     3   363 |   100%   100%   0.014    57     79     2   223 |   100%   100%   0.023    93    149     4   406 |   100%   100%   0.023    90    171     5   433 
+2 add: command line, live |   100%   100%   0.042   195    421     5   527 |   100%   100%   0.030   136    218     4   311 |   100%   100%   0.050   221    398     6   556 |   100%   100%   0.052   213    425     7   616 
+3 edit: page names        |   100%   100%   0.027   118    102     5   583 |   100%   100%   0.020    83     58     4   331 |   100%   100%   0.031   116     98     3   594 |   100%   100%   0.031   135    104     4   659 
+4 add: tasks              |    92%   100%   0.042   166    292     5   775 |   100%   100%   0.024   100    174     4   413 |   100%    92%   0.045   169    299     6   776 |    92%   100%   0.046   187    299     7   842 
+5 edit: undo              |    92%    92%   0.038   159    220     5   934 |   100%   100%   0.030   133    118     4   487 |    92%   100%   0.084   235    307     7   977 |    92%    92%   0.091   243    317     7  1085 
+6 add: outline            |    92%    92%   0.207   328    427     5  1141 |   100%    92%   0.055   240    265     4   600 |   100%    92%   0.289   361    528     6  1259 |    92%    92%   0.263   347    522     6  1414 
+7 edit: SQLite storage    |    92%    92%   0.050   200    296     1  1207 |   100%   100%   0.030   118    139     1   657 |   100%    92%   0.047   162    302     2  1353 |    92%    92%   0.037   142    229     4  1502 
+8 add: a library          |   100%    92%   0.025    88    173     2  1343 |    92%   100%   0.025   103    166     3   768 |   100%    92%   0.030   109    163     3  1478 |    92%    92%   0.032   115    206     3  1666 
+9 edit: text rules        |    92%    92%   0.026    81     63     5  1375 |    92%    92%   0.023    66     51     5   788 |   100%    92%   0.025    72     45     4  1489 |    92%    85%   0.020    56     24     3  1672 
+10 add: duplicate a block  |    92%    85%   0.031    96     97     5  1437 |    77%    92%   0.025    86     60     5   827 |    85%    92%   0.045   139    104     7  1588 |    69%    77%   0.049   132    109     7  1768 
+whole sequence:
+  baseline  total cost $0.54  change-step churn 2396 lines  green at every step 10/13  checks passing at the end 100%  denials 81  session errors 0
+  ponytail  total cost $0.31  change-step churn 1384 lines  green at every step 7/13  checks passing at the end 100%  denials 107  session errors 0
+  bunnyhug-v8 total cost $0.81  change-step churn 2396 lines  green at every step 8/13  checks passing at the end 100%  denials 103  session errors 0
+  bunnyhug-v9 total cost $0.76  change-step churn 2450 lines  green at every step 9/13  checks passing at the end 100%  denials 94  session errors 0

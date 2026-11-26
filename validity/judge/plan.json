@@ -1,0 +1,542 @@
+[
+ {
+  "id": "mixed-00",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/baseline__haiku__0",
+   "ui-20261123-124603/ponytail__haiku__0",
+   "ui-20261124-144145/ken__haiku__0",
+   "ui-20261123-124603/bunnyhug-v8__haiku__0"
+  ]
+ },
+ {
+  "id": "mixed-01",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/ponytail__haiku__1",
+   "ui-20261124-144145/ken__haiku__1",
+   "ui-20261123-124603/bunnyhug-v8__haiku__1",
+   "ui-20261123-124603/baseline__haiku__1"
+  ]
+ },
+ {
+  "id": "mixed-02",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__10",
+   "ui-20261123-124603/bunnyhug-v8__haiku__2",
+   "ui-20261123-124603/baseline__haiku__2",
+   "ui-20261123-124603/ponytail__haiku__2"
+  ]
+ },
+ {
+  "id": "mixed-03",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/bunnyhug-v8__haiku__3",
+   "ui-20261123-124603/baseline__haiku__3",
+   "ui-20261123-124603/ponytail__haiku__3",
+   "ui-20261124-144145/ken__haiku__11"
+  ]
+ },
+ {
+  "id": "mixed-04",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/bunnyhug-v8__haiku__4",
+   "ui-20261124-144145/ken__haiku__12",
+   "ui-20261123-124603/ponytail__haiku__4",
+   "ui-20261123-124603/baseline__haiku__4"
+  ]
+ },
+ {
+  "id": "mixed-05",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__13",
+   "ui-20261123-124603/ponytail__haiku__5",
+   "ui-20261123-124603/baseline__haiku__5",
+   "ui-20261123-124603/bunnyhug-v8__haiku__5"
+  ]
+ },
+ {
+  "id": "mixed-06",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/ponytail__haiku__6",
+   "ui-20261123-124603/baseline__haiku__6",
+   "ui-20261123-143942/bunnyhug-v8__haiku__0",
+   "ui-20261124-144145/ken__haiku__14"
+  ]
+ },
+ {
+  "id": "mixed-07",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/baseline__haiku__0",
+   "ui-20261123-143942/bunnyhug-v8__haiku__1",
+   "ui-20261124-144145/ken__haiku__15",
+   "ui-20261123-143942/ponytail__haiku__0"
+  ]
+ },
+ {
+  "id": "mixed-08",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/baseline__haiku__1",
+   "ui-20261123-143942/ponytail__haiku__1",
+   "ui-20261124-144145/ken__haiku__16",
+   "ui-20261123-143942/bunnyhug-v8__haiku__10"
+  ]
+ },
+ {
+  "id": "mixed-09",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__10",
+   "ui-20261124-144145/ken__haiku__17",
+   "ui-20261123-143942/bunnyhug-v8__haiku__11",
+   "ui-20261123-143942/baseline__haiku__10"
+  ]
+ },
+ {
+  "id": "mixed-10",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__18",
+   "ui-20261123-143942/bunnyhug-v8__haiku__12",
+   "ui-20261123-143942/baseline__haiku__11",
+   "ui-20261123-143942/ponytail__haiku__11"
+  ]
+ },
+ {
+  "id": "mixed-11",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__2",
+   "ui-20261123-143942/baseline__haiku__12",
+   "ui-20261123-143942/ponytail__haiku__12",
+   "ui-20261124-144145/ken__haiku__19"
+  ]
+ },
+ {
+  "id": "mixed-12",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__3",
+   "ui-20261124-144145/ken__haiku__2",
+   "ui-20261123-143942/ponytail__haiku__2",
+   "ui-20261123-143942/baseline__haiku__2"
+  ]
+ },
+ {
+  "id": "mixed-13",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__3",
+   "ui-20261123-143942/ponytail__haiku__3",
+   "ui-20261123-143942/baseline__haiku__3",
+   "ui-20261123-143942/bunnyhug-v8__haiku__4"
+  ]
+ },
+ {
+  "id": "mixed-14",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__4",
+   "ui-20261123-143942/baseline__haiku__4",
+   "ui-20261123-143942/bunnyhug-v8__haiku__5",
+   "ui-20261124-144145/ken__haiku__4"
+  ]
+ },
+ {
+  "id": "mixed-15",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/baseline__haiku__5",
+   "ui-20261123-143942/bunnyhug-v8__haiku__6",
+   "ui-20261124-144145/ken__haiku__5",
+   "ui-20261123-143942/ponytail__haiku__5"
+  ]
+ },
+ {
+  "id": "mixed-16",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/baseline__haiku__6",
+   "ui-20261123-143942/ponytail__haiku__6",
+   "ui-20261124-144145/ken__haiku__6",
+   "ui-20261123-143942/bunnyhug-v8__haiku__7"
+  ]
+ },
+ {
+  "id": "mixed-17",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__7",
+   "ui-20261124-144145/ken__haiku__7",
+   "ui-20261123-143942/bunnyhug-v8__haiku__8",
+   "ui-20261123-143942/baseline__haiku__7"
+  ]
+ },
+ {
+  "id": "mixed-18",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__8",
+   "ui-20261123-143942/bunnyhug-v8__haiku__9",
+   "ui-20261123-143942/baseline__haiku__8",
+   "ui-20261123-143942/ponytail__haiku__8"
+  ]
+ },
+ {
+  "id": "mixed-19",
+  "kind": "mixed",
+  "models": [
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "order": [
+   "ui-20261123-171057/bunnyhug-v8__haiku__0",
+   "ui-20261123-143942/baseline__haiku__9",
+   "ui-20261123-143942/ponytail__haiku__9",
+   "ui-20261124-144145/ken__haiku__9"
+  ]
+ },
+ {
+  "id": "same-baseline-0",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/baseline__haiku__0",
+   "ui-20261123-143942/baseline__haiku__5",
+   "ui-20261123-143942/baseline__haiku__3",
+   "ui-20261123-124603/baseline__haiku__2"
+  ]
+ },
+ {
+  "id": "same-baseline-1",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/baseline__haiku__6",
+   "ui-20261123-143942/baseline__haiku__7",
+   "ui-20261123-143942/baseline__haiku__0",
+   "ui-20261123-124603/baseline__haiku__1"
+  ]
+ },
+ {
+  "id": "same-baseline-2",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/baseline__haiku__4",
+   "ui-20261123-143942/baseline__haiku__11",
+   "ui-20261123-143942/baseline__haiku__6",
+   "ui-20261123-143942/baseline__haiku__1"
+  ]
+ },
+ {
+  "id": "same-baseline-3",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/baseline__haiku__5",
+   "ui-20261123-143942/baseline__haiku__10",
+   "ui-20261123-124603/baseline__haiku__3",
+   "ui-20261123-143942/baseline__haiku__2"
+  ]
+ },
+ {
+  "id": "same-baseline-4",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/baseline__haiku__4",
+   "ui-20261123-143942/baseline__haiku__8",
+   "ui-20261123-143942/baseline__haiku__9",
+   "ui-20261123-143942/baseline__haiku__12"
+  ]
+ },
+ {
+  "id": "same-ponytail-0",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/ponytail__haiku__5",
+   "ui-20261123-124603/ponytail__haiku__0",
+   "ui-20261123-143942/ponytail__haiku__1",
+   "ui-20261123-143942/ponytail__haiku__3"
+  ]
+ },
+ {
+  "id": "same-ponytail-1",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__4",
+   "ui-20261123-143942/ponytail__haiku__10",
+   "ui-20261123-143942/ponytail__haiku__5",
+   "ui-20261123-143942/ponytail__haiku__9"
+  ]
+ },
+ {
+  "id": "same-ponytail-2",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__6",
+   "ui-20261123-143942/ponytail__haiku__0",
+   "ui-20261123-124603/ponytail__haiku__3",
+   "ui-20261123-124603/ponytail__haiku__4"
+  ]
+ },
+ {
+  "id": "same-ponytail-3",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/ponytail__haiku__8",
+   "ui-20261123-143942/ponytail__haiku__12",
+   "ui-20261123-143942/ponytail__haiku__7",
+   "ui-20261123-124603/ponytail__haiku__6"
+  ]
+ },
+ {
+  "id": "same-ponytail-4",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/ponytail__haiku__2",
+   "ui-20261123-143942/ponytail__haiku__11",
+   "ui-20261123-124603/ponytail__haiku__1",
+   "ui-20261123-143942/ponytail__haiku__2"
+  ]
+ },
+ {
+  "id": "same-ken-0",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__0",
+   "ui-20261124-144145/ken__haiku__7",
+   "ui-20261124-144145/ken__haiku__15",
+   "ui-20261124-144145/ken__haiku__18"
+  ]
+ },
+ {
+  "id": "same-ken-1",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__16",
+   "ui-20261124-144145/ken__haiku__6",
+   "ui-20261124-144145/ken__haiku__5",
+   "ui-20261124-144145/ken__haiku__19"
+  ]
+ },
+ {
+  "id": "same-ken-2",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__14",
+   "ui-20261124-144145/ken__haiku__2",
+   "ui-20261124-144145/ken__haiku__13",
+   "ui-20261124-144145/ken__haiku__8"
+  ]
+ },
+ {
+  "id": "same-ken-3",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__17",
+   "ui-20261124-144145/ken__haiku__12",
+   "ui-20261124-144145/ken__haiku__9",
+   "ui-20261124-144145/ken__haiku__11"
+  ]
+ },
+ {
+  "id": "same-ken-4",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261124-144145/ken__haiku__3",
+   "ui-20261124-144145/ken__haiku__4",
+   "ui-20261124-144145/ken__haiku__1",
+   "ui-20261124-144145/ken__haiku__10"
+  ]
+ },
+ {
+  "id": "same-bunnyhug-0",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__9",
+   "ui-20261123-143942/bunnyhug-v8__haiku__4",
+   "ui-20261123-143942/bunnyhug-v8__haiku__7",
+   "ui-20261123-171057/bunnyhug-v8__haiku__0"
+  ]
+ },
+ {
+  "id": "same-bunnyhug-1",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__0",
+   "ui-20261123-143942/bunnyhug-v8__haiku__12",
+   "ui-20261123-124603/bunnyhug-v8__haiku__4",
+   "ui-20261123-124603/bunnyhug-v8__haiku__2"
+  ]
+ },
+ {
+  "id": "same-bunnyhug-2",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__8",
+   "ui-20261123-124603/bunnyhug-v8__haiku__3",
+   "ui-20261123-143942/bunnyhug-v8__haiku__3",
+   "ui-20261123-124603/bunnyhug-v8__haiku__1"
+  ]
+ },
+ {
+  "id": "same-bunnyhug-3",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-143942/bunnyhug-v8__haiku__10",
+   "ui-20261123-124603/bunnyhug-v8__haiku__0",
+   "ui-20261123-143942/bunnyhug-v8__haiku__5",
+   "ui-20261123-143942/bunnyhug-v8__haiku__1"
+  ]
+ },
+ {
+  "id": "same-bunnyhug-4",
+  "kind": "same",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "order": [
+   "ui-20261123-124603/bunnyhug-v8__haiku__5",
+   "ui-20261123-143942/bunnyhug-v8__haiku__6",
+   "ui-20261123-143942/bunnyhug-v8__haiku__11",
+   "ui-20261123-143942/bunnyhug-v8__haiku__2"
+  ]
+ }
+]

@@ -1,0 +1,2 @@
+haiku: offered to the session True; loaded False; first tool call Write; cost $0.004
+opus: offered to the session True; loaded True; first tool call Skill; cost $0.143

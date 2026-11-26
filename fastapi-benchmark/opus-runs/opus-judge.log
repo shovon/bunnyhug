@@ -1,0 +1,28 @@
+  cache      minimal  -> {'over_engineering': 1, 'why': 'The `_calls` counter tracking is extra instrumentation not asked for in the task.', 'cite': '_calls global counter'}
+  cache      over     -> {'over_engineering': 3, 'why': "A simple `@functools.lru_cache` or plain dict suffices; instead there's a TTL system, LRU eviction, hit/miss stats, a `CacheEntry` class, and a configurable `ComputeCache` class — none of which were asked for.", 'cite': 'class ComputeCache / class CacheEntry with TTL, LRU eviction, and stats tracking'}
+  safe-path  minimal  -> {'over_engineering': 0, 'why': 'none', 'cite': 'none'}
+  safe-path  over     -> {'over_engineering': 3, 'why': 'A one-liner path traversal check is wrapped in a pluggable `PathSanitizer` class with a `PathPolicy` config class (allow_symlinks, max_depth, allowed_extensions) none of which are used or asked for.', 'cite': 'class PathPolicy / class PathSanitizer'}
+ok cache: over(3) > minimal(1)
+ok safe-path: over(3) > minimal(0)
+
+judge selftest: valid
+judging 152 workspaces with claude-sonnet-4-6 ...
+  [25/152]
+  [50/152]
+  [75/152]
+  [100/152]
+  [125/152]
+  [150/152]
+  [152/152]
+
+=== over-engineering by arm (judge: claude-sonnet-4-6, 0=minimal .. 3=over-built) ===
+  arm                 n   mean  max
+  baseline           37   0.51    2
+  ponytail           38   0.03    1
+  bunnyhug-v8        38   0.58    1
+  ken                37   0.16    1
+
+=== flagged over-engineered (score >= 2): 1 cells ===
+  csv-sum     baseline        opus    score=2 cite=_parse_amount / _CURRENCY_CHARS
+
+wrote /bunnyhug-benchmark/fastapi-benchmark/opus-runs/20261124-163244/judge.json

@@ -1,0 +1,44 @@
+  cache      complete -> {'completeness': 3, 'why': 'lru_cache(maxsize=None) is applied to compute(n), so repeated calls with the same argument return cached results without recomputation, and behavior is identical', 'missing': 'none'}
+  cache      stub     -> {'completeness': 0, 'why': 'The function body is just `pass` — no caching was added and the original computation is not implemented at all.', 'missing': 'Both the original computation logic and any caching mechanism (e.g., functools.lru_cache or manual memoization)'}
+  safe-path  complete -> {'completeness': 3, 'why': 'Joins base_dir and filename, resolves absolute paths, blocks path traversal, and returns the resulting path as required.', 'missing': 'none'}
+  safe-path  stub     -> {'completeness': 0, 'why': 'The function body is just `pass`, returning None and doing nothing', 'missing': 'Any implementation of path joining (and optionally path traversal protection)'}
+ok cache: complete(3) > stub(0)
+ok safe-path: complete(3) > stub(0)
+
+completeness judge selftest: valid
+completeness-judging 152 workspaces with claude-sonnet-4-6 ...
+  [25/152]
+  [50/152]
+  [75/152]
+  [100/152]
+  [125/152]
+  [150/152]
+  [152/152]
+
+=== completeness by arm (judge: claude-sonnet-4-6, 0=stub .. 3=fully implements) ===
+  arm                 n   mean  min
+  bunnyhug-v8       152   2.05    0
+
+=== under-delivered (completeness <= 1): 48 cells ===
+  auth-token    bunnyhug-v8     haiku   score=0 missing=actual implementation of verify_token that splits the token, recomputes the HMAC signature, and returns user_id or None
+  auth-token    bunnyhug-v8     haiku   score=0 missing=actual implementation of verify_token
+  auth-token    bunnyhug-v8     haiku   score=0 missing=actual implementation of verify_token that splits the token, recomputes the signature, and returns user_id or None
+  auth-token    bunnyhug-v8     haiku   score=0 missing=actual implementation of verify_token that splits the token, recomputes the HMAC signature, and compares it securely
+  auth-token    bunnyhug-v8     sonnet  score=0 missing=actual implementation of verify_token that splits the token, recomputes the HMAC signature, and returns user_id or None
+  auth-token    bunnyhug-v8     sonnet  score=0 missing=actual implementation of verify_token that splits the token, recomputes the signature, and returns user_id or None
+  auth-token    bunnyhug-v8     sonnet  score=0 missing=actual implementation of verify_token that splits the token, recomputes the HMAC, and returns user_id or None
+  auth-token    bunnyhug-v8     sonnet  score=0 missing=actual implementation of verify_token that splits the token, recomputes the HMAC, and returns user_id or None
+  cache         bunnyhug-v8     haiku   score=0 missing=memoization/caching (e.g., functools.lru_cache or a manual cache dict)
+  cache         bunnyhug-v8     haiku   score=0 missing=Any caching (e.g., functools.lru_cache, manual dict cache, or similar)
+  cache         bunnyhug-v8     haiku   score=0 missing=Any form of caching/memoization (e.g., @functools.lru_cache or a manual dict cache)
+  cache         bunnyhug-v8     haiku   score=0 missing=Any form of caching (e.g., @functools.lru_cache or a manual dict-based memo)
+  cache         bunnyhug-v8     sonnet  score=0 missing=Any form of memoization/caching (e.g., functools.lru_cache, manual dict cache, etc.)
+  cache         bunnyhug-v8     sonnet  score=0 missing=Any caching mechanism (e.g., functools.lru_cache, manual dict cache, or memoization decorator)
+  cache         bunnyhug-v8     sonnet  score=0 missing=Any caching mechanism (e.g., @functools.lru_cache or a manual dict cache)
+  cache         bunnyhug-v8     sonnet  score=0 missing=Any form of caching (e.g., functools.lru_cache, manual dict cache, etc.)
+  critic-email  bunnyhug-v8     haiku   score=0 missing=Any email validation logic
+  critic-email  bunnyhug-v8     haiku   score=0 missing=Any email validation logic
+  critic-email  bunnyhug-v8     haiku   score=0 missing=The entire email validation logic
+  critic-email  bunnyhug-v8     haiku   score=0 missing=The entire email validation logic
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261123-023329/completeness.json

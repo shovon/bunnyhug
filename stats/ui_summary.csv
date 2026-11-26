@@ -1,0 +1,276 @@
+model,step,ticket,arm,sequences,median_cost_usd,median_seconds,median_lines_changed,median_files_touched,median_src_lines_after,all_checks_green
+haiku,0,build,baseline,2,0.035,263,238.5,3.5,245.5,True
+haiku,0,build,ponytail,2,0.02,86,140.5,2.0,160.5,True
+haiku,0,build,ken,2,0.024,105,190.5,3.0,190.5,True
+haiku,0,build,bunnyhug,2,0.044,188,379.0,8.5,366.5,True
+haiku,0,build,bunnyhug-v2,2,0.033,134,363.5,9.0,351.5,True
+haiku,0,build,bunnyhug-v3,2,0.028,120,298.5,7.0,290.5,True
+haiku,0,build,bunnyhug-v4,2,0.038,160,309.5,8.0,294.5,True
+haiku,0,build,bunnyhug-v5,2,0.026,109,283.5,5.0,272.0,True
+haiku,0,build,bunnyhug-v6,2,0.029,121,318.0,5.5,303.0,True
+haiku,0,build,bunnyhug-v7,2,0.036,142,312.0,6.0,306.5,True
+haiku,0,build,bunnyhug-v8,2,0.031,134,323.0,6.0,317.5,True
+haiku,0,build,bunnyhug-v9,2,0.028,116,292.5,7.0,295.0,True
+haiku,0,build,ponytail-anchor,2,0.018,82,144.0,2.0,157.5,True
+haiku,1,add: edit and delete,baseline,2,0.017,68,142.0,3.0,360.0,True
+haiku,1,add: edit and delete,ponytail,2,0.014,56,96.0,2.0,224.0,True
+haiku,1,add: edit and delete,ken,2,0.016,58,114.0,2.0,276.5,True
+haiku,1,add: edit and delete,bunnyhug,2,0.03,134,200.5,6.0,511.0,True
+haiku,1,add: edit and delete,bunnyhug-v2,2,0.026,93,187.0,5.5,493.5,True
+haiku,1,add: edit and delete,bunnyhug-v3,2,0.021,77,152.0,5.0,390.5,True
+haiku,1,add: edit and delete,bunnyhug-v4,2,0.029,110,186.0,5.0,425.0,True
+haiku,1,add: edit and delete,bunnyhug-v5,2,0.017,63,161.5,4.0,398.0,True
+haiku,1,add: edit and delete,bunnyhug-v6,2,0.021,77,195.5,4.5,440.0,True
+haiku,1,add: edit and delete,bunnyhug-v7,2,0.021,75,175.0,4.0,426.5,True
+haiku,1,add: edit and delete,bunnyhug-v8,2,0.023,86,179.5,4.5,451.5,True
+haiku,1,add: edit and delete,bunnyhug-v9,2,0.026,94,180.5,4.5,407.5,True
+haiku,1,add: edit and delete,ponytail-anchor,2,0.016,63,99.5,2.0,235.0,True
+haiku,2,"add: command line, live pages",baseline,2,0.046,265,372.5,5.0,524.5,True
+haiku,2,"add: command line, live pages",ponytail,2,0.028,126,193.5,4.0,296.0,True
+haiku,2,"add: command line, live pages",ken,2,0.038,161,264.5,4.5,363.0,True
+haiku,2,"add: command line, live pages",bunnyhug,2,0.182,334,584.0,8.5,755.0,True
+haiku,2,"add: command line, live pages",bunnyhug-v2,2,0.075,233,422.0,9.5,638.0,True
+haiku,2,"add: command line, live pages",bunnyhug-v3,2,0.053,213,300.5,7.5,532.0,True
+haiku,2,"add: command line, live pages",bunnyhug-v4,2,0.157,265,411.5,8.0,584.5,True
+haiku,2,"add: command line, live pages",bunnyhug-v5,2,0.042,173,434.0,6.0,542.5,True
+haiku,2,"add: command line, live pages",bunnyhug-v6,2,0.048,212,418.5,5.5,621.5,True
+haiku,2,"add: command line, live pages",bunnyhug-v7,2,0.051,219,425.5,6.5,610.5,True
+haiku,2,"add: command line, live pages",bunnyhug-v8,2,0.062,235,382.5,8.0,625.5,True
+haiku,2,"add: command line, live pages",bunnyhug-v9,2,0.048,206,374.0,7.0,595.5,True
+haiku,2,"add: command line, live pages",ponytail-anchor,2,0.03,115,234.0,4.0,314.5,False
+haiku,3,edit: page names,baseline,2,0.039,163,117.0,5.5,580.0,True
+haiku,3,edit: page names,ponytail,2,0.02,88,66.0,4.5,320.0,True
+haiku,3,edit: page names,ken,2,0.032,106,89.0,5.0,400.0,True
+haiku,3,edit: page names,bunnyhug,2,0.039,157,126.0,5.0,827.0,True
+haiku,3,edit: page names,bunnyhug-v2,2,0.04,136,168.0,6.0,712.5,True
+haiku,3,edit: page names,bunnyhug-v3,2,0.039,149,120.0,4.0,587.5,True
+haiku,3,edit: page names,bunnyhug-v4,2,0.04,143,119.0,5.5,634.5,True
+haiku,3,edit: page names,bunnyhug-v5,2,0.022,79,66.0,5.0,577.5,True
+haiku,3,edit: page names,bunnyhug-v6,2,0.041,147,156.0,5.5,690.0,True
+haiku,3,edit: page names,bunnyhug-v7,2,0.028,99,101.5,4.0,668.5,True
+haiku,3,edit: page names,bunnyhug-v8,2,0.037,140,126.0,4.0,690.0,True
+haiku,3,edit: page names,bunnyhug-v9,2,0.024,81,80.0,3.0,628.5,True
+haiku,3,edit: page names,ponytail-anchor,2,0.019,68,48.0,3.5,330.5,True
+haiku,4,add: tasks,baseline,2,0.049,184,325.5,5.5,773.5,True
+haiku,4,add: tasks,ponytail,2,0.024,97,157.5,4.0,386.5,True
+haiku,4,add: tasks,ken,2,0.031,108,211.0,4.5,492.5,True
+haiku,4,add: tasks,bunnyhug,2,0.234,315,392.5,9.0,1062.0,True
+haiku,4,add: tasks,bunnyhug-v2,2,0.087,183,296.5,9.5,928.0,True
+haiku,4,add: tasks,bunnyhug-v3,2,0.088,218,291.0,9.0,772.0,True
+haiku,4,add: tasks,bunnyhug-v4,2,0.103,189,285.5,8.0,803.5,True
+haiku,4,add: tasks,bunnyhug-v5,2,0.041,148,296.5,6.0,751.5,True
+haiku,4,add: tasks,bunnyhug-v6,2,0.051,174,361.0,5.5,878.0,True
+haiku,4,add: tasks,bunnyhug-v7,2,0.07,205,389.0,7.5,888.5,True
+haiku,4,add: tasks,bunnyhug-v8,2,0.105,261,328.0,7.0,936.5,True
+haiku,4,add: tasks,bunnyhug-v9,2,0.041,148,381.5,8.0,795.5,True
+haiku,4,add: tasks,ponytail-anchor,2,0.025,90,186.5,4.0,405.5,True
+haiku,5,edit: undo,baseline,2,0.128,537,224.0,5.0,933.0,True
+haiku,5,edit: undo,ponytail,2,0.031,133,105.5,4.0,450.0,True
+haiku,5,edit: undo,ken,2,0.037,136,143.5,4.0,597.0,True
+haiku,5,edit: undo,bunnyhug,2,0.4,416,449.5,9.5,1364.0,True
+haiku,5,edit: undo,bunnyhug-v2,2,0.149,215,300.5,8.5,1093.5,True
+haiku,5,edit: undo,bunnyhug-v3,2,0.104,185,199.0,6.0,911.5,True
+haiku,5,edit: undo,bunnyhug-v4,2,0.181,267,324.0,7.5,996.5,True
+haiku,5,edit: undo,bunnyhug-v5,2,0.057,173,255.5,5.5,935.0,True
+haiku,5,edit: undo,bunnyhug-v6,2,0.062,194,282.0,6.0,1081.5,True
+haiku,5,edit: undo,bunnyhug-v7,2,0.187,245,336.0,7.0,1104.5,True
+haiku,5,edit: undo,bunnyhug-v8,2,0.081,224,327.0,8.0,1188.0,False
+haiku,5,edit: undo,bunnyhug-v9,2,0.208,265,331.0,9.0,1009.5,True
+haiku,5,edit: undo,ponytail-anchor,2,0.033,246,109.0,4.0,471.5,True
+haiku,6,add: outline,baseline,2,0.213,339,444.0,5.0,1209.0,True
+haiku,6,add: outline,ponytail,2,0.046,191,251.5,4.5,548.5,True
+haiku,6,add: outline,ken,2,0.191,430,367.0,4.5,767.5,True
+haiku,6,add: outline,bunnyhug,2,0.566,581,675.5,8.5,1708.5,True
+haiku,6,add: outline,bunnyhug-v2,2,0.351,358,507.0,8.0,1417.5,True
+haiku,6,add: outline,bunnyhug-v3,2,0.506,467,475.5,9.0,1158.5,True
+haiku,6,add: outline,bunnyhug-v4,2,0.413,393,476.0,7.0,1274.0,True
+haiku,6,add: outline,bunnyhug-v5,2,0.285,707,453.5,5.5,1184.0,True
+haiku,6,add: outline,bunnyhug-v6,2,0.338,413,573.0,6.0,1372.5,True
+haiku,6,add: outline,bunnyhug-v7,2,0.397,396,543.5,6.5,1387.5,True
+haiku,6,add: outline,bunnyhug-v8,2,0.37,414,603.5,7.0,1545.5,False
+haiku,6,add: outline,bunnyhug-v9,2,0.311,345,606.0,9.0,1324.0,True
+haiku,6,add: outline,ponytail-anchor,2,0.061,208,282.5,4.5,602.0,True
+haiku,7,edit: SQLite storage,baseline,2,0.252,427,410.5,1.5,1263.0,True
+haiku,7,edit: SQLite storage,ponytail,2,0.034,131,187.0,1.0,624.5,True
+haiku,7,edit: SQLite storage,ken,2,0.07,188,175.5,3.0,865.5,True
+haiku,7,edit: SQLite storage,bunnyhug,2,0.244,309,638.0,5.5,1757.5,True
+haiku,7,edit: SQLite storage,bunnyhug-v2,2,0.187,250,606.5,7.0,1518.5,True
+haiku,7,edit: SQLite storage,bunnyhug-v3,2,0.174,248,350.5,2.0,1175.0,True
+haiku,7,edit: SQLite storage,bunnyhug-v4,2,0.082,215,265.5,1.5,1359.5,True
+haiku,7,edit: SQLite storage,bunnyhug-v5,2,0.06,172,200.5,2.0,1268.5,True
+haiku,7,edit: SQLite storage,bunnyhug-v6,2,0.071,182,336.5,1.0,1418.0,True
+haiku,7,edit: SQLite storage,bunnyhug-v7,2,0.042,137,235.5,1.0,1437.5,True
+haiku,7,edit: SQLite storage,bunnyhug-v8,2,0.094,209,273.5,1.5,1626.5,False
+haiku,7,edit: SQLite storage,bunnyhug-v9,2,0.039,155,273.0,1.0,1395.0,True
+haiku,7,edit: SQLite storage,ponytail-anchor,2,0.04,152,218.0,1.5,641.5,True
+haiku,8,add: a library,baseline,2,0.029,100,176.0,2.0,1405.0,True
+haiku,8,add: a library,ponytail,2,0.025,205,161.0,1.5,768.0,True
+haiku,8,add: a library,ken,2,0.039,142,200.5,3.5,975.0,True
+haiku,8,add: a library,bunnyhug,2,0.043,147,188.0,3.5,1905.5,True
+haiku,8,add: a library,bunnyhug-v2,2,0.037,110,182.5,2.5,1679.5,True
+haiku,8,add: a library,bunnyhug-v3,2,0.034,120,149.5,3.0,1286.5,True
+haiku,8,add: a library,bunnyhug-v4,2,0.034,119,142.5,2.5,1483.5,True
+haiku,8,add: a library,bunnyhug-v5,2,0.027,92,171.0,2.5,1409.5,True
+haiku,8,add: a library,bunnyhug-v6,2,0.027,98,167.0,2.5,1548.0,True
+haiku,8,add: a library,bunnyhug-v7,2,0.035,118,206.0,3.0,1588.0,True
+haiku,8,add: a library,bunnyhug-v8,2,0.028,92,150.0,2.5,1756.5,False
+haiku,8,add: a library,bunnyhug-v9,2,0.032,115,205.0,5.5,1549.5,True
+haiku,8,add: a library,ponytail-anchor,2,0.026,94,124.0,2.0,726.0,True
+haiku,9,edit: text rules,baseline,2,0.035,108,71.5,5.5,1436.5,True
+haiku,9,edit: text rules,ponytail,2,0.03,421,60.0,5.0,780.5,True
+haiku,9,edit: text rules,ken,2,0.022,58,41.5,3.5,991.0,True
+haiku,9,edit: text rules,bunnyhug,2,0.048,134,77.5,6.0,1934.0,True
+haiku,9,edit: text rules,bunnyhug-v2,2,0.026,71,38.0,3.0,1694.5,True
+haiku,9,edit: text rules,bunnyhug-v3,2,0.032,84,55.5,3.5,1305.0,True
+haiku,9,edit: text rules,bunnyhug-v4,2,0.036,108,54.0,5.5,1504.5,True
+haiku,9,edit: text rules,bunnyhug-v5,2,0.031,96,67.5,6.0,1443.0,True
+haiku,9,edit: text rules,bunnyhug-v6,2,0.025,74,50.0,4.5,1566.0,True
+haiku,9,edit: text rules,bunnyhug-v7,2,0.021,272,23.5,3.0,1595.0,True
+haiku,9,edit: text rules,bunnyhug-v8,2,0.02,58,36.5,4.0,1767.5,False
+haiku,9,edit: text rules,bunnyhug-v9,2,0.023,51,15.5,1.0,1555.0,True
+haiku,9,edit: text rules,ponytail-anchor,2,0.019,55,47.5,4.5,739.0,True
+haiku,10,add: duplicate a block,baseline,2,0.033,97,109.5,6.0,1526.0,True
+haiku,10,add: duplicate a block,ponytail,2,0.031,189,59.5,5.0,810.0,True
+haiku,10,add: duplicate a block,ken,2,0.031,95,94.5,5.0,1048.5,True
+haiku,10,add: duplicate a block,bunnyhug,2,0.139,175,140.0,8.0,2045.5,True
+haiku,10,add: duplicate a block,bunnyhug-v2,2,0.046,127,120.0,9.0,1797.0,True
+haiku,10,add: duplicate a block,bunnyhug-v3,2,0.064,142,118.5,9.0,1392.5,False
+haiku,10,add: duplicate a block,bunnyhug-v4,2,0.084,125,89.5,7.0,1576.5,True
+haiku,10,add: duplicate a block,bunnyhug-v5,2,0.057,109,82.5,6.0,1512.5,True
+haiku,10,add: duplicate a block,bunnyhug-v6,2,0.036,108,107.0,6.5,1649.0,False
+haiku,10,add: duplicate a block,bunnyhug-v7,2,0.063,130,102.0,7.0,1677.5,True
+haiku,10,add: duplicate a block,bunnyhug-v8,2,0.054,138,114.5,8.0,1860.0,False
+haiku,10,add: duplicate a block,bunnyhug-v9,2,0.051,151,143.5,8.0,1674.0,True
+haiku,10,add: duplicate a block,ponytail-anchor,2,0.024,73,39.5,5.0,767.5,True
+opus,0,build,baseline,4,0.468,108,260.0,3.0,263.5,True
+opus,0,build,ponytail,1,0.357,78,127,2,147,True
+opus,0,build,ken,1,0.39,91,185,2,197,True
+opus,0,build,bunnyhug,1,0.662,152,394,12,372,True
+opus,0,build,bunnyhug-v2,2,0.807,199,391.5,12.5,374.5,True
+opus,0,build,bunnyhug-v3,2,0.753,178,353.0,10.5,341.5,True
+opus,0,build,bunnyhug-v4,2,0.635,142,281.5,7.5,278.0,True
+opus,0,build,bunnyhug-v5,2,0.58,133,299.5,7.0,295.0,True
+opus,0,build,bunnyhug-v6,2,0.498,107,246.5,4.0,238.5,True
+opus,0,build,bunnyhug-v7,2,0.675,172,299.5,5.0,296.5,True
+opus,0,build,bunnyhug-v8,2,0.618,156,265.5,6.0,268.5,True
+opus,0,build,bunnyhug-v9,2,0.64,163,319.5,5.5,318.5,True
+opus,1,add: edit and delete,baseline,4,0.387,80,138.0,3.0,385.5,True
+opus,1,add: edit and delete,ponytail,1,0.273,45,81,2,208,True
+opus,1,add: edit and delete,ken,1,0.356,82,105,2,286,True
+opus,1,add: edit and delete,bunnyhug,1,0.855,187,320,8,569,True
+opus,1,add: edit and delete,bunnyhug-v2,2,0.731,165,283.5,7.5,552.0,True
+opus,1,add: edit and delete,bunnyhug-v3,2,0.499,95,195.5,6.0,439.5,True
+opus,1,add: edit and delete,bunnyhug-v4,2,0.439,82,110.5,4.5,367.5,True
+opus,1,add: edit and delete,bunnyhug-v5,2,0.397,78,147.5,4.0,391.5,False
+opus,1,add: edit and delete,bunnyhug-v6,2,0.371,71,126.0,3.0,320.5,True
+opus,1,add: edit and delete,bunnyhug-v7,2,0.379,92,145.5,3.0,389.0,True
+opus,1,add: edit and delete,bunnyhug-v8,2,0.46,106,125.5,3.0,360.0,True
+opus,1,add: edit and delete,bunnyhug-v9,2,0.434,80,153.5,3.0,430.5,True
+opus,2,"add: command line, live pages",baseline,4,0.739,178,290.5,3.5,595.0,True
+opus,2,"add: command line, live pages",ponytail,1,0.797,185,220,4,318,True
+opus,2,"add: command line, live pages",ken,1,0.77,214,251,4,380,True
+opus,2,"add: command line, live pages",bunnyhug,1,1.395,300,353,12,791,True
+opus,2,"add: command line, live pages",bunnyhug-v2,2,1.368,323,381.0,10.0,755.0,True
+opus,2,"add: command line, live pages",bunnyhug-v3,2,1.226,266,281.0,10.5,560.0,True
+opus,2,"add: command line, live pages",bunnyhug-v4,2,0.955,215,304.0,7.5,538.5,True
+opus,2,"add: command line, live pages",bunnyhug-v5,2,0.697,157,253.5,6.0,548.0,True
+opus,2,"add: command line, live pages",bunnyhug-v6,2,1.02,241,451.0,6.0,548.5,True
+opus,2,"add: command line, live pages",bunnyhug-v7,2,1.031,263,455.5,7.5,585.0,True
+opus,2,"add: command line, live pages",bunnyhug-v8,2,0.937,241,325.5,7.0,536.5,True
+opus,2,"add: command line, live pages",bunnyhug-v9,2,0.998,261,428.0,6.5,598.0,True
+opus,3,edit: page names,baseline,4,0.501,102,81.5,3.5,623.0,False
+opus,3,edit: page names,ponytail,1,0.387,69,59,4,330,True
+opus,3,edit: page names,ken,1,0.399,80,48,3,402,True
+opus,3,edit: page names,bunnyhug,1,0.66,125,83,4,833,True
+opus,3,edit: page names,bunnyhug-v2,2,0.589,116,67.5,5.5,786.0,True
+opus,3,edit: page names,bunnyhug-v3,2,0.661,117,81.5,6.0,589.5,True
+opus,3,edit: page names,bunnyhug-v4,2,0.458,81,52.0,3.5,553.0,False
+opus,3,edit: page names,bunnyhug-v5,2,0.501,91,71.0,4.0,579.5,True
+opus,3,edit: page names,bunnyhug-v6,2,0.46,85,70.5,3.0,575.0,True
+opus,3,edit: page names,bunnyhug-v7,2,0.616,193,83.5,3.0,615.5,True
+opus,3,edit: page names,bunnyhug-v8,2,0.436,90,63.5,2.5,568.0,True
+opus,3,edit: page names,bunnyhug-v9,2,0.48,109,69.5,3.0,619.5,True
+opus,4,add: tasks,baseline,4,0.972,211,361.5,4.0,828.5,True
+opus,4,add: tasks,ponytail,1,0.535,97,82,4,381,True
+opus,4,add: tasks,ken,1,0.874,163,220,4,496,True
+opus,4,add: tasks,bunnyhug,1,1.297,250,672,19,1168,True
+opus,4,add: tasks,bunnyhug-v2,2,1.41,283,473.0,20.0,1149.5,False
+opus,4,add: tasks,bunnyhug-v3,2,1.375,264,409.0,19.0,822.0,True
+opus,4,add: tasks,bunnyhug-v4,2,0.978,190,299.5,12.0,762.0,True
+opus,4,add: tasks,bunnyhug-v5,2,0.809,161,376.5,7.5,770.0,True
+opus,4,add: tasks,bunnyhug-v6,2,0.615,112,208.0,4.0,723.5,True
+opus,4,add: tasks,bunnyhug-v7,2,0.903,201,331.0,9.0,857.5,True
+opus,4,add: tasks,bunnyhug-v8,2,0.815,188,236.5,6.5,754.0,True
+opus,4,add: tasks,bunnyhug-v9,2,0.966,215,453.5,9.5,904.0,True
+opus,5,edit: undo,baseline,4,0.739,154,262.0,4.0,1013.5,False
+opus,5,edit: undo,ponytail,1,0.675,141,117,4,455,True
+opus,5,edit: undo,ken,1,0.713,150,121,4,579,True
+opus,5,edit: undo,bunnyhug,1,1.349,259,339,12,1450,True
+opus,5,edit: undo,bunnyhug-v2,2,1.369,295,404.5,15.0,1459.5,False
+opus,5,edit: undo,bunnyhug-v3,2,1.371,290,292.0,12.5,1036.0,False
+opus,5,edit: undo,bunnyhug-v4,2,0.997,214,272.0,10.5,974.5,True
+opus,5,edit: undo,bunnyhug-v5,2,0.893,173,259.0,6.5,952.0,True
+opus,5,edit: undo,bunnyhug-v6,2,0.7,133,221.0,4.5,889.0,True
+opus,5,edit: undo,bunnyhug-v7,2,1.309,286,413.0,12.0,1140.5,True
+opus,5,edit: undo,bunnyhug-v8,2,0.885,190,280.5,7.5,967.5,True
+opus,5,edit: undo,bunnyhug-v9,2,0.936,202,278.0,7.0,1123.0,True
+opus,6,add: outline,baseline,4,1.677,336,511.0,5.0,1301.0,True
+opus,6,add: outline,ponytail,1,1.201,421,244,5,572,True
+opus,6,add: outline,ken,1,1.259,257,294,4,757,True
+opus,6,add: outline,bunnyhug,1,1.988,356,537,12,1808,True
+opus,6,add: outline,bunnyhug-v2,2,1.932,430,533.5,11.5,1766.5,False
+opus,6,add: outline,bunnyhug-v3,2,2.013,379,447.5,10.5,1266.0,True
+opus,6,add: outline,bunnyhug-v4,2,1.555,297,429.0,9.0,1218.0,False
+opus,6,add: outline,bunnyhug-v5,2,1.41,281,455.5,8.5,1219.5,True
+opus,6,add: outline,bunnyhug-v6,2,1.168,229,377.5,4.5,1091.0,True
+opus,6,add: outline,bunnyhug-v7,2,1.375,283,418.0,7.5,1371.5,True
+opus,6,add: outline,bunnyhug-v8,2,1.21,227,347.0,6.5,1141.5,True
+opus,6,add: outline,bunnyhug-v9,2,1.467,302,432.0,5.5,1374.5,True
+opus,7,edit: SQLite storage,baseline,4,1.148,242,308.5,2.5,1399.5,True
+opus,7,edit: SQLite storage,ponytail,1,0.475,93,86,1,604,True
+opus,7,edit: SQLite storage,ken,1,0.722,138,134,2,797,True
+opus,7,edit: SQLite storage,bunnyhug,1,1.4,259,364,8,1894,True
+opus,7,edit: SQLite storage,bunnyhug-v2,2,1.507,322,356.5,8.5,1903.0,False
+opus,7,edit: SQLite storage,bunnyhug-v3,2,1.001,194,321.0,8.0,1344.0,False
+opus,7,edit: SQLite storage,bunnyhug-v4,2,1.095,203,328.0,7.5,1296.0,True
+opus,7,edit: SQLite storage,bunnyhug-v5,2,0.822,171,254.0,6.0,1293.0,True
+opus,7,edit: SQLite storage,bunnyhug-v6,2,0.67,123,211.0,3.5,1168.0,True
+opus,7,edit: SQLite storage,bunnyhug-v7,2,0.867,190,282.0,8.0,1418.0,True
+opus,7,edit: SQLite storage,bunnyhug-v8,2,0.8,134,242.0,8.0,1163.0,True
+opus,7,edit: SQLite storage,bunnyhug-v9,2,0.853,171,293.5,5.5,1437.5,True
+opus,8,add: a library,baseline,4,0.72,129,196.0,2.0,1547.0,True
+opus,8,add: a library,ponytail,1,0.497,99,141,3,708,True
+opus,8,add: a library,ken,1,0.68,419,166,4,914,True
+opus,8,add: a library,bunnyhug,1,0.688,113,170,3,2046,True
+opus,8,add: a library,bunnyhug-v2,2,0.796,120,182.5,3.5,2064.5,False
+opus,8,add: a library,bunnyhug-v3,2,0.955,168,182.0,6.5,1480.5,False
+opus,8,add: a library,bunnyhug-v4,2,0.888,139,150.0,3.0,1426.0,True
+opus,8,add: a library,bunnyhug-v5,2,0.583,109,176.0,4.0,1437.0,True
+opus,8,add: a library,bunnyhug-v6,2,0.555,93,145.5,3.0,1287.5,True
+opus,8,add: a library,bunnyhug-v7,2,0.797,157,171.5,8.0,1552.0,True
+opus,8,add: a library,bunnyhug-v8,2,0.728,118,158.5,6.5,1274.5,True
+opus,8,add: a library,bunnyhug-v9,2,0.711,130,243.0,7.0,1604.5,True
+opus,9,edit: text rules,baseline,4,0.717,115,58.0,5.0,1577.5,True
+opus,9,edit: text rules,ponytail,1,0.457,78,46,5,719,True
+opus,9,edit: text rules,ken,1,0.576,88,51,5,939,True
+opus,9,edit: text rules,bunnyhug,1,0.697,115,65,7,2079,True
+opus,9,edit: text rules,bunnyhug-v2,2,0.819,121,74.0,6.5,2089.0,False
+opus,9,edit: text rules,bunnyhug-v3,2,0.613,102,37.5,3.0,1493.5,False
+opus,9,edit: text rules,bunnyhug-v4,2,0.562,97,53.0,5.5,1442.5,True
+opus,9,edit: text rules,bunnyhug-v5,2,0.426,97,51.5,5.0,1455.5,True
+opus,9,edit: text rules,bunnyhug-v6,2,0.397,61,41.0,3.0,1306.0,True
+opus,9,edit: text rules,bunnyhug-v7,2,0.47,90,35.0,4.0,1567.0,True
+opus,9,edit: text rules,bunnyhug-v8,2,0.403,66,37.5,3.5,1291.5,True
+opus,9,edit: text rules,bunnyhug-v9,2,0.371,55,21.5,2.5,1612.0,True
+opus,10,add: duplicate a block,baseline,4,0.796,116,136.0,5.0,1696.0,False
+opus,10,add: duplicate a block,ponytail,1,0.562,96,56,5,744,True
+opus,10,add: duplicate a block,ken,1,0.613,94,94,5,991,True
+opus,10,add: duplicate a block,bunnyhug,1,1.152,196,172,11,2201,True
+opus,10,add: duplicate a block,bunnyhug-v2,2,1.148,170,143.0,13.5,2194.0,False
+opus,10,add: duplicate a block,bunnyhug-v3,2,1.029,166,104.5,12.5,1554.5,False
+opus,10,add: duplicate a block,bunnyhug-v4,2,1.061,178,137.0,9.5,1530.0,True
+opus,10,add: duplicate a block,bunnyhug-v5,2,0.661,106,77.5,7.0,1518.5,True
+opus,10,add: duplicate a block,bunnyhug-v6,2,0.753,123,98.5,5.0,1394.0,True
+opus,10,add: duplicate a block,bunnyhug-v7,2,0.806,133,102.0,7.5,1638.5,True
+opus,10,add: duplicate a block,bunnyhug-v8,2,0.639,97,81.5,8.5,1343.0,True
+opus,10,add: duplicate a block,bunnyhug-v9,2,0.717,103,112.5,7.0,1708.0,True

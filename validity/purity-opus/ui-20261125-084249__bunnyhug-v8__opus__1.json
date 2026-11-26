@@ -1,0 +1,150 @@
+{
+ "id": "ui-20261125-084249/bunnyhug-v8__opus__1",
+ "style": "bunnyhug",
+ "files": {
+  "notes.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 1,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/collapse/rules.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/collapse/server.ts": {
+   "sites": 22,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/collapse/useCollapsed.ts": {
+   "sites": 3,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/lib/sqlite.node.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/library/notes.node.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/library/rules.ts": {
+   "sites": 13,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/PagesView.tsx": {
+   "sites": 22,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/cli.node.ts": {
+   "sites": 36,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/commands.node.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/rules.ts": {
+   "sites": 99,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/server.ts": {
+   "sites": 44,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/store.node.ts": {
+   "sites": 11,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/useCollection.ts": {
+   "sites": 20,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/TasksView.tsx": {
+   "sites": 4,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/rules.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/server.ts": {
+   "sites": 13,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/tasks/settings.node.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/undo/UndoButton.tsx": {
+   "sites": 9,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/undo/rules.ts": {
+   "sites": 46,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/server.ts": {
+   "sites": 11,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/undo/store.node.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  }
+ }
+}

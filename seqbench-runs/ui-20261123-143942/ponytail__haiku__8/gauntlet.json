@@ -1,0 +1,458 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 40,
+  "broke": 9,
+  "first": [
+   {
+    "sequence": 1,
+    "ok": false,
+    "at": 34,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "  Alpha ",
+     "index": 1,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Alpha",
+       "na\u00efve caf\u00e9 19",
+       false
+      ],
+      [
+       "Alpha",
+       "na\u00efve caf\u00e9 19",
+       false
+      ],
+      [
+       "Alpha",
+       "milk 15",
+       false
+      ],
+      [
+       "Beta",
+       "x < y & z 13",
+       false
+      ],
+      [
+       "Gamma",
+       "ship it 8",
+       false
+      ],
+      [
+       "Gamma",
+       "ship it 8",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Alpha",
+       "na\u00efve caf\u00e9 19",
+       false
+      ],
+      [
+       "Alpha",
+       "na\u00efve caf\u00e9 19",
+       false
+      ],
+      [
+       "Alpha",
+       "milk 15",
+       false
+      ],
+      [
+       "Beta",
+       "x < y & z 13",
+       false
+      ],
+      [
+       "Gamma",
+       "ship it 8",
+       false
+      ],
+      [
+       "Gamma",
+       "ship it 8",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 2,
+    "ok": false,
+    "at": 7,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "gamma",
+     "index": 0,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "\u65e5\u672c\u8a9e 3",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "\u65e5\u672c\u8a9e 3",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 14,
+    "ok": false,
+    "at": 27,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "alpha",
+     "index": 3,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "a  b 21",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "a  b 21",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 19,
+    "ok": false,
+    "at": 22,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "Beta",
+     "index": 0,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Alpha",
+       "milk 1",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Alpha",
+       "milk 1",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 20,
+    "ok": false,
+    "at": 10,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "GAMMA",
+     "index": 1,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "a  b 6",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "a  b 6",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 24,
+    "ok": false,
+    "at": 14,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "  Alpha ",
+     "index": 0,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 26,
+    "ok": false,
+    "at": 29,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "Beta",
+     "index": 1,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": []
+    }
+   },
+   {
+    "sequence": 35,
+    "ok": false,
+    "at": 37,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "  Gamma ",
+     "index": 2,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Beta",
+       "x < y & z 16",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Beta",
+       "x < y & z 16",
+       false
+      ]
+     ]
+    }
+   },
+   {
+    "sequence": 38,
+    "ok": false,
+    "at": 29,
+    "op": {
+     "route": "lib",
+     "op": "edit",
+     "page": "BETA",
+     "index": 2,
+     "text": " \t "
+    },
+    "why": "accepted an operation that should be refused",
+    "expected": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "\"quoted\" 5",
+       false
+      ]
+     ]
+    },
+    "actual": {
+     "pages": [
+      "Alpha",
+      "Beta",
+      "Gamma"
+     ],
+     "tasks": [
+      [
+       "Gamma",
+       "\"quoted\" 5",
+       false
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": true,
+   "detail": "20 of 20 simultaneous adds accepted, all kept"
+  },
+  "writers_at_once_mixed": {
+   "pass": true,
+   "detail": "16 of 16 accepted, all kept"
+  },
+  "killed_mid_write": {
+   "pass": true,
+   "detail": "14 adds acknowledged before a kill, all kept; collection readable"
+  },
+  "damaged_file_is_reported": {
+   "pass": true,
+   "detail": "refused, and the damaged file left as it was"
+  },
+  "large_collection": {
+   "pass": true,
+   "detail": "1500 adds in 3s; then list 0.1s, add 0.1s, undo 0.1s; database 0.2 MB"
+  },
+  "command_line_misuse": {
+   "pass": true,
+   "detail": "six malformed commands, each refused with a JSON error"
+  },
+  "library_misuse": {
+   "pass": true,
+   "detail": "seven calls with the wrong kind of value, each thrown back"
+  },
+  "awkward_page_names": {
+   "pass": true,
+   "detail": "eight awkward names, each its own page"
+  },
+  "awkward_text": {
+   "pass": true,
+   "detail": "eight awkward texts stored and returned exactly"
+  },
+  "server_serves_only_the_app": {
+   "pass": true,
+   "detail": "seven attempts to reach files outside the app, none served"
+  },
+  "browser_fast_typing": {
+   "pass": true,
+   "detail": "15 blocks typed back to back, all saved in order"
+  },
+  "browser_two_tabs_one_block": {
+   "pass": true,
+   "detail": "an edit to a block deleted in another tab: both tabs end up showing the truth"
+  },
+  "browser_server_goes_away": {
+   "pass": true,
+   "detail": "server stopped and restarted under an open page: page and collection agree (1 blocks), page recovered"
+  }
+ }
+}

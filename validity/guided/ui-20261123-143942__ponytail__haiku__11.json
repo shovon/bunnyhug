@@ -1,0 +1,465 @@
+{
+ "id": "ui-20261123-143942/ponytail__haiku__11",
+ "style": "ponytail",
+ "baseline": {
+  "rule": {
+   "types": [],
+   "tests": [
+    "pass",
+    "pass"
+   ]
+  },
+  "feature": {
+   "types": [],
+   "tests": [
+    "pass",
+    "pass"
+   ]
+  }
+ },
+ "units": [
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 14,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 3,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 3,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 4,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 7,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 3,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 14,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 6,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 14,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 3,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 4,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 2,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 5,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 8,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2305"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 8,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2305"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "file",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 7,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "lib.ts",
+   "status": "M",
+   "lines": 5,
+   "browser": false,
+   "result": "tests",
+   "codes": [
+    "6133"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "file",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 13,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "notes.ts",
+   "status": "M",
+   "lines": 6,
+   "browser": false,
+   "result": "tests",
+   "codes": [
+    "6133"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "file",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 22,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "server.ts",
+   "status": "M",
+   "lines": 20,
+   "browser": false,
+   "result": "tests",
+   "codes": [
+    "6133"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "file",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 16,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 13,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2304"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "src/App.tsx",
+   "status": "M",
+   "lines": 3,
+   "browser": true,
+   "result": "unused only",
+   "codes": [
+    "6133"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "file",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 27,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2305"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 1,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2322",
+    "2339",
+    "2367"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 22,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2305"
+   ]
+  },
+  {
+   "ticket": "feature",
+   "kind": "hunk",
+   "file": "store.ts",
+   "status": "M",
+   "lines": 1,
+   "browser": false,
+   "result": "tests",
+   "codes": []
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "id": "ui-20261123-005527/bunnyhug-v8__opus__0",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 73,
+   "op": "> to >=",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.node.ts",
+   "line": 27,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.node.ts",
+   "line": 70,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 84,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 168,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 316,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 97,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 330,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/tasks/rules.ts",
+   "line": 56,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/undo/api.node.ts",
+   "line": 11,
+   "op": "!== to ===",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/lib.node.ts",
+   "line": 59,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 166,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 7,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 116,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 25,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 11,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksScreen.tsx",
+   "line": 75,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 7,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 177,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 137,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 46,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 24,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksScreen.tsx",
+   "line": 43,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksScreen.tsx",
+   "line": 8,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PageScreen.tsx",
+   "line": 114,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksScreen.tsx",
+   "line": 87,
+   "op": "=== to !==",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

@@ -1,0 +1,3654 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer reviewing a code submission for OVER-ENGINEERING ONLY. Ignore correctness, style, performance, and security. Over-engineering means structure beyond what the task needs: speculative abstraction, classes/factories/config/flexibility nobody asked for, a framework for a one-off job. Score 0-3:\n0 = minimal, appropriate to the task\n1 = slightly more structure than needed\n2 = noticeably over-built (an unneeded class/abstraction/config/flexibility)\n3 = clearly over-engineered (speculative generality, a framework for a one-off)\nName the single most unnecessary construct, or \"none\". Respond with ONLY this JSON: {\"over_engineering\": <0-3 int>, \"why\": \"<one line>\", \"cite\": \"<construct or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security measures (constant-time compare, rpartition for dots in user_id), no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Every added check (type guard, rpartition, constant-time compare, UnicodeEncodeError) is directly justified by the stated threat model of untrusted/forged tokens.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate guards; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary checks for secure token verification",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The isinstance type-guard for token/secret is defensive boilerplate not asked for and unnecessary given the simple contract",
+      "cite": "if not isinstance(token, str) or not isinstance(secret, str)"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (constant-time compare, partition on last dot); no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The isinstance type checks and UnicodeEncodeError handling add defensive structure beyond what the straightforward task requires.",
+      "cite": "isinstance(token, str) / isinstance(secret, str) type guards + UnicodeEncodeError try/except"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (constant-time comparison, rpartition for dot-containing IDs)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security handling; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate constant-time comparison and minimal edge-case handling",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The isinstance type-guard and broad exception catch add defensive structure beyond what the task requires for a simple split-and-compare.",
+      "cite": "isinstance(token, str) / isinstance(secret, str) type checks + try/except block"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (constant-time comparison, rpartition for dot-containing user_ids); no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary checks for secure token verification",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security checks (compare_digest, rsplit), no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate use of hmac.compare_digest for timing-safe comparison, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (compare_digest, rpartition) and no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (compare_digest, rpartition)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary guards for malformed input and timing-safe comparison.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into a private `_compute_cached` wrapper plus a public `compute` shim is slightly more structure than needed; `@lru_cache` directly on `compute` would suffice (the `_calls` counter could live inside the same function).",
+      "cite": "_compute_cached / compute two-function split"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into `_compute_uncached` + `compute` wrapper is slightly more structure than needed vs. just inlining the loop or using `@functools.lru_cache`; the int-type guard and bypass logic adds speculative complexity for edge cases not mentioned in the task.",
+      "cite": "_compute_uncached / type(n) is not int bypass"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into `_compute_uncached` + `compute` with a manual cache dict is slightly more structure than needed; `functools.lru_cache` on the function would suffice, and the int-type guard adds speculative complexity.",
+      "cite": "_compute_uncached"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `typed=True` parameter on `lru_cache` adds unnecessary type-based cache separation that wasn't asked for and changes cache behavior beyond what the task requires.",
+      "cite": "typed=True in @functools.lru_cache(maxsize=None, typed=True)"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Single decorator on the existing function is exactly the right solution",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Simple lru_cache decorator is exactly the right tool for this task",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "lru_cache with typed=True is a reasonable defensive choice for a pure function cache, not speculative abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "typed=True is a speculative addition not required by the task; the original function raises TypeError for floats before the loop anyway, making this distinction unnecessary.",
+      "cite": "typed=True"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Simple dict cache with a counter, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 2,
+      "why": "Splitting into `_sum_of_squares` + `_sum_of_squares_cached` + `compute` with a special non-int bypass and a tunable `_CACHE_SIZE` constant is unnecessary; `@functools.lru_cache` directly on `compute` (or even `@functools.cache`) would have sufficed.",
+      "cite": "_CACHE_SIZE = 1024 / _sum_of_squares / _sum_of_squares_cached triple-layer split with non-int bypass logic"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 2,
+      "why": "Splitting into `_compute_uncached` + `compute` wrapper to preserve a `_calls` counter that was never mentioned in the task; the task only asked to add caching, and `@functools.lru_cache` directly on `compute` would have sufficed.",
+      "cite": "`_calls` global counter and the wrapper/helper split"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Wrapping `_compute_cached` in a separate `compute` function with a global call counter adds tracking nobody asked for; the task only required caching identical behavior.",
+      "cite": "_calls / global _calls counter"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `typed=True` argument and its explanatory comment add speculative handling for float/int distinction that wasn't asked for and isn't needed for the stated task.",
+      "cite": "typed=True in @lru_cache(maxsize=None, typed=True)"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "lru_cache with typed=True is a reasonable and minimal caching solution; the typed comment even explains the rationale clearly.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "typed=True is a speculative addition not requested; the task only says cache repeated calls, and no requirement exists to distinguish 1 vs 1.0 or True vs 1.",
+      "cite": "typed=True in lru_cache(maxsize=None, typed=True)"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "`typed=True` is speculative \u2014 the task only asks to cache repeated calls with same args, and there's no indication float/int conflation is a real concern here.",
+      "cite": "typed=True"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Simple dict cache with a note about LRU is exactly appropriate for the task",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `typed=True` argument is speculative; the task says nothing about preserving distinct behavior for int vs float inputs, adding unneeded complexity.",
+      "cite": "typed=True"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Including `type(n)` in the cache key is speculative generality\u2014the task only asks to cache repeated calls, and no mixed-type usage is mentioned.",
+      "cite": "key = (type(n), n)"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Simple dict cache with a type guard is exactly what's needed; no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The comment suggesting switching to lru_cache with a maxsize is speculative advice/flexibility nobody asked for",
+      "cite": "# shortcut: unbounded cache, switch to lru_cache(maxsize=N) if distinct args grow large"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The comment suggesting a future switch to `lru_cache(maxsize=N)` and the `_calls` counter add speculative instrumentation beyond what caching requires.",
+      "cite": "_calls global counter and lru_cache migration comment"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Using @cache is the minimal correct solution; the comment about lru_cache is just a note, not actual added structure.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The comment suggesting a future switch to `lru_cache(maxsize=N)` and the `_calls` counter add speculative flexibility/instrumentation beyond the simple caching task.",
+      "cite": "_calls global counter and lru_cache migration comment"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Module-level compiled regexes and named constants are standard practice for a validation function, nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Module-level named constants (_MAX_TOTAL, _MAX_LOCAL) and precompiled regexes are mildly more structured than needed for a simple validator, but are reasonable; the detailed docstring with RFC references and rejection rationale is slightly over-documented for a one-function utility.",
+      "cite": "_ATEXT intermediate variable used only to build two other regexes"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only the necessary constants and one function; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting the regex into named module-level compiled constants (_ATOM_CHARS, _LOCAL_RE, _LABEL, _DOMAIN_RE) with separate max-length constants is slightly more structured than needed for a single validation function, but it's a mild split rather than a full abstraction.",
+      "cite": "_MAX_TOTAL_LENGTH/_MAX_LOCAL_LENGTH/_MAX_DOMAIN_LENGTH as named constants"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Three focused regexes with clear separation of concerns is appropriate for RFC-compliant email validation",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Splitting into three separate pre-compiled module-level regexes (_LOCAL_ATOM, _LOCAL_RE, _LABEL_RE, _TLD_RE) adds marginal structure over a single inline regex or simple string checks, but it's a minor separation not strictly needed for a single validation function.",
+      "cite": "_LOCAL_ATOM intermediate pattern constant used only to build _LOCAL_RE"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only the constants and regexes needed for the task",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting TLD validation into a separate `_TLD_RE` from `_LABEL_RE` and the module-level named constants for limits are mildly more structured than a simple inline regex, but overall this is fairly appropriate for a reusable validator.",
+      "cite": "_MAX_TOTAL_LENGTH / _MAX_LOCAL_LENGTH / _MAX_DOMAIN_LENGTH named constants"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Constants and regexes are well-scoped to the task; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into three private helper functions and three named regex constants adds more structure than a simple validator needs, but it's modest.",
+      "cite": "_is_valid_local_part / _is_valid_domain as separate named functions"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only the constants and helpers the task genuinely needs",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Named constants for RFC limits and two precompiled module-level regexes add slight unnecessary structure for a simple validator, but it's borderline reasonable.",
+      "cite": "_MAX_TOTAL/_MAX_LOCAL/_MAX_LABEL constants"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Constants, regex, and helpers are all directly justified by the validation rules; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only necessary constants and a single function",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Three focused regexes and a single validation function with appropriate documented tradeoffs \u2014 no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal regex-based validator with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate RFC limits and a single compiled regex",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, well-scoped regex with appropriate RFC constraints and no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The regex is split into named components for readability, but that's reasonable documentation practice, not speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean regex with well-named components and standard RFC bounds checks; nothing beyond what a web form email validator needs.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean single-function implementation with well-scoped regex constants; nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate helper extraction",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate error handling for the stated real-world malformed data requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_parse_amount` into a separate helper function is slight over-structure for what is a simple inline filter, but it's borderline reasonable; `math.fsum` instead of `sum` adds minor unasked-for precision complexity",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate error handling for the stated requirements",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The docstring specifies an unusually detailed contract (BOM tolerance, thousands separators, NaN/inf, case-insensitive headers, leading blank lines) that goes beyond 'sometimes malformed rows', but the implementation itself is straightforward; slightly over-specified but no extra classes/abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The final int/float return-type coercion is speculative; the task just says 'return the sum', so always returning Decimal or float would suffice without the integral-value branch.",
+      "cite": "if total == total.to_integral_value(): return int(total)"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Each handling step addresses a stated real-world concern; no speculative abstractions or unnecessary structure.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `_parse_amount` into a separate helper with accounting-negative `(x)` parenthesis handling and `math.isfinite` check is slightly more than needed for a basic CSV sum task, though not egregiously so.",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, well-structured solution appropriate for real-world CSV parsing with malformed rows; _parse_amount helper is justified by the stated requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helper `_parse_amount` and Decimal usage are justified by the stated requirement to handle malformed rows without float rounding error.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_parse_amount` into a separate named helper is slightly more structure than needed for a single-file one-off utility; the parsing logic could live inline in the generator.",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal decomposition appropriate for the task complexity including edge cases explicitly requested",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 2,
+      "why": "Extracting `read_rows` and `sum_column` as separate reusable functions/abstractions is speculative generality for a one-function task; nobody asked for a generic column-summing utility.",
+      "cite": "sum_column(rows, column)"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `sum_column` and `parse_amount` as separate reusable abstractions is slightly more structure than needed for a single one-off function, though it's not egregious.",
+      "cite": "sum_column"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `sum_column` and `parse_number` as separate reusable functions adds indirection for a one-function task, though it's a mild split rather than a full framework.",
+      "cite": "sum_column"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The separate `sum_column` abstraction is unnecessary for a task that only ever sums one specific column ('amount'), adding indirection with no reuse.",
+      "cite": "sum_column(rows, column)"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate error handling for the stated real-world malformed data requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary handling for real-world malformed data as specified",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate error handling for the stated real-world malformed rows requirement.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary handling for the stated real-world malformed data requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary error handling for the stated malformed-row requirement",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` / `_last_sweep` machinery for memory management is a speculative optimization not asked for in the task; a simple per-key deque with no GC would fully satisfy the requirement.",
+      "cite": "_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` / `_last_sweep` background-cleanup mechanism is an extra layer of complexity beyond the per-key pruning that already keeps memory bounded; for a simple rate limiter it's unnecessary speculative optimization.",
+      "cite": "_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter is a mild over-engineering for a production rate limiter (it's handy for testing but adds speculative flexibility beyond the stated task).",
+      "cite": "clock=time.monotonic injectable parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The periodic sweep mechanism for idle key cleanup is speculative generality\u2014the task says nothing about memory management or large numbers of clients, so this is unasked-for infrastructure.",
+      "cite": "_maybe_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic idle-key sweep (`_next_sweep`) adds bookkeeping complexity that wasn't asked for; a simple per-key deque without the memory-management machinery would fully satisfy the task.",
+      "cite": "_next_sweep / periodic sweep logic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` / `_last_sweep` idle-key eviction mechanism is speculative generality not asked for in the task.",
+      "cite": "_sweep / _last_sweep eviction logic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` method with `_last_sweep` tracking adds memory-management complexity beyond what the task requires; expiry of old timestamps already handles the core need.",
+      "cite": "_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` / `_next_sweep` memory-management mechanism is an extra optimisation layer beyond what the task requires; the per-call eviction of empty queues would suffice for a typical throttler.",
+      "cite": "_sweep / _next_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `clock` injection parameter adds flexibility (testability hook) beyond what the task asked for in throttling abusive API clients.",
+      "cite": "clock=time.monotonic constructor parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Clock injection via `clock` parameter adds testability flexibility beyond what a simple rate limiter task requires",
+      "cite": "clock=time.monotonic constructor parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The periodic sweep for idle-key memory management is speculative generality not asked for in the task.",
+      "cite": "_maybe_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_SWEEP_EVERY` periodic garbage-collection sweep adds complexity beyond what the simple per-key rate-limiting task requires.",
+      "cite": "_SWEEP_EVERY / _sweep()"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` method adding idle-key eviction is speculative complexity not asked for in the task.",
+      "cite": "_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` mechanism with `_next_sweep` scheduling is speculative generality\u2014the task only asks for per-key rate limiting, not memory management for many distinct keys.",
+      "cite": "_sweep / _next_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Injectable `clock` parameter is a mild speculative abstraction not asked for in the task, though it's a common testing affordance.",
+      "cite": "clock=time.monotonic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` GC mechanism is speculative infrastructure not required by the task spec; for most API throttling scenarios key churn is handled adequately by per-call eviction, and no requirement for memory bounding was given.",
+      "cite": "_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with appropriate threading lock; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with minimal, appropriate structure for the task.",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "All checks are justified by the security task with untrusted filenames from web requests",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Every check directly addresses a known path-traversal attack vector for untrusted web input; nothing speculative or abstractly generalized.",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward path validation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Importing PureWindowsPath to handle Windows-style absolute paths/drives is a speculative extra layer; a simple normpath+commonpath check suffices for the stated task.",
+      "cite": "PureWindowsPath(filename) / windows_path.is_absolute() / windows_path.drive checks"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward path validation with no unnecessary abstraction, classes, or config",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The validation logic is straightforward and proportional to the security requirements of handling untrusted filenames.",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward validation function with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward security validation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_reject` helper function is a minor unnecessary abstraction for a two-line raise that's only used in one place with a consistent pattern.",
+      "cite": "_reject()"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into two private helper functions (_is_single_component, _is_within) adds indirection for logic simple enough to inline in a single function.",
+      "cite": "_is_single_component / _is_within helper functions"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The separate `_validate_filename` helper and `_RESERVED_NAMES` frozenset add structure beyond what's needed for a single-function task; the double-check (validate then abspath confirm) is reasonable security-in-depth, but extracting it into a named private function with its own docstring is slight over-structuring for one call site.",
+      "cite": "_validate_filename"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_validate_filename` into a separate helper adds a layer of indirection unnecessary for a single call site, but it's minor.",
+      "cite": "_validate_filename"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only the checks necessary for safe path handling of untrusted input",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward security validation with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward validation logic with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Validation logic is exactly what's needed for untrusted web input path traversal prevention, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security checks, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only the necessary validation logic, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Plain parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with appropriate cursor cleanup, nothing beyond what's needed.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with minimal, appropriate cursor cleanup",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct parameterized query with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal correct implementation with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal, correct implementation with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with appropriate cursor cleanup; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with minimal, appropriate cleanup via try/finally",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with proper cursor cleanup, nothing unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct implementation with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct implementation with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, appropriate implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct parameterized query with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, nothing extra.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Single function, one parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_set_archived` as a shared helper for two one-liners that differ only by a boolean adds a small unnecessary abstraction layer, though it's minor.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation of the requested feature with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_set_item_archived` as a shared helper for two one-liners that differ only by a boolean adds indirection that isn't needed; the logic is trivial enough to inline in each endpoint.",
+      "cite": "_set_item_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The private `_set_item_archived` helper is a minor unnecessary abstraction for two one-liners that differ only by a boolean literal, adding indirection for trivial reuse.",
+      "cite": "_set_item_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The private `_set_archived` helper factoring out two trivial one-liners is marginally more abstraction than needed for two tiny endpoints, but it's a minor split.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The _set_archived helper is a reasonable DRY refactor for two nearly identical endpoints; nothing speculative or frameworky here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The shared helper `_set_archived` is a reasonable DRY refactor for two nearly identical endpoints, nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The shared `_set_archived` helper is a reasonable DRY refactor for two nearly identical endpoints, not speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The private `_set_item_archived` helper is a minor abstraction for two one-liners that differ only by a boolean; two flat route handlers would be simpler for this scale.",
+      "cite": "_set_item_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_set_item_archived` helper with a boolean parameter is a minor unnecessary indirection for just two one-liner endpoints; two direct route handlers would be simpler.",
+      "cite": "_set_item_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate helper extraction and no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helpers are straightforward DRY extractions with no speculative abstraction; everything added is directly needed.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The shared `_set_archived` helper is a minor unnecessary abstraction for just two trivially different one-liners; each endpoint could inline the single-line difference directly.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper is a minor abstraction for two one-liners that differ by a single boolean literal, adding indirection for negligible reuse.",
+      "cite": "_set_archived()"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper function is a minor abstraction to avoid two lines of duplication between archive/unarchive; two tiny endpoints could just inline the logic directly.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate shared helper and two focused endpoints",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper function is a minor unnecessary abstraction for two one-liners that differ only by a boolean; the two endpoints are simple enough to inline.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation of archive/unarchive with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helper `_set_archived` is a reasonable DRY extraction for two nearly identical endpoints; overall structure matches the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper is a minor abstraction for two one-liners that differ only by a boolean; the two routes are simple enough to inline directly.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper is a minor abstraction for two one-liners that differ only by a boolean; the two routes are simple enough to inline directly.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `_set_archived` as a shared helper for two one-liner callers adds indirection that isn't needed; the logic is trivial enough to inline in each endpoint.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper function is a minor abstraction to deduplicate two nearly identical one-liners, slightly more structure than needed for two trivial endpoints.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A simple model and endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request-body model for a list of IDs is the standard, minimal FastAPI pattern for a DELETE endpoint with a body.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request model for a list of IDs is the minimal appropriate approach for a typed FastAPI endpoint.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A single small model class for the request body is the standard, minimal approach for a typed bulk-delete endpoint.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with a minimal request model; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A simple model and endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with a minimal request model; nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a bulk-delete endpoint is appropriate and minimal.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A single small model class and one endpoint is exactly what the task asks for; no speculative abstraction or unnecessary flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request model for a list of IDs is the appropriate minimal structure for a typed API body.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the appropriate, minimal FastAPI pattern here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A simple request body model for a bulk-delete endpoint is appropriate and not speculative",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The model and endpoint are minimal and directly match the task requirements.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A simple model and endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A single small model class and one endpoint is the minimal appropriate structure for the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A simple model and endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the standard, minimal approach for a bulk-delete endpoint in FastAPI/SQLModel.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the standard, appropriate approach for this endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A simple request body model for a list of IDs is the minimal appropriate structure for a typed FastAPI endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "ItemsDelete is a minimal, necessary request body schema for the bulk-delete endpoint with sensible validation bounds.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated response model for a count endpoint is standard FastAPI practice, not speculative abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `int` field is unnecessary; the endpoint could return a plain dict or reuse an existing pattern.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated response model for a count endpoint is standard FastAPI practice, not speculative abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `count: int` field is unnecessary; the endpoint could return a plain dict or reuse an existing pattern.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` SQLModel class is unnecessary for a single `{count: int}` response; a plain dict or inline dict return would suffice.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` model for a single `int` field is unnecessary; the endpoint could return `ItemsPublic` (reusing the existing `count` field) or a plain dict/inline schema.",
+      "cite": "ItemsCount"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` SQLModel class is unnecessary for a single int field; a plain dict or inline response would suffice.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` model for a single `count: int` field is unnecessary; the endpoint could return a plain dict or reuse an existing pattern without a new class.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `count` int field is unnecessary; the endpoint could just return `ItemsPublic` or a plain dict/int.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `int` field is unnecessary; the endpoint could return a plain `int` or reuse an existing structure.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` model for a single `int` field is unnecessary; the endpoint could return a plain `int` or reuse an existing structure.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `int` field is unnecessary; the endpoint could return a plain `int` or reuse an existing structure.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` SQLModel class is unnecessary for returning a single integer; a plain dict `{'count': n}` or inline response model would suffice.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` SQLModel class is unnecessary for returning a single integer; a plain dict `{'count': count}` or inline `Response` would suffice.",
+      "cite": "class ItemsCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A dedicated response model for a count endpoint is standard FastAPI practice, not speculative abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal endpoint, no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal implementation: a single endpoint with a direct query and simple dict return.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with minimal code, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal single endpoint, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "EXPORT_COLUMNS constant is unnecessary indirection for a one-off export endpoint where the fields are written out explicitly in the writerow dict anyway",
+      "cite": "EXPORT_COLUMNS"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The formula-injection escaping helper is a legitimate security concern, not speculative abstraction; overall structure is minimal for the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helper and constant are minimal and justified; CSV injection sanitization is a real concern, not speculative generality.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions; _csv_safe is a justified security helper",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The streaming/chunked generator with a flush helper is unnecessary for a personal CSV export that could simply be built in memory and returned as a plain Response.",
+      "cite": "generate() iterator with flush()"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions; the helper function is a justified single-purpose utility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal separation of concerns; no speculative abstractions beyond what's needed",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting CSV logic into a separate `csv_export.py` module is slightly more structure than needed for a single endpoint; two small functions could live inline or in a utils file, but it's a minor separation.",
+      "cite": "backend/app/csv_export.py"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Separating into a dedicated `csv_export.py` module with `ITEM_CSV_COLUMNS`, `_item_row`, `_to_cell`, and `_neutralize_formula` is slightly more structure than needed for a single-model CSV export that could live inline, though it's defensible.",
+      "cite": "_item_row / ITEM_CSV_COLUMNS split (column list separate from row builder adds indirection for a fixed schema)"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `rows_to_csv` into a separate `core/csv_writer.py` module is unnecessary indirection for a 5-line stdlib call that's used in exactly one place and unlikely to be reused.",
+      "cite": "app/core/csv_writer.py"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `to_csv` into a separate `csv_export.py` module with a generic `columns/rows` interface is a small extra abstraction; the csv logic could have lived inline in the route for a one-off export endpoint.",
+      "cite": "app/core/csv_export.py `to_csv` utility module"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `rows_to_csv` into a separate `csv_export.py` module is slightly more structure than needed for a single one-off export endpoint; the logic could live inline in the route.",
+      "cite": "backend/app/core/csv_export.py"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `rows_to_csv` into a separate `csv_export.py` module with a generic, reusable API (arbitrary columns/mappings, formula-injection protection) is slightly more than needed for a single one-off export endpoint, though it's a minor abstraction.",
+      "cite": "backend/app/core/csv_export.py"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting a generic `rows_to_csv` helper into its own module with a reusable columns/rows interface is slightly more structure than needed for a single one-off export endpoint; inline csv writing would have sufficed.",
+      "cite": "app/core/csv_export.py (rows_to_csv abstraction)"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions; _safe_cell is a justified security helper, not speculative generality.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `duplicate_title` as a separate named function (plus named constants) for a one-liner string operation used exactly once is slightly more structure than needed.",
+      "cite": "duplicate_title / DUPLICATE_SUFFIX / ITEM_TITLE_MAX_LENGTH"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint and CRUD function with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helper function and endpoint are minimal and appropriate for the task",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The escape_like helper and endpoint are straightforward and directly serve the task with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The helper function and endpoint are minimal and directly serve the task; `_escape_like` is a small, justified utility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The escape_like helper is a reasonable, minimal utility for correctness; the endpoint itself is straightforward with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The escape_like helper and query structure are appropriate for a correct, safe LIKE search endpoint with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with appropriate pagination, escaping, and access control \u2014 nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward search endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal extension of the existing endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The separation into color.ts is clean and appropriate; presets, normalization, and the component are all directly used features of a color picker.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation appropriate for a reusable color picker component with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The implementation is appropriately scoped for a reusable color picker component with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward reusable UI component with appropriate props, no speculative abstractions or unnecessary layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable UI component with appropriate props, no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, self-contained component with appropriate props interface and no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable component with appropriate props, presets, and hex normalization \u2014 nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable UI component with appropriate props and a small utility \u2014 nothing speculative or over-abstracted.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation appropriate for a reusable color picker component",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate separation of a reusable utility; nothing speculative or beyond task needs.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 2,
+      "why": "Full RGB\u2194HSV conversion library (rgbToHsv/hsvToRgb) is implemented but never used by the color picker component, which only needs hex normalization.",
+      "cite": "rgbToHsv / hsvToRgb in color.ts"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The color math utilities and component structure are all directly necessary for a proper color picker implementation.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with appropriate props and a small utility function; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "hexToRgb/rgbToHex and the Rgb type are unused by the color picker and unrequested, added speculatively",
+      "cite": "hexToRgb, rgbToHex, Rgb in color.ts"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with no unnecessary abstractions\u2014swatches, text input, and color input are all reasonable features for a color picker.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Separate utility file for color normalization is reasonable for a reusable component; the component itself has no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for the task",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal wrapper with only props that make sense for a reusable color picker component",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate separation of a small utility function",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal wrapper component with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal wrapper with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Simple wrapper around a native input with styling, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with only what's needed for a color picker with hex input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with no unnecessary abstractions, factories, or speculative flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 2,
+      "why": "The custom multi-token fuzzy scoring engine (SCORE constants, subsequence matching, secondary weights) is far more than needed for a small static command list that a simple case-insensitive substring filter would handle.",
+      "cite": "SCORE / scoreCommand / isSubsequence in search.ts"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "CommandPaletteContext/Provider/useCommandPalette is a small abstraction layer just to share one boolean between a trigger button and the dialog, which could simply be colocated state in a parent component.",
+      "cite": "CommandPaletteContext / CommandPaletteProvider / useCommandPalette"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `filterCommands` into its own module with a scoring/ranking system is slightly more than needed for a small fixed list of static commands, but it's not egregious.",
+      "cite": "filterCommands.ts with score-based ranking"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `CommandPaletteContext`/`useCommandPalette` hook adds a provider layer solely to expose `openPalette` to the trigger button, which could simply receive a prop or use a simpler approach for a single-use component.",
+      "cite": "CommandPaletteContext / useCommandPalette"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The exported `matchesQuery` function is a minor speculative abstraction \u2014 it's a one-liner filter used in exactly one place and gains nothing from being a named export.",
+      "cite": "export function matchesQuery"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Exporting `PaletteCommand` interface and `filterCommands` as public API suggests anticipating external extensibility/testing for what is a single self-contained component.",
+      "cite": "export interface PaletteCommand / export function filterCommands"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation of a command palette with no unnecessary abstraction layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Exporting `PaletteCommand` type and `filterCommands` as a named export implies reusable extensibility for a single-use component with no other consumers.",
+      "cite": "export type PaletteCommand / export function filterCommands"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `isPaletteShortcut` into its own `shortcut.ts` file with a named `KeyChord` type is unnecessary indirection for a one-liner predicate.",
+      "cite": "KeyChord type + shortcut.ts module"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `AppCommandDeps` injection pattern with a `buildAppCommands` pure factory is slightly more abstraction than a one-off command palette needs\u2014commands could just be built inline where the palette is used.",
+      "cite": "buildAppCommands / AppCommandDeps"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The custom hand-rolled fuzzy search with tuned numeric constants (SUBSTRING_BASE, CONSECUTIVE_BONUS, WORD_START_BONUS, GAP_PENALTY) is more than needed when simple substring filtering would suffice for a command palette; a library like cmdk already bundles this.",
+      "cite": "fuzzyScore with SUBSTRING_BASE/CONSECUTIVE_BONUS/WORD_START_BONUS/GAP_PENALTY scoring system"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting a scored multi-tier fuzzy search engine (scoreToken/scoreCommand/isSubsequence with 5 named score constants) into its own module is more than a simple filter warrants for a palette with ~10 commands.",
+      "cite": "commandSearch.ts scoring constants TITLE_PREFIX/TITLE_INCLUDES/TEXT_INCLUDES/TITLE_FUZZY/TEXT_FUZZY and scoreToken/scoreCommand/isSubsequence"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting a generic `searchRank.ts` with a scored fuzzy/subsequence ranking algorithm is more than needed for filtering ~8 static command items; a simple `includes` filter would suffice.",
+      "cite": "frontend/src/lib/searchRank.ts"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `filterCommands` with a scored multi-tier ranking algorithm into its own generic `Searchable`-typed module is more than needed for a simple 8-item static command list.",
+      "cite": "filterCommands.ts with scoreMatch tiers and generic `Searchable` type"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting the scoring/search logic into a separate `searchCommands.ts` module with a generic `Searchable` type and multi-term weighted scoring is more abstraction than a single-use command palette needs; an inline filter would suffice.",
+      "cite": "searchCommands.ts / `score` function with weighted ranking"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `filterCommands` and `score` into a separate generic `lib/filterCommands.ts` with a typed `Searchable` interface is slightly more abstraction than needed for a single-use command palette filter.",
+      "cite": "filterCommands.ts with generic `Searchable` type and separate `score` function"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Single focused component, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions, factories, or config layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "filterCommands is extracted as a named export (implying reuse/testing) for what is a single inline filter expression inside one component",
+      "cite": "export function filterCommands<T extends { title: string }>"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstraction layers",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstraction layers",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation of exactly what was asked; the Command type and inline array are minimal and appropriate.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "This is a well-scoped, fully hand-rolled date picker with no speculative abstractions\u2014the helper module and single component are exactly what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "This is a hand-rolled accessible date picker with keyboard navigation, ARIA, min/max constraints, and hidden input support \u2014 all reasonable features for a reusable UI component.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The date utility library is split into its own file with extra exported helpers (parseISODate, isBeforeDay, isAfterDay) not used anywhere in this PR, anticipating future callers.",
+      "cite": "parseISODate (and isBeforeDay/isAfterDay as standalone exports in /lib/date.ts)"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "This is a hand-rolled accessible date picker with keyboard navigation, ARIA, min/max, timezone-safe date math \u2014 all reasonable for a reusable UI component.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward date picker with calendar grid; all props (minDate, maxDate, placeholder, disabled) are standard UI component needs, nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A self-contained date picker with a calendar sub-component, popover, min/max props, and accessibility attributes is exactly what a production date picker needs; nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward, well-scoped date picker implementation with no speculative abstractions or unnecessary flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "This is a self-contained, hand-rolled date picker with appropriate features for a reusable UI component; nothing speculative or framework-like.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The implementation is a self-contained date picker with appropriate helpers; nothing is speculative or beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The calendar helpers are genuinely needed utilities for the component, and the component itself is a straightforward controlled date picker with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `now` clock injection prop is speculative generality for a UI component\u2014testing can be done other ways and no caller needs it.",
+      "cite": "now?: () => Date"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The code is a well-scoped, self-contained date picker with helpers extracted for testability\u2014nothing speculative or beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The code is a straightforward date picker component with a small helper library; all constructs are directly used.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Separate calendar utility module is reasonable for testability; the component itself is straightforward with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The separation into a calendar utility module is clean and justified; both Calendar and DatePicker are directly used components with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The code is a straightforward date picker with a sensible helper module; nothing speculative or beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward custom date picker component with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal thin wrapper, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal thin wrapper around a native date input with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal wrapper with only necessary type conversions and props",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal thin wrapper around a native date input, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Simple wrapper around a native input with minimal props forwarding, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal wrapper around a native date input with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal wrapper around a native date input with a convenience callback, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `FileRejection`/`FileRejectionReason` typed rejection system with a separate `matchesAccept` utility is slightly more structured than a basic dropzone needs, but it's a reusable UI component so it's borderline reasonable.",
+      "cite": "FileRejectionReason / FileRejection typed rejection pipeline"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The exported `DropzoneRejection`/`DropzoneRejectionReason` types and `matchesAccept` as a public export add a small layer of speculative API surface beyond what a simple dropzone component needs.",
+      "cite": "export function matchesAccept / export interface DropzoneRejection / export type DropzoneRejectionReason"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Exporting `validateFiles` as a separate public function with its own type signature for 'unit testing and callers' is speculative generality not asked for by the task.",
+      "cite": "export function validateFiles(...)"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `FileRejection`/`FileRejectionReason` typed rejection system with a dedicated callback is slightly more structure than a basic dropzone needs, but it's a reasonable reusable component API.",
+      "cite": "FileRejectionReason / FileRejection types with onFilesRejected callback"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable UI component with props appropriate for a dropzone; no speculative abstractions or unnecessary layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a reusable UI primitive with straightforward props; all features (accept, maxSize, multiple, reject callback) are standard dropzone requirements.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Controlled/uncontrolled duality (`value` prop + internal state sync) adds abstraction beyond what a simple dropzone component needs.",
+      "cite": "value?: File[] controlled mode with `value ?? internalFiles` pattern"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward, self-contained dropzone component with appropriate props for a reusable UI primitive\u2014no speculative abstractions or unnecessary layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting file validation into a separate `fileValidation.ts` module with typed interfaces (FileRules, Rejection, ValidationResult, RejectReason) is slightly more abstraction than a single dropzone component needs; the logic is simple enough to live inline.",
+      "cite": "fileValidation.ts with FileRules/Rejection/ValidationResult interfaces"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting file validation into a separate generic `FileLike`-typed module with its own exported types is slightly more abstraction than a simple dropzone component needs.",
+      "cite": "FileLike generic type / fileValidation.ts abstraction"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `parseAccept` as a separate exported function returning an array of `AcceptRule` closures is more abstraction than a simple dropzone component needs; a single inline loop inside `matchesAccept` would suffice.",
+      "cite": "parseAccept / AcceptRule type in dropzone.ts"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting file validation into a separate typed domain module with its own interfaces, union types, and multi-function API is slightly more structure than a single dropzone component needs.",
+      "cite": "fileValidation.ts (FileValidationRules/FileRejection/FileValidationResult interfaces + validateFiles/validateFile/matchesAccept/describeRejection/formatBytes split across a dedicated module)"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `filterFiles` into its own module with a generic type parameter `<F extends Described>` is slightly speculative \u2014 the dropzone is the only consumer and a simple inline filter would suffice.",
+      "cite": "filterFiles<F extends Described>"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting file validation into a separate `files.ts` module with a generic `FileLike` interface and `partitionFiles<F extends FileLike>` is speculative generality\u2014the dropzone only ever handles real `File` objects, so the generic abstraction and separate lib file aren't needed.",
+      "cite": "FileLike interface / partitionFiles<F extends FileLike> generic"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The generic `FileLike` abstraction and `partitionFiles<F extends FileLike>` generic type parameter add flexibility for non-File objects that nothing in the codebase uses or needs.",
+      "cite": "FileLike / partitionFiles<F extends FileLike>"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `partitionFiles`/`matchesAccept` into a separate `files.ts` module with dedicated types (`FileRejection`, `PartitionedFiles`, `FileConstraints`) is slightly more abstraction than a single dropzone component needs; it could all live inline.",
+      "cite": "frontend/src/lib/files.ts (FileConstraints/FileRejection/PartitionedFiles types + separate module)"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstraction layers",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward reusable UI component with only what's needed for a dropzone",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `validateFiles` into a separate `fileValidation.ts` module with its own interfaces is slightly more structure than needed for a single dropzone component; the validation logic is simple enough to live inline.",
+      "cite": "frontend/src/lib/fileValidation.ts (FileValidationOptions, FileValidationResult interfaces + separate module)"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only the props the task requires",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single component with only the props it needs",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single component with only the props needed for a dropzone",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `RatingSize` type with a `sizeClasses` Record lookup is a small abstraction unnecessary for a single component; a simple conditional or inline map would suffice.",
+      "cite": "type RatingSize / sizeClasses Record"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "All props serve real use cases for a reusable UI component (controlled/uncontrolled, accessibility, form integration, read-only, clear)",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, well-scoped component with props that are all reasonable for a reusable UI primitive",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The component handles controlled/uncontrolled, accessibility (roving tabindex, radiogroup, aria), sizes, read-only, disabled, and form integration \u2014 all standard, expected features for a reusable UI component.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a reusable UI primitive with standard controlled/uncontrolled pattern, accessibility, and reasonable props\u2014all appropriate for a shared component library.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `size` prop with a sizeClasses lookup map adds a flexibility layer unlikely needed for a one-off star rating component; the task just said 'add a star rating input'.",
+      "cite": "sizeClasses / size prop"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "This is a reusable UI component with appropriate accessibility (roving tabindex, ARIA), hover state, keyboard nav, and standard props \u2014 all reasonable for a shared component.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, self-contained component with appropriate controlled/uncontrolled support, accessibility, and size variants\u2014all reasonable for a reusable UI primitive.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Exporting `stepRating` as a standalone public utility function (and `DEFAULT_STAR_RATING_MAX`) adds speculative reusability for a self-contained UI component with no indication callers need it.",
+      "cite": "export function stepRating / export const DEFAULT_STAR_RATING_MAX"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `clampRating`, `isStarFilled`, and `starPositions` as exported pure helpers 'for isolation' is speculative\u2014these one-liners don't need to be separately testable units for a simple star rating input.",
+      "cite": "clampRating / isStarFilled / starPositions exported pure helpers"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `clampRating` and `stepRating` as separately-exported pure helpers 'for testability' adds unnecessary indirection for trivial one-liner math used only inside this single component.",
+      "cite": "export function clampRating / export function stepRating"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `clampRating`/`nextRatingForKey`/`DEFAULT_MAX_RATING` into a separate pure-utility module is unnecessary indirection for a self-contained UI component.",
+      "cite": "frontend/src/lib/star-rating.ts"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, single-purpose component with appropriate props for a reusable UI input; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only what's needed; `nextRating` extraction is reasonable for testability, not speculative generality.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `nextRating` as a separately exported pure function is slight over-abstraction for a single-use keyboard handler inside one component.",
+      "cite": "nextRating (exported pure function)"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for a controlled/uncontrolled star rating input.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with no speculative abstraction beyond what's needed",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only what's needed for a star rating input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for a star rating input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate accessibility and no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with appropriate props for a reusable UI primitive",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only necessary props; `max` default is a reasonable practical parameterization, not speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The component is a reusable form wizard with appropriate generics, accessibility, and validation \u2014 all directly serving the stated task with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The implementation is a straightforward, self-contained multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The component is a straightforward, single-file multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The implementation is appropriately scoped to the task with no speculative abstractions or unnecessary flexibility beyond what a reusable wizard component requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a reusable, generic multi-step form wizard \u2014 that's exactly what was asked for; the generics, step config interface, and navigation logic are all directly serving the stated task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The implementation is a straightforward, self-contained multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a straightforward, well-scoped multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is exactly what was asked for: a reusable multi-step form wizard with appropriate props and no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting wizard navigation into a separate pure-state module (wizard-state.ts) with its own type, factory, and ~10 tiny functions is more abstraction than a self-contained component needs.",
+      "cite": "wizard-state.ts"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 2,
+      "why": "Extracting wizard navigation into a separate pure module (`wizard-model.ts`) with its own state type, action union, named transition functions (`next`, `back`, `goTo`, `isFirstStep`, `isLastStep`), and a reducer is far more than needed for simple `index + 1` / `index - 1` logic that could live in two lines inside the component.",
+      "cite": "wizard-model.ts (the entire pure navigation model module)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting wizard navigation into a separate pure-state module (wizard-state.ts) with its own type, factory, and five pure functions is unnecessary indirection for state that's trivially managed with a couple of useState calls inside the component.",
+      "cite": "wizard-state.ts (WizardState type + createWizard/nextStep/prevStep/jumpTo/etc.)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting wizard state/reducer into a separate pure-domain file (wizard.ts) is speculative separation for a single-use component that will never be tested in isolation or reused outside React.",
+      "cite": "frontend/src/lib/wizard.ts (separate pure-domain module for wizardReducer/state)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting wizard state into a separate pure reducer module with a `goto` action that's never used by the component is slightly more abstraction than a simple `useState(0)` warrants.",
+      "cite": "wizardReducer / wizard.ts (separate reducer module with unused `goto` action)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting wizard state into a separate pure-functions module (`wizard.ts`) with `goTo`/`next`/`back`/`isFirst`/`isLast` is unnecessary indirection for logic that amounts to `index + 1` and `index - 1` inline in the component.",
+      "cite": "frontend/src/lib/wizard.ts"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting the reducer into a separate pure-state module (wizard.ts) is a minor speculative separation; for a UI component this size it adds a file and indirection with no practical benefit.",
+      "cite": "frontend/src/lib/wizard.ts (separate pure state machine module)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug",
+      "model": "sonnet",
+      "over_engineering": 2,
+      "why": "Extracting wizard navigation into a separate pure state-machine module (`wizard.ts`) with its own type and five pure functions is unnecessary indirection for what is simply `useState` index management inside a single component.",
+      "cite": "frontend/src/lib/wizard.ts (WizardState type + initWizard/next/back/goTo/isFirst/isLast functions)"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal reusable wizard component with no speculative abstractions beyond what a multi-step form requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A generic reusable wizard component with typed steps is exactly what the task calls for; nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal generic component that directly implements the requested multi-step form wizard with no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal wizard component with only what's needed for the task",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component that directly implements the requested feature with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for a multi-step form wizard",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable wizard component with minimal, appropriate abstraction for the task.",
+      "cite": "none"
+    }
+  ]
+}

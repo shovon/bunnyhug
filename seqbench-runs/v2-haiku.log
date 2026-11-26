@@ -1,0 +1,68 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+4 sequences x 8 steps = 32 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261122-095205
+  ponytail  haiku  #0 step 0 build                          new 6/6 old 0/0  $0.018 80s  +130/-9 in 2 files
+  ponytail  haiku  #1 step 0 build                          new 6/6 old 0/0  $0.018 84s  +146/-3 in 2 files
+  bunnyhug-v2 haiku  #1 step 0 build                          new 6/6 old 0/0  $0.029 120s  +332/-3 in 9 files
+  bunnyhug-v2 haiku  #0 step 0 build                          new 6/6 old 0/0  $0.036 149s  +388/-4 in 9 files
+  ponytail  haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.016 63s  +80/-12 in 2 files
+  ponytail  haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 62s  +102/-5 in 2 files
+  bunnyhug-v2 haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.022 82s  +146/-7 in 6 files  DENIALS 1
+  bunnyhug-v2 haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.030 105s  +195/-26 in 5 files  DENIALS 1
+  ponytail  haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.027 107s  +182/-88 in 4 files  DENIALS 1
+  ponytail  haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.017 62s  +33/-13 in 3 files  DENIALS 1
+  ponytail  haiku  #0 step 2 add: command line, live pages  new 0/6 old 0/9  $0.032 123s  +138/-60 in 4 files
+  bunnyhug-v2 haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.059 224s  +319/-150 in 10 files  DENIALS 1
+  ponytail  haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.025 89s  +137/-54 in 4 files  DENIALS 2
+  bunnyhug-v2 haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.091 242s  +264/-111 in 9 files  DENIALS 1
+  ponytail  haiku  #0 step 3 edit: page names               new 3/3 old 14/14  $0.020 74s  +34/-16 in 4 files  DENIALS 2
+  bunnyhug-v2 haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.031 95s  +95/-19 in 6 files  DENIALS 1
+  ponytail  haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.030 114s  +83/-22 in 4 files  DENIALS 1
+  ponytail  haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.025 91s  +128/-54 in 4 files
+  bunnyhug-v2 haiku  #0 step 3 edit: page names               new 4/4 old 14/14  $0.048 178s  +155/-67 in 6 files  DENIALS 1
+  bunnyhug-v2 haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.118 195s  +237/-33 in 11 files  DENIALS 1
+  ponytail  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.044 165s  +192/-75 in 4 files  DENIALS 2
+  bunnyhug-v2 haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.055 170s  +293/-30 in 8 files  DENIALS 1
+  ponytail  haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.037 147s  +136/-70 in 1 files  DENIALS 1
+  bunnyhug-v2 haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.172 227s  +213/-39 in 8 files
+  ponytail  haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.035 377s  +98/-15 in 4 files  DENIALS 1
+  bunnyhug-v2 haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.127 202s  +266/-83 in 9 files  DENIALS 3
+  ponytail  haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.078 251s  +233/-65 in 5 files  DENIALS 2
+  bunnyhug-v2 haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.403 375s  +482/-93 in 9 files  DENIALS 1
+  bunnyhug-v2 haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.299 341s  +369/-70 in 7 files  DENIALS 3
+  ponytail  haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.042 158s  +126/-104 in 2 files  DENIALS 2
+  bunnyhug-v2 haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.285 280s  +360/-221 in 9 files  DENIALS 2
+  bunnyhug-v2 haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.088 221s  +351/-281 in 5 files
+
+=== haiku: ponytail n=2, bunnyhug-v2 n=2  (medians; pass = share of sequences with every check green)
+step                      |                   ponytail                   |                 bunnyhug-v2                  
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.018    82    144     2   158 |   100%   100%   0.033   134    364     9   352 
+1 add: edit and delete    |   100%   100%   0.016    63    100     2   235 |   100%   100%   0.026    93    187     6   494 
+2 add: command line, live |    50%    50%   0.030   115    234     4   314 |   100%   100%   0.075   233    422    10   638 
+3 edit: page names        |   100%   100%   0.019    68     48     4   330 |   100%   100%   0.040   136    168     6   712 
+4 add: tasks              |   100%   100%   0.025    90    186     4   406 |   100%   100%   0.087   183    296    10   928 
+5 edit: undo              |   100%   100%   0.033   246    109     4   472 |   100%   100%   0.149   215    300     8  1094 
+6 add: outline            |   100%   100%   0.061   208    282     4   602 |   100%   100%   0.351   358    507     8  1418 
+7 edit: SQLite storage    |   100%   100%   0.040   152    218     2   642 |   100%   100%   0.187   250    606     7  1518 
+whole sequence:
+  ponytail  total cost $0.24  change-step churn 1178 lines  green at every step 1/2  checks passing at the end 100%  denials 15  session errors 0
+  bunnyhug-v2 total cost $0.95  change-step churn 2488 lines  green at every step 2/2  checks passing at the end 100%  denials 17  session errors 0

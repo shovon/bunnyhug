@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "opus",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.7324358,
+  "seconds": 393.3196339607239,
+  "out_tokens": 7758,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 22,
+  "src_deleted": 12,
+  "src_touched": 4,
+  "test_added": 21,
+  "test_deleted": 0,
+  "agent_said": "In the browser, pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It shows up straight away like any other block, with an empty `block-text`, and is saved to `--dir`, so a reload or restart keeps it. `npm test` passes (47 tests) and `npm run build` passes. I didn't open the page in a real browser; the new test covers the server and storage side only.\n\n**One decision for you:** my first version let the server accept blank text from anyone. That broke an existing server test that expects a blank POST to add nothing. So I kept that default, and the browser now opts in by sending `allowEmpty: true` with its request. Without that flag, a blank POST still adds nothing.\n\n**What changed:**\n- **The rule** (`src/pages/collection.ts`): a new text rule turns blank text into an empty block. Anything else is tidied and limited to 500 characters as before. `addBlock` takes the rule as an optional last argument and still refuses blank text by default.\n- **The server** (`src/pages/api.ts`): adding a block uses the new rule only when `allowEmpty` is exactly `true`. The flag is documented in `src/pages/contract.ts`.\n- **The page** (`src/pages/PagesView.tsx`): \"New block\" uses the new rule and always sends the flag.\n- **Test** (`src/pages/pages.test.ts`): checks that blank text adds nothing without the flag, and an empty block with it. It also checks that an empty block survives saving and loading, that text over 500 characters is still refused, and that "
+ }
+]

@@ -1,0 +1,75 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+6 sequences x 7 steps = 42 sessions -> /tmp/tmp.toIUmiwVSN/seqbench-runs/ui-20261121-165541
+  ponytail  haiku  #1 step 0 build                          new 6/6 old 0/0  $0.017 74s  +144/-4 in 2 files
+  ponytail  haiku  #0 step 0 build                          new 6/6 old 0/0  $0.022 98s  +130/-3 in 2 files  DENIALS 1
+  baseline  haiku  #0 step 0 build                          new 6/6 old 0/0  $0.029 131s  +192/-3 in 2 files  DENIALS 1
+  ponytail  haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.014 54s  +88/-11 in 2 files
+  bunnyhug  haiku  #1 step 0 build                          new 6/6 old 0/0  $0.032 143s  +303/-2 in 7 files
+  ponytail  haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.014 59s  +75/-18 in 2 files
+  baseline  haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.015 60s  +119/-7 in 2 files  DENIALS 1
+  bunnyhug  haiku  #0 step 0 build                          new 6/6 old 0/0  $0.056 233s  +447/-6 in 10 files  DENIALS 1
+  bunnyhug  haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.021 85s  +186/-29 in 5 files
+  ponytail  haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.030 130s  +149/-70 in 4 files
+  ponytail  haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.027 122s  +121/-47 in 4 files
+  ponytail  haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.020 84s  +44/-15 in 4 files  DENIALS 2
+  baseline  haiku  #1 step 0 build                          new 6/6 old 0/0  $0.042 396s  +278/-4 in 5 files  DENIALS 2
+  ponytail  haiku  #0 step 3 edit: page names               new 4/4 old 14/14  $0.021 92s  +49/-24 in 5 files  DENIALS 1
+  bunnyhug  haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.038 183s  +174/-12 in 7 files
+  baseline  haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.052 231s  +320/-92 in 4 files  DENIALS 2
+  baseline  haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.019 75s  +144/-14 in 4 files
+  ponytail  haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.027 111s  +130/-46 in 4 files  DENIALS 1
+  ponytail  haiku  #0 step 4 add: tasks                     new 3/4 old 11/17  $0.021 83s  +95/-44 in 4 files  DENIALS 1
+  bunnyhug  haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.104 266s  +355/-94 in 7 files
+  baseline  haiku  #0 step 3 edit: page names               new 4/4 old 14/14  $0.026 118s  +44/-13 in 5 files  DENIALS 2
+  bunnyhug  haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.030 113s  +52/-13 in 4 files
+  ponytail  haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.030 120s  +87/-18 in 4 files  DENIALS 2
+  ponytail  haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.032 145s  +88/-18 in 4 files  DENIALS 2
+  baseline  haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.041 160s  +195/-49 in 4 files  DENIALS 3
+  baseline  haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.041 300s  +239/-94 in 6 files
+  bunnyhug  haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.259 401s  +496/-223 in 10 files  DENIALS 3
+  ponytail  haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.046 186s  +156/-77 in 5 files  DENIALS 2
+  ponytail  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.047 196s  +200/-70 in 4 files  DENIALS 1
+  bunnyhug  haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.073 221s  +260/-66 in 8 files  DENIALS 1
+  baseline  haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.042 180s  +183/-19 in 4 files
+  baseline  haiku  #1 step 3 edit: page names               new 3/3 old 14/14  $0.051 208s  +133/-44 in 6 files  DENIALS 1
+  bunnyhug  haiku  #0 step 3 edit: page names               new 3/3 old 14/14  $0.048 202s  +154/-33 in 6 files
+  baseline  haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.056 208s  +338/-69 in 7 files  DENIALS 2
+  bunnyhug  haiku  #1 step 5 edit: undo                     new 6/6 old 19/20  $0.253 349s  +395/-54 in 8 files  DENIALS 2
+  baseline  haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.243 365s  +378/-81 in 4 files
+  bunnyhug  haiku  #0 step 4 add: tasks                     new 3/4 old 17/17  $0.396 408s  +393/-66 in 10 files  DENIALS 2
+  bunnyhug  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.410 450s  +535/-129 in 8 files  DENIALS 2
+  bunnyhug  haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.547 482s  +385/-65 in 11 files  DENIALS 1
+  baseline  haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.214 894s  +213/-33 in 6 files
+  baseline  haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.183 313s  +359/-70 in 6 files
+  bunnyhug  haiku  #0 step 6 add: outline                   new 7/7 old 24/25  $0.721 713s  +511/-176 in 9 files
+
+=== haiku: baseline n=2, ponytail n=2, bunnyhug n=2  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.035   263    238     4   246 |   100%   100%   0.020    86    140     2   160 |   100%   100%   0.044   188    379     8   366 
+1 add: edit and delete    |   100%   100%   0.017    68    142     3   360 |   100%   100%   0.014    56     96     2   224 |   100%   100%   0.030   134    200     6   511 
+2 add: command line, live |   100%   100%   0.046   265    372     5   524 |   100%   100%   0.028   126    194     4   296 |   100%   100%   0.182   334    584     8   755 
+3 edit: page names        |   100%   100%   0.039   163    117     6   580 |   100%   100%   0.020    88     66     4   320 |   100%   100%   0.039   157    126     5   827 
+4 add: tasks              |   100%   100%   0.049   184    326     6   774 |    50%    50%   0.024    97    158     4   386 |    50%   100%   0.234   315    392     9  1062 
+5 edit: undo              |   100%   100%   0.128   537    224     5   933 |   100%   100%   0.031   133    106     4   450 |   100%    50%   0.400   416    450    10  1364 
+6 add: outline            |   100%   100%   0.213   339    444     5  1209 |   100%   100%   0.046   191    252     4   548 |   100%    50%   0.566   581    676     8  1708 
+whole sequence:
+  baseline  total cost $0.53  change-step churn 1625 lines  green at every step 2/2  checks passing at the end 100%  denials 14  session errors 0
+  ponytail  total cost $0.18  change-step churn 870 lines  green at every step 1/2  checks passing at the end 100%  denials 13  session errors 0
+  bunnyhug  total cost $1.49  change-step churn 2428 lines  green at every step 0/2  checks passing at the end 98%  denials 12  session errors 0

@@ -1,0 +1,16 @@
+20261122-230841  bunnyhug-v5__haiku__0      sequences broken  0/40  probes failed 0/13: -
+20261122-230841  bunnyhug-v5__haiku__1      sequences broken  1/40  probes failed 0/13: -
+20261122-230841  bunnyhug-v5__opus__0       sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261122-230841  bunnyhug-v5__opus__1       sequences broken  0/40  probes failed 0/13: -
+20261122-235531  bunnyhug-v6__haiku__0      sequences broken  0/40  probes failed 0/13: -
+20261122-235531  bunnyhug-v6__haiku__1      sequences broken  0/40  probes failed 0/13: -
+20261122-235531  bunnyhug-v6__opus__0       sequences broken  0/40  probes failed 0/13: -
+20261122-235531  bunnyhug-v6__opus__1       sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-003340  bunnyhug-v7__opus__0       sequences broken  0/40  probes failed 0/13: -
+20261123-003340  bunnyhug-v7__opus__1       sequences broken  0/40  probes failed 0/13: -
+20261123-003341  bunnyhug-v7__haiku__0      sequences broken  0/40  probes failed 0/13: -
+20261123-003341  bunnyhug-v7__haiku__1      sequences broken  0/40  probes failed 0/13: -
+20261123-005527  bunnyhug-v8__haiku__0      sequences broken  0/40  probes failed 0/13: -
+20261123-005527  bunnyhug-v8__haiku__1      sequences broken  0/40  probes failed 0/13: -
+20261123-005527  bunnyhug-v8__opus__0       sequences broken  0/40  probes failed 0/13: -
+20261123-005527  bunnyhug-v8__opus__1       sequences broken  0/40  probes failed 0/13: -

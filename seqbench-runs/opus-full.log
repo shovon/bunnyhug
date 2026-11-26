@@ -1,0 +1,55 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 3 sequences to step 7 in ../seqbench-runs/ui-20261121-212647
+  ponytail  opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.797 185s  +169/-51 in 4 files  DENIALS 3
+  baseline  opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $1.024 221s  +387/-87 in 4 files
+  ponytail  opus   #0 step 3 edit: page names               new 4/4 old 14/14  $0.387 69s  +36/-23 in 4 files
+  bunnyhug  opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $1.395 300s  +300/-53 in 12 files  DENIALS 1
+  baseline  opus   #0 step 3 edit: page names               new 4/4 old 14/14  $0.617 112s  +62/-16 in 4 files  DENIALS 4
+  ponytail  opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $0.535 97s  +67/-15 in 4 files
+  bunnyhug  opus   #0 step 3 edit: page names               new 4/4 old 14/14  $0.660 125s  +65/-18 in 4 files
+  baseline  opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $0.899 158s  +288/-26 in 4 files  DENIALS 4
+  ponytail  opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $0.675 141s  +97/-20 in 4 files  DENIALS 1
+  bunnyhug  opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $1.297 250s  +525/-147 in 19 files
+  baseline  opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $0.936 186s  +258/-11 in 4 files  DENIALS 4
+  ponytail  opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.201 421s  +183/-61 in 5 files  DENIALS 1
+  bunnyhug  opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $1.349 259s  +325/-14 in 12 files  DENIALS 1
+  baseline  opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.744 335s  +481/-78 in 5 files  DENIALS 6
+  ponytail  opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.475 93s  +60/-26 in 1 files
+  baseline  opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.102 219s  +217/-69 in 3 files  DENIALS 1
+  bunnyhug  opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.988 356s  +469/-68 in 12 files  DENIALS 1
+  bunnyhug  opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.400 259s  +230/-134 in 8 files  DENIALS 3
+
+=== opus: baseline n=1, ponytail n=1, bunnyhug n=1  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.459    99    251     2   251 |   100%   100%   0.357    78    127     2   147 |   100%   100%   0.662   152    394    12   372 
+1 add: edit and delete    |   100%   100%   0.350    67    113     2   357 |   100%   100%   0.273    45     81     2   208 |   100%   100%   0.855   187    320     8   569 
+2 add: command line, live |   100%   100%   1.024   221    474     4   635 |   100%   100%   0.797   185    220     4   318 |   100%   100%   1.395   300    353    12   791 
+3 edit: page names        |   100%   100%   0.617   112     78     4   678 |   100%   100%   0.387    69     59     4   330 |   100%   100%   0.660   125     83     4   833 
+4 add: tasks              |   100%   100%   0.899   158    314     4   925 |   100%   100%   0.535    97     82     4   381 |   100%   100%   1.297   250    672    19  1168 
+5 edit: undo              |   100%   100%   0.936   186    269     4  1154 |   100%   100%   0.675   141    117     4   455 |   100%   100%   1.349   259    339    12  1450 
+6 add: outline            |   100%   100%   1.744   335    559     5  1534 |   100%   100%   1.201   421    244     5   572 |   100%   100%   1.988   356    537    12  1808 
+7 edit: SQLite storage    |   100%   100%   1.102   219    286     3  1669 |   100%   100%   0.475    93     86     1   604 |   100%   100%   1.400   259    364     8  1894 
+whole sequence:
+  baseline  total cost $7.13  change-step churn 2093 lines  green at every step 1/1  checks passing at the end 100%  denials 23  session errors 0
+  ponytail  total cost $4.70  change-step churn 889 lines  green at every step 1/1  checks passing at the end 100%  denials 5  session errors 0
+  bunnyhug  total cost $9.61  change-step churn 2668 lines  green at every step 1/1  checks passing at the end 100%  denials 7  session errors 0

@@ -1,0 +1,27 @@
+{
+ "id": "ui-20261124-144145/ken__haiku__10",
+ "built_by": "ken",
+ "n": 2,
+ "ticket": "tidy-pages",
+ "cost": 0.01722629,
+ "seconds": 53.661876916885376,
+ "out_tokens": 7309,
+ "denials": 0,
+ "session_error": false,
+ "turns": 20,
+ "tokens_read": 467344,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 18,
+ "src_deleted": 1,
+ "src_touched": 2,
+ "test_added": 15,
+ "test_deleted": 0
+}

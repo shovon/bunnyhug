@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "shorter-ids",
+  "cost": 0.019730779999999996,
+  "seconds": 63.3919198513031,
+  "out_tokens": 12053,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 15,
+  "src_deleted": 8,
+  "src_touched": 4,
+  "test_added": 55,
+  "test_deleted": 0,
+  "agent_said": "Block ids are now at most 8 letters and digits on every path that makes a block. `npm test` passes (31 tests, 29 existing plus 2 new) and `npm run build` passes. I didn't commit.\n\nThe ticket assumed ids were too long, but they were already short decimal counters (`1`, `2`, \u2026). The real gap was that they had no upper bound. The counter now comes from one helper, `newId` in `store.ts`, which writes it in base 36 and throws `no more block ids` rather than produce a 9-character id. Every creation path uses it: library `add`, CLI `add`, server `POST`, `duplicate` (including children), and migration from an old `notes.json`.\n\nChoices I made:\n- **Base 36, not a new scheme.** Ids up to 9 still look the same. From 10 on they become letters, so block 10 gets `a`. Existing stored ids are untouched.\n- **Hard stop, not wrap-around.** Ids are never reused, so the collection stops accepting blocks at 36^8 \u2212 1 (about 2.8 trillion) rather than reusing an id.\n\nNew `short-ids.test.ts` covers the library, CLI and server paths (including duplicate) and the overflow error. I didn't check the front end in a browser, since no UI code changed."
+ }
+]

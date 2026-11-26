@@ -1,0 +1,155 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__10",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 190,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server.ts",
+   "line": 203,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 282,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server.ts",
+   "line": 122,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/legacy.ts",
+   "line": 29,
+   "op": "< to <=",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 110,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 80,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 189,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 45,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 127,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 75,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 86,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 220,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 63,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 32,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 220,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 103,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 101,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 181,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 28,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 19,
+   "op": "drop a negation",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

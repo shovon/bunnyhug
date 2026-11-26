@@ -1,0 +1,40 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__2",
+ "built_by": "bunnyhug",
+ "n": 11,
+ "cost": 0.12604643,
+ "seconds": 385.01706981658936,
+ "out_tokens": 59551,
+ "denials": 3,
+ "session_error": false,
+ "capped": false,
+ "turns": 47,
+ "tokens_read": 2071317,
+ "before": {
+  "spots": 324,
+  "unit": 191,
+  "any": 293,
+  "suite": "pass"
+ },
+ "after": {
+  "spots": 323,
+  "unit": 322,
+  "any": 322,
+  "suite": "pass"
+ },
+ "build_passes": true,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  47,
+  47
+ ],
+ "detail": [],
+ "src_added": 318,
+ "src_deleted": 262,
+ "src_touched": 6,
+ "test_added": 490,
+ "test_deleted": 0
+}

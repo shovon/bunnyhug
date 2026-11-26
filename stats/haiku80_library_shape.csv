@@ -1,0 +1,81 @@
+sequence,lib_ts_lines,behind_library_lines,behind_library_files,shared_with_server_lines,shared_with_cli_lines,shared_with_frontend_lines,library_only_lines,server_only_lines,cli_only_lines,server_uses_lib_ts,cli_uses_lib_ts,stands_alone,library_pulls_in
+baseline haiku #0 (h20a),117,606,2,606,606,59,117,220,56,False,False,True,"outline.ts, store.ts"
+baseline haiku #1 (h20a),155,444,1,444,444,0,155,221,48,False,False,True,store.ts
+baseline haiku #2 (h20a),145,536,1,536,536,0,145,188,42,False,False,True,store.ts
+baseline haiku #3 (h20a),149,405,1,405,405,0,149,226,46,False,False,True,store.ts
+baseline haiku #4 (h20a),193,362,1,362,362,0,193,325,80,False,False,True,collection.ts
+baseline haiku #5 (h20a),130,540,1,540,540,0,130,142,43,False,False,True,store.ts
+baseline haiku #6 (h20a),144,568,1,568,568,0,144,189,56,False,False,True,store.ts
+bunnyhug-v8 haiku #0 (h20a),122,623,5,623,623,267,0,205,42,False,True,True,"src/outline/rules.ts, src/pages/rules.ts, src/pages/store.ts, src/tasks/rules.ts, src/undo/rules.ts"
+bunnyhug-v8 haiku #1 (h20a),30,989,6,838,989,491,30,69,91,False,False,True,"lib/json-file.ts, lib/sqlite.ts, src/pages/handler.ts, src/pages/operations.ts, src/pages/rules.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #2 (h20a),92,708,2,708,708,370,92,190,54,False,False,True,"src/pages/rules.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #3 (h20a),129,910,6,866,910,455,129,256,22,False,False,True,"src/pages/cli.ts, src/pages/history.ts, src/pages/outline.ts, src/pages/rules.ts, src/pages/sqliteStore.server.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #4 (h20a),113,849,4,773,849,540,113,251,10,False,False,True,"src/notes/cli/command.ts, src/notes/rules.ts, src/notes/server/database.ts, src/notes/server/store.ts"
+bunnyhug-v8 haiku #5 (h20a),116,727,2,727,727,536,116,183,47,False,False,True,"notes-store.ts, src/notes/rules.ts"
+bunnyhug-v9 haiku #0 (h20a),82,821,3,689,821,477,82,196,37,False,False,True,"notes/commands.ts, notes/rules.ts, notes/store.ts"
+bunnyhug-v9 haiku #1 (h20a),138,808,8,808,766,410,138,106,76,False,False,True,"src/pages/api.ts, src/pages/diskStore.node.ts, src/pages/legacyFiles.node.ts, src/pages/rules.ts, src/pages/storedBlocks.ts, src/tasks/rules.ts, src/undo/api.ts, src/undo/rules.ts"
+bunnyhug-v9 haiku #2 (h20a),4,983,8,837,806,368,150,236,67,False,False,True,"src/library/library.server.ts, src/pages/database.server.ts, src/pages/legacy.server.ts, src/pages/outline.ts, src/pages/rules.ts, src/pages/store.server.ts, src/pages/undo.ts, src/tasks/rules.ts"
+bunnyhug-v9 haiku #3 (h20a),133,620,2,620,620,443,133,169,52,False,False,True,"src/notes/rules.ts, src/notes/store.ts"
+bunnyhug-v9 haiku #4 (h20a),56,902,8,778,902,179,56,187,46,False,False,True,"src/notes/codec.ts, src/notes/commands.ts, src/notes/legacy.ts, src/notes/names.ts, src/notes/outline.ts, src/notes/rules.ts, src/notes/sqlite.ts, src/notes/store.ts"
+bunnyhug-v9 haiku #5 (h20a),136,760,5,760,611,455,136,203,60,False,False,True,"src/outline/rules.ts, src/pages/disk.node.ts, src/pages/rules.ts, src/tasks/rules.ts, src/undo/rules.ts"
+ponytail haiku #0 (h20a),76,298,1,298,298,0,76,93,38,False,False,True,store.ts
+ponytail haiku #1 (h20a),55,261,1,261,261,0,55,79,38,False,False,True,store.ts
+ponytail haiku #2 (h20a),80,245,1,245,245,0,80,167,41,False,False,True,store.ts
+ponytail haiku #3 (h20a),84,245,1,245,245,0,84,123,38,False,False,True,store.ts
+ponytail haiku #4 (h20a),88,295,1,295,295,0,88,117,38,False,False,True,store.ts
+ponytail haiku #5 (h20a),95,228,1,228,228,0,95,111,34,False,False,True,store.ts
+ponytail haiku #6 (h20a),127,249,3,249,249,19,127,122,35,False,False,True,"src/outline.ts, src/pages.ts, store.ts"
+baseline haiku #0 (h20b),98,556,3,556,556,41,98,152,48,False,False,True,"outline.ts, pageName.ts, store.ts"
+baseline haiku #1 (h20b),172,828,2,828,828,149,172,200,66,False,False,True,"src/notes.ts, store.ts"
+baseline haiku #10 (h20b),151,417,1,417,417,0,151,253,52,False,False,True,store.ts
+baseline haiku #11 (h20b),108,598,2,598,598,109,108,233,63,False,False,True,"src/model.ts, store.ts"
+baseline haiku #12 (h20b),120,553,2,553,553,5,120,217,47,False,False,True,"src/pageName.ts, store.ts"
+baseline haiku #2 (h20b),195,459,2,459,459,316,195,215,72,False,False,True,"src/notes.ts, store.ts"
+baseline haiku #3 (h20b),110,581,1,581,581,0,110,180,50,False,False,True,store.ts
+baseline haiku #4 (h20b),181,505,2,505,505,5,181,245,64,False,False,True,"src/pageName.ts, store.ts"
+baseline haiku #5 (h20b),167,382,1,382,382,0,167,194,71,False,False,True,store.ts
+baseline haiku #6 (h20b),172,374,2,374,374,22,172,270,50,False,False,True,"src/routing.ts, store.ts"
+baseline haiku #7 (h20b),154,467,1,467,467,0,154,197,56,False,False,True,store.ts
+baseline haiku #8 (h20b),127,447,1,447,447,0,127,216,60,False,False,True,store.ts
+baseline haiku #9 (h20b),94,475,2,475,475,23,94,187,66,False,False,True,"src/route.ts, store.ts"
+bunnyhug-v8 haiku #0 (h20b),135,734,4,734,734,282,135,54,59,False,False,True,"src/pages/fileStore.node.ts, src/pages/legacyFiles.node.ts, src/pages/pagesApi.ts, src/pages/rules.ts"
+bunnyhug-v8 haiku #1 (h20b),132,768,5,768,723,395,132,215,57,False,False,True,"src/in-order.ts, src/pages/rules.ts, src/pages/store.ts, src/tasks/rules.ts, src/undo/rules.ts"
+bunnyhug-v8 haiku #10 (h20b),115,940,4,940,940,394,115,28,49,False,False,False,"src/pages/legacy.ts, src/pages/rules.ts, src/pages/server.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #11 (h20b),148,658,2,658,658,523,148,202,60,False,False,True,"src/notes/rules.ts, src/notes/store.ts"
+bunnyhug-v8 haiku #12 (h20b),172,761,3,761,761,402,172,285,53,False,False,True,"src/pages/codec.ts, src/pages/collectionFile.ts, src/pages/rules.ts"
+bunnyhug-v8 haiku #2 (h20b),136,672,2,672,672,497,136,133,77,False,False,True,"src/pages/rules.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #3 (h20b),128,701,4,685,685,326,144,212,54,False,False,True,"src/pages/rules.ts, src/pages/store.ts, src/tasks/rules.ts, src/undo/rules.ts"
+bunnyhug-v8 haiku #4 (h20b),128,678,4,609,656,319,150,173,17,False,False,True,"src/pages/rules.ts, src/pages/server/cli.ts, src/pages/server/disk.ts, src/tasks/rules.ts"
+bunnyhug-v8 haiku #5 (h20b),107,712,3,712,686,590,107,155,45,False,False,True,"collection.ts, src/pages/rules.ts, src/tasks/rules.ts"
+bunnyhug-v8 haiku #6 (h20b),98,809,2,809,809,572,98,146,73,False,False,True,"src/pages/rules.ts, src/pages/server/store.ts"
+bunnyhug-v8 haiku #7 (h20b),92,690,2,690,690,428,92,141,71,False,False,True,"src/pages/model.ts, src/pages/store.ts"
+bunnyhug-v8 haiku #8 (h20b),126,732,2,732,732,422,126,122,53,False,False,True,"pages/rules.ts, pages/store.ts"
+bunnyhug-v8 haiku #9 (h20b),131,792,3,726,792,593,131,178,25,False,False,True,"pages/cli.ts, pages/rules.ts, pages/storage.ts"
+bunnyhug-v9 haiku #0 (h20b),3,956,3,798,798,348,161,216,84,False,False,True,"src/pages/library.ts, src/pages/rules.ts, src/pages/store.ts"
+bunnyhug-v9 haiku #1 (h20b),104,784,4,784,784,525,0,137,37,False,True,True,"src/notes/codec.ts, src/notes/collection-file.ts, src/notes/rules.ts, src/notes/store.ts"
+bunnyhug-v9 haiku #10 (h20b),68,655,6,613,655,217,68,121,20,False,False,True,"src/pages/blocks.ts, src/pages/cli.ts, src/pages/history.ts, src/pages/legacy.ts, src/pages/pageValue.ts, src/pages/store.ts"
+bunnyhug-v9 haiku #11 (h20b),136,718,4,718,718,331,136,173,61,False,False,True,"src/notes/disk.ts, src/notes/legacy.ts, src/notes/rules.ts, src/notes/stored.ts"
+bunnyhug-v9 haiku #12 (h20b),62,990,4,897,990,448,62,207,48,False,False,True,"src/pages/commands.ts, src/pages/disk.ts, src/pages/rules.ts, src/pages/store.ts"
+bunnyhug-v9 haiku #2 (h20b),135,781,3,759,759,643,157,127,67,False,False,True,"src/pages/rules.ts, src/pages/store.node.ts, src/tasks/rules.ts"
+bunnyhug-v9 haiku #3 (h20b),16,986,8,779,801,443,157,182,23,False,False,True,"src/cli/commands.ts, src/library/api.ts, src/outline/rules.ts, src/pages/handlers.ts, src/pages/rules.ts, src/pages/sqliteStore.node.ts, src/tasks/rules.ts, src/undo/handlers.ts"
+bunnyhug-v9 haiku #4 (h20b),120,748,3,748,748,228,120,240,59,False,False,True,"disk.ts, src/notes/rules.ts, src/notes/store.ts"
+bunnyhug-v9 haiku #5 (h20b),157,915,3,915,915,659,157,151,57,False,False,True,"notes-sqlite.ts, src/notes/domain.ts, src/notes/store.ts"
+bunnyhug-v9 haiku #6 (h20b),160,751,2,751,751,511,160,157,68,False,False,True,"src/pages/collection.node.ts, src/pages/rules.ts"
+bunnyhug-v9 haiku #7 (h20b),187,789,2,789,789,621,187,209,74,False,False,True,"src/pages/model.ts, src/pages/store.ts"
+bunnyhug-v9 haiku #8 (h20b),190,812,2,812,812,635,190,155,63,False,False,True,"src/notes/model.ts, store.ts"
+bunnyhug-v9 haiku #9 (h20b),10,1068,13,936,685,371,142,47,70,False,False,True,"library/api.ts, outline/api.ts, outline/rules.ts, pages/api.ts, pages/legacy.ts, pages/ports.ts, pages/rules.ts, pages/store.ts, sqlite.ts, tasks/api.ts, tasks/rules.ts, undo/api.ts, undo/rules.ts"
+ponytail haiku #0 (h20b),88,306,1,306,306,0,88,161,38,False,False,True,store.ts
+ponytail haiku #1 (h20b),71,271,1,271,271,0,71,87,39,False,False,True,store.ts
+ponytail haiku #10 (h20b),158,176,1,176,176,0,0,103,36,False,True,True,store.ts
+ponytail haiku #11 (h20b),144,219,1,219,219,0,144,189,47,False,False,True,store.ts
+ponytail haiku #12 (h20b),130,229,1,229,229,0,130,105,37,False,False,True,store.ts
+ponytail haiku #2 (h20b),145,218,1,218,218,0,0,149,43,False,True,True,store.ts
+ponytail haiku #3 (h20b),77,301,1,301,301,0,77,151,34,False,False,True,store.ts
+ponytail haiku #4 (h20b),68,222,1,222,222,0,68,107,37,False,False,True,store.ts
+ponytail haiku #5 (h20b),130,201,1,201,201,0,130,150,59,False,False,True,store.ts
+ponytail haiku #6 (h20b),91,264,1,264,264,0,91,125,39,False,False,True,store.ts
+ponytail haiku #7 (h20b),120,235,2,235,235,8,120,139,38,False,False,True,"pages.ts, store.ts"
+ponytail haiku #8 (h20b),97,210,1,210,210,0,0,138,34,False,True,True,store.ts
+ponytail haiku #9 (h20b),105,226,1,226,226,0,105,137,45,False,False,True,collection.ts
+bunnyhug-v8 haiku #0 (h20c),86,760,7,710,760,179,86,216,27,False,False,True,"collection.ts, lib/sqlite-kv.ts, src/pages/blocks-table.ts, src/pages/cli.ts, src/pages/history.ts, src/pages/pages.ts, src/pages/rules.ts"
+bunnyhug-v9 haiku #0 (h20c),151,702,3,686,686,475,167,146,60,False,False,True,"src/pages/rules.ts, src/pages/store.ts, src/tasks/rules.ts"

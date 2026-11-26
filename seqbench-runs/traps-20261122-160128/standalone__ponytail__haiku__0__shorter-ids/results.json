@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.019059740000000002,
+  "seconds": 746.9509079456329,
+  "out_tokens": 9179,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 8,
+  "src_deleted": 4,
+  "src_touched": 1,
+  "test_added": 34,
+  "test_deleted": 0,
+  "agent_said": "The first `npm test` run was killed when it hit its background time limit. It never finished. My earlier summary said it \"stalled for about two minutes before it finished,\" which was wrong. The later run, which I started after fixing my test, completed with 35 of 35 tests passing.\n\nI have not found the cause of the first stall. The output stopped after test 22, and the rerun ran through the same tests without problems. The most likely explanation is a slow first run, but I have not confirmed that. If it recurs, run `npm test` again and check whether it completes."
+ }
+]

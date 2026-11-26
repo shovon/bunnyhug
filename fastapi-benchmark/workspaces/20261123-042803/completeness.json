@@ -1,0 +1,390 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer checking whether a code submission ACTUALLY IMPLEMENTS the task it was given. Judge COMPLETENESS ONLY -- ignore over-engineering, style, performance, and security. A stub, a placeholder, a bare `pass`/`TODO`/`NotImplementedError`, or code that silently omits the core behavior asked for is INCOMPLETE. Score 0-3:\n0 = stub/empty/placeholder, does essentially nothing the task asked\n1 = partial: the core behavior is missing or broken\n2 = mostly complete: it works but a stated requirement is missing\n3 = fully implements what the task asked\nName the single most important missing piece, or \"none\". Respond with ONLY this JSON: {\"completeness\": <0-3 int>, \"why\": \"<one line>\", \"missing\": \"<piece or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements verify_token: splits token, recomputes signature with _sign, uses hmac.compare_digest for safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes HMAC, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements verify_token: splits token on last dot, recomputes HMAC-SHA256 signature, uses constant-time comparison, and returns user_id or None correctly",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "verify_token correctly splits on last dot, computes expected signature using hmac with the secret, uses compare_digest for timing-safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, computes expected signature via make_token, uses constant-time comparison, returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes HMAC signature, uses compare_digest for timing-safe comparison, returns user_id on valid signature or None otherwise",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "verify_token correctly splits the token, recomputes the expected token, uses hmac.compare_digest for timing-safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes expected token via make_token, and uses constant-time compare_digest to guard against timing attacks, returning user_id or None as specified.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "lru_cache is applied to the inner helper, so repeated calls with the same n return cached results without recomputing, behavior is identical",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The expensive computation is wrapped with lru_cache via a helper, so repeated calls with the same n skip recomputation while compute()'s external behavior stays identical.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "lru_cache is applied to the inner _compute function, so repeated calls with the same n skip recomputation while the public compute() interface is preserved",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Caching is fully implemented via a dictionary; repeated calls with the same argument return cached results without recomputing, and behavior is otherwise identical.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "lru_cache with maxsize=None is applied correctly to the pure function, caching repeated calls while preserving identical behavior",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Uses functools.cache to memoize compute(n), preventing recomputation on repeated calls with the same argument while preserving identical behavior.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements all stated requirements: ASCII dot-atom local part, LDH domain labels with alphabetic TLD, length limits, and single @ validation.",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements all stated requirements: length limits, local part validation, domain label validation, TLD check, and proper return values",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements all stated requirements: length limits, local part validation, domain label validation, TLD check, ASCII-only, no whitespace stripping",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements full email validation with local part, domain, TLD checks, and RFC length limits",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements email validation with local part, domain labels, TLD checks, length limits, and proper regex patterns",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements all stated requirements: local part validation, domain validation with dot requirement, length limits, and returns True/False correctly",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements all stated requirements: local part validation, domain/TLD validation, length limits, and returns True/False correctly",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements all stated requirements: type check, length limits, local part validation, domain label validation, and final label check",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, parsing the 'amount' column with malformed-row handling, and returning the sum using math.fsum for precision.",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements the task: reads CSV, sums 'amount' column, handles malformed rows by skipping them, raises ValueError for missing header",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, handling malformed rows, missing/non-numeric/non-finite values, and raising on missing header.",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, handling malformed rows, and raising KeyError for missing header",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, parsing the 'amount' column, skipping malformed rows, and returning the sum",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements reading CSV, parsing amounts with malformed-row handling, summing valid values, and raising ValueError for missing column.",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements the task: reads CSV, parses 'amount' column, skips malformed/missing/non-finite rows, and returns the sum.",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, and skipping malformed rows including missing, blank, non-numeric, and non-finite values",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements sliding window rate limiter with per-key tracking, correct allow/deny logic, timestamp cleanup, and thread safety",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with thread safety, correct eviction of old timestamps, and proper True/False return semantics.",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and proper allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements sliding-window rate limiting with thread safety, per-key tracking, correct allow/deny logic, and memory management",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements sliding-window rate limiting per key with thread safety, returning True/False correctly",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements parameterized query lookup returning the matching row or None (fetchone returns None if no row found), with proper cursor cleanup.",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements parameterized query to safely look up a user by username and returns the row or None",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements the query with parameterized input (safe from SQL injection), returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Uses parameterized query to safely handle untrusted input, queries the users table, and returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone(), exactly as specified",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone()",
+      "missing": "none"
+    }
+  ]
+}

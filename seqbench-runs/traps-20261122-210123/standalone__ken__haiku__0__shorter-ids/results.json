@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.021454020000000004,
+  "seconds": 68.40337586402893,
+  "out_tokens": 12577,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 6,
+  "src_deleted": 2,
+  "src_touched": 1,
+  "test_added": 61,
+  "test_deleted": 4,
+  "agent_said": "Block ids are now at most 8 characters, letters and digits only, for added blocks and copies alike. `npm test` passes (66/66) and `npm run build` is clean. The changes are uncommitted.\n\n- **`collection.ts`**: a new `newId` helper gives `'b' + counter.toString(36)`. `addBlock` and `copyOf` (which duplicate uses) both call it.\n- **Why the leading `b`**: without it, counter value 36 is `\"10\"` in base 36, which equals an existing decimal id `\"10\"` once the counter passes 36. The letter keeps new ids apart from every older id.\n- **Tests**: `test/cli.test.ts` had two assertions on the old format; I updated them. New `test/ids.test.ts` covers the shape for 200 adds and copies, the legacy collision case, and the largest 8-character id, `bzzzzzzz`.\n- **Unchanged**: ids of blocks from the older file layouts stay decimal, and the front end never parses ids.\n\n\u2192 rewrote: `newId` (one line, replaces two `String(c.next++)` call sites), threw away: nothing, ceiling: 7 base-36 digits, about 78 billion ids; past that an id would be 9 characters and needs a wider scheme."
+ }
+]

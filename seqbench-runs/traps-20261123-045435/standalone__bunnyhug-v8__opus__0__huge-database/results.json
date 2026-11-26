@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v8",
+  "agent": "bunnyhug-v8",
+  "model": "opus",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 1.6137864000000004,
+  "seconds": 355.63108706474304,
+  "out_tokens": 30241,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 204,
+  "src_deleted": 70,
+  "src_touched": 6,
+  "test_added": 54,
+  "test_deleted": 0,
+  "agent_said": "I fixed it: each change now writes only the rows it touches. 1,000 blocks of the maximum 500 characters, added through the library, take under a second and leave `notes.db` under 2 MB. `npm run build` passes and all 22 tests pass, including 2 new ones.\n\n**Why it happened:** the whole collection and its entire undo history were stored as one JSON value. Every change rewrote that value in full, then deleted and re-inserted every row of the `blocks` table. So each add cost as much as the whole collection plus all its history, and that cost kept growing. I didn't get the file to hundreds of MB in my own runs. The most likely way it gets there: another connection (the `blocks` table exists for other tools to read) holds the database open while writing continues. The database can then only grow, and full rewrites make that growth quadratic.\n\n**The fix:**\n- **Blocks** are now the stored copy of the pages, not a mirror rebuilt on every change. A new `pages` table keeps page spellings and their order, and the next id sits in `cells`. `src/pages/blocks-table.node.ts` loads the collection from these tables and saves only the rows that differ. The `blocks` table looks the same as before to outside tools.\n- **Undo history** has one row per change in a new `history` table (`src/undo/history-table.node.ts`). Recording a change adds a row, and undoing removes one.\n- **Undo store** (`src/undo/store.node.ts`) makes each change in one transaction across both tables, so the pages and the history"
+ }
+]

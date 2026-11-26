@@ -1,0 +1,183 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__4",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 143,
+   "op": "> to >=",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 39,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 25,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 29,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 45,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 102,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 203,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 119,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 39,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 71,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 67,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 118,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 231,
+   "op": "> to >=",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 90,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 38,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 88,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 83,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 59,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/Undo.tsx",
+   "line": 19,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 239,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 132,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksApp.tsx",
+   "line": 38,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/Undo.tsx",
+   "line": 40,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 28,
+   "op": "!== to ===",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 120,
+   "op": "=== to !==",
+   "type_error": true
+  }
+ ],
+ "same_bugs": true
+}

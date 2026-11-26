@@ -1,0 +1,329 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__11",
+ "style": "bunnyhug",
+ "suite": "pass",
+ "mutants": [
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 308,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 83,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 356,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 98,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/store.ts",
+   "line": 36,
+   "op": "&& to ||",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 40,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 110,
+   "op": "a number one higher",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 172,
+   "op": "drop a negation",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 54,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 60,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 613,
+   "op": "!== to ===",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 178,
+   "op": "true to false",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 52,
+   "op": "true to false",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 302,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 255,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 147,
+   "op": "true to false",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 319,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 509,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 56,
+   "op": "true to false",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 602,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 223,
+   "op": "drop a negation",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 628,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 117,
+   "op": "&& to ||",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 101,
+   "op": "true to false",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 581,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 23,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 83,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 103,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 84,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 63,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 119,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 23,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 103,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 181,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 44,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 250,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 25,
+   "op": "true to false",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 56,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 36,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 83,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  }
+ ],
+ "same_bugs": true,
+ "files_loaded": 11
+}

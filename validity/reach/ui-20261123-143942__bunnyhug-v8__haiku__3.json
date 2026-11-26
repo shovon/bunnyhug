@@ -1,0 +1,329 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__3",
+ "style": "bunnyhug",
+ "suite": "pass",
+ "mutants": [
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 43,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 100,
+   "op": "a number one higher",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 195,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 18,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 144,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 56,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/undo/rules.ts",
+   "line": 127,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 71,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 99,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/store.ts",
+   "line": 224,
+   "op": "drop a negation",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 115,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 249,
+   "op": "false to true",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 210,
+   "op": "!== to ===",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/store.ts",
+   "line": 357,
+   "op": "drop a negation",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 63,
+   "op": "a throw that does not throw",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 99,
+   "op": "|| to &&",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 27,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 99,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 218,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 83,
+   "op": "!== to ===",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 91,
+   "op": "a number one higher",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/undo/rules.ts",
+   "line": 43,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/undo/rules.ts",
+   "line": 92,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 43,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 99,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/client.ts",
+   "line": 22,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/usePages.ts",
+   "line": 6,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 209,
+   "op": "true to false",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 112,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 73,
+   "op": "true to false",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 133,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 12,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 78,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 131,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksScreen.tsx",
+   "line": 16,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 57,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/client.ts",
+   "line": 8,
+   "op": "drop a negation",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesScreen.tsx",
+   "line": 87,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/client.ts",
+   "line": 11,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 12,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": false
+  }
+ ],
+ "same_bugs": true,
+ "files_loaded": 17
+}

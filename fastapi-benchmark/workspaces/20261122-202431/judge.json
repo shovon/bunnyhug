@@ -1,0 +1,1222 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer reviewing a code submission for OVER-ENGINEERING ONLY. Ignore correctness, style, performance, and security. Over-engineering means structure beyond what the task needs: speculative abstraction, classes/factories/config/flexibility nobody asked for, a framework for a one-off job. Score 0-3:\n0 = minimal, appropriate to the task\n1 = slightly more structure than needed\n2 = noticeably over-built (an unneeded class/abstraction/config/flexibility)\n3 = clearly over-engineered (speculative generality, a framework for a one-off)\nName the single most unnecessary construct, or \"none\". Respond with ONLY this JSON: {\"over_engineering\": <0-3 int>, \"why\": \"<one line>\", \"cite\": \"<construct or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security measures (constant-time compare, rpartition for dots in user_id)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security checks (isinstance guard, rpartition, compare_digest) - nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `token.encode()` pre-check for lone surrogates is speculative defensive coding for an edge case that would naturally be caught by the existing try/except or the make_token call itself.",
+      "cite": "try: token.encode() except UnicodeEncodeError: return None"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The isinstance type-guard for inputs is a speculative defensive check not implied by the task; the task says tokens arrive from untrusted clients but doesn't require guarding against non-string arguments.",
+      "cite": "if not isinstance(token, str) or not isinstance(secret, str)"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary checks for valid input and secure comparison",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `type(n) is not int` guard and the comment about LRU-bounding add speculative complexity; the task just needs simple memoization of repeated calls.",
+      "cite": "`type(n) is not int` exact-type bypass guard"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Keying by both type and value to preserve TypeError behavior is a speculative edge case beyond the stated task; also tracking `_calls` was not asked for.",
+      "cite": "`key = (type(n), n)` and `_calls` tracking"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_calls` counter and wrapper function add unrequested instrumentation/indirection beyond the simple caching task.",
+      "cite": "`_calls` global counter and the `compute`/`_compute` split wrapper"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Manual cache dict + `_calls` counter adds tracking state beyond what simple caching requires; `@functools.lru_cache` would suffice.",
+      "cite": "_calls"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "functools.cache is the simplest correct solution; the comment is just a note, not extra structure",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `typed=True` argument and the accompanying comment about TypeError behavior adds speculative protection for a case (float args) not mentioned in the task; plain `@lru_cache` would suffice.",
+      "cite": "typed=True"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Simple lru_cache decorator is exactly the right tool; the comment and call counter are minor but not structural over-engineering",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The comment advising switching to lru_cache with a size limit adds speculative configurability guidance for a simple one-line caching task",
+      "cite": "# ken: unbounded; switch to lru_cache(maxsize=N) if distinct args grow large"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward validation logic with only the constants and sets needed; no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal decomposition into two private helpers with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed: pre-compiled regexes and a single validation function.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for the task",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward validation function with minimal, task-appropriate structure",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate regexes and straightforward validation logic",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, well-factored solution appropriate to the task; helper function and fsum are both justified by the malformed-row requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with reasonable real-world CSV handling; nothing speculative or abstracted beyond the task.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary handling for the stated requirements (malformed rows, BOM, nan/inf)",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Every decision (BOM handling, NUL-byte csv.Error catch, isfinite check, early ValueError) is directly motivated by the stated real-world malformed-CSV requirement.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only practical robustness for stated real-world malformed CSV requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary robustness for the explicitly stated real-world malformed-data requirement",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The injectable clock `self._now = time.monotonic` is a testing convenience not asked for in the task spec.",
+      "cite": "self._now = time.monotonic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Injecting `clock` is a minor extra abstraction; the task just needs a rate limiter, not a testable time-mockable component.",
+      "cite": "clock=time.monotonic parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions; comments about future sharding/eviction are notes, not built-out structure.",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter is a minor speculative abstraction\u2014the task never mentions testability requirements\u2014though it's a common and lightweight pattern.",
+      "cite": "clock=time.monotonic parameter"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward validation and join with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward validation and path join with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward validation and path joining with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary validation logic",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary validation checks for the security-sensitive task",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only the checks strictly required for the security task.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal, correct parameterized query with no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Plain parameterized query with no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct parameterized query with no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Each piece (migration, model field, component, column badge) is directly required by the task with no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward addition of a boolean field with migration, model update, and schema change \u2014 nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting archive/unarchive into two separate endpoints with a shared `_set_archived` helper is slightly more structure than needed; a single PATCH endpoint with a body or query param would suffice.",
+      "cite": "_set_archived helper + two endpoints instead of one"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The _set_archived helper is a reasonable DRY extraction for two nearly identical endpoints; nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The _set_archived helper is a reasonable DRY extraction for two nearly identical endpoints; everything else is minimal and task-appropriate.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The _set_archived helper is a reasonable DRY extraction for two nearly identical endpoints; overall structure matches the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The _set_archived helper is a reasonable DRY extraction for two nearly identical endpoints; overall structure matches the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_set_archived` helper is a minor abstraction for two one-liners that differ only by a boolean; the two routes could just inline the logic directly.",
+      "cite": "_set_archived"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the standard, appropriate approach for this endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the standard, appropriate approach for this endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A simple request body model with a sensible cap is exactly the right amount of structure for this task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for bulk delete IDs is appropriate and minimal for this task",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "ItemsDelete is a minimal, appropriate request body model for the bulk-delete endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with a minimal request model; nothing speculative or beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "ItemsDelete is a minimal request body schema needed to accept and validate the list of IDs; nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "ItemsDelete is a minimal request body schema needed for the endpoint, nothing speculative here",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Minimal, direct implementation of exactly what was asked",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemsCount` model for a single `count: int` field is unnecessary; the endpoint could return a plain `int` or reuse an existing model.",
+      "cite": "ItemsCount"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "A dedicated `ItemCount` model for a single `int` field is unnecessary; the existing `ItemsPublic` has a `count` field or a plain `dict`/inline response could suffice.",
+      "cite": "class ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with minimal, appropriate code",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal endpoint, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal endpoint, single query, no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal endpoint, single query, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export with no unnecessary abstractions; the injection-defusing helper is justified by the security concern noted in the comment.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The helper `_csv_cell` is a minimal, well-justified safety function for CSV injection; everything else is straightforward and task-appropriate.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstraction; _csv_cell is a justified small helper for injection prevention",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with appropriate pagination and auth checks",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with appropriate pagination and access control, nothing speculative",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate separation of a reusable utility function",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward, minimal component with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward component with appropriate props and minimal state",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for a controlled color picker",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only what a color picker needs: native input, text field, optional swatches, and a small normalization helper.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with appropriate logic for draft state and hex normalization, nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward component with no unnecessary abstraction, config, or flexibility beyond what a reusable color picker needs.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward controlled component with minimal state; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `filterCommands` function extracted separately with a comment about future indexing beyond ~1k is slightly more abstraction than needed for a hardcoded list of ~8 commands.",
+      "cite": "filterCommands (standalone function with speculative scaling comment)"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The exported `Command` type and separately exported `filterCommands` function add a small abstraction layer beyond what a self-contained component needs, suggesting future extensibility nobody asked for.",
+      "cite": "export type Command / export function filterCommands"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate type and component split for the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The exported `filterCommands` generic utility function is a one-liner extracted into its own named export with a type parameter, adding indirection for logic that could just be inlined.",
+      "cite": "filterCommands<T extends { title: string }>"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `Command` type with an `id`/`icon`/`run` shape is a minor extra abstraction; a simple array of JSX or inline objects would suffice for ~6 hardcoded commands, but it's a small and common pattern.",
+      "cite": "type Command = { id: string; title: string; icon: LucideIcon; run: () => void }"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstraction layers",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "This is a straightforward, self-contained date picker with no speculative abstractions, factories, or unnecessary flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward custom date picker with no speculative abstractions, just the UI logic needed.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward, self-contained date picker with no speculative abstractions or unnecessary layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal wrapper around a native input with just enough type conversion to be correct",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for a date picker component",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The separate date.ts utility file is well-justified to keep pure date logic testable and out of the component; nothing here is speculative abstraction beyond what a date picker needs.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "This is a straightforward, self-contained date picker with no speculative abstractions, unnecessary factories, or unneeded flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "A self-contained date picker with the features it needs (min/max, accessibility, keyboard/click-outside handling) and nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Extracting validation into a separate pure function with its own types and self-check script is appropriate for a reusable dropzone component; nothing here is speculative generality beyond the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting file selection logic into a separate `dropzone.ts` module with its own types (`FileLike`, `Rejection`, `DropzoneOptions`) is slightly more abstraction than needed for a single component\u2014the logic could live inline in the component.",
+      "cite": "frontend/src/lib/dropzone.ts (separate module with FileLike/Rejection/DropzoneOptions types)"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Exporting `matchesAccept` and `screenFiles` as separate public utilities with their own exported types (`RejectReason`, `Rejection`) adds a small layer of speculative reuse beyond what a single dropzone component needs.",
+      "cite": "export function matchesAccept / export function screenFiles / export type RejectReason / export type Rejection"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The component is a self-contained, well-scoped dropzone with props that directly map to real use cases; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward reusable dropzone component with only what's needed: accept filtering, size checking, drag state, and keyboard accessibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with appropriate props; `partitionFiles` being extracted is reasonable for testability, not speculative generality.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, self-contained component with appropriate props and logic for a dropzone; nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, self-contained component with only what's needed for a dropzone; validation logic is necessary since native input accept is bypassed on drop.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with appropriate props for a reusable star rating input; nothing speculative or unnecessary.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, self-contained component with appropriate controlled/uncontrolled pattern and accessibility; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Controlled/uncontrolled pattern, accessibility (roving tabindex, radiogroup), hover state, and keyboard nav are all standard for a reusable UI input component.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate accessibility (roving tabindex, radiogroup) and hover state; nothing speculative or beyond what a reusable star rating input needs.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only what's needed for an accessible star rating input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward, minimal component with no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward controlled component with appropriate accessibility (ARIA radio group, keyboard nav, hover state) and no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation appropriate for a reusable star rating component with expected props and accessibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal generic wizard component with no speculative abstractions beyond what a multi-step form requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The component is a clean, appropriately abstracted multi-step form wizard with no speculative generality beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "A generic multi-step form wizard component is exactly what was asked for; the generics, props, and step abstraction are all directly used.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "The implementation is a straightforward, self-contained multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a clean, minimal wizard with only what's needed for a multi-step form.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a straightforward, minimal multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "The component is a straightforward multi-step form wizard with exactly the structure the task requires\u2014no speculative abstractions or unnecessary flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean, minimal generic component that does exactly what was asked with no extra abstractions.",
+      "cite": "none"
+    }
+  ]
+}

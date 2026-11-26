@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "tidy-pages",
+  "cost": 0.01718859,
+  "seconds": 38.51570200920105,
+  "out_tokens": 7002,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 15,
+  "src_deleted": 1,
+  "src_touched": 2,
+  "test_added": 10,
+  "test_deleted": 0,
+  "agent_said": "The Pages list now has a \"Find a page\" box that narrows it as you type. Build passes and all 145 tests pass; the new filter test is among them.\n\nI read \"tidy up\" as \"make the list findable\", because nothing in the collection records when a page was last used. Pages that lose their last block already drop off the list, so I did not add any page deletion. Removing a page deletes its notes, which is not something to do on a guess.\n\nWhat changed:\n\n- **`src/pages.ts`**: new `filterNames(names, query)`. It matches case-insensitively on substrings, ignores surrounding spaces, and an empty query keeps every name in its current alphabetical order.\n- **`src/App.tsx`**: a `<input type=\"search\" aria-label=\"Find a page\">` sits at the top of the Pages nav, and the list is filtered through `filterNames`. The query is view state only, like the existing \"Hide done\" checkbox, so it is not saved to disk and resets on reload.\n- **`tests/pages.test.ts`**: a test for the filter's case, spacing and empty-query rules.\n\nNot done:\n\n- I did not run the UI in a browser, because the test setup here has no browser harness. The control's wiring is checked by reading the code and by the build, not by a test that drives it.\n- Nothing is committed; the changes are in the working tree."
+ }
+]

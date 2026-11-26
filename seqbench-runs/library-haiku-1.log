@@ -1,0 +1,48 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 6 sequences to step 8 in ../seqbench-runs/ui-20261121-165541
+  baseline  haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.025 89s  +161/-0 in 1 files
+  ponytail  haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.027 95s  +174/-0 in 1 files  DENIALS 1
+  baseline  haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.034 112s  +173/-18 in 3 files  DENIALS 2
+  bunnyhug  haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.042 136s  +174/-14 in 4 files  DENIALS 1
+  bunnyhug  haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.044 157s  +186/-2 in 3 files  DENIALS 1
+  ponytail  haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.023 315s  +148/-0 in 2 files
+
+=== haiku: baseline n=2, ponytail n=2, bunnyhug n=2  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.035   263    238     4   246 |   100%   100%   0.020    86    140     2   160 |   100%   100%   0.044   188    379     8   366 
+1 add: edit and delete    |   100%   100%   0.017    68    142     3   360 |   100%   100%   0.014    56     96     2   224 |   100%   100%   0.030   134    200     6   511 
+2 add: command line, live |   100%   100%   0.046   265    372     5   524 |   100%   100%   0.028   126    194     4   296 |   100%   100%   0.182   334    584     8   755 
+3 edit: page names        |   100%   100%   0.039   163    117     6   580 |   100%   100%   0.020    88     66     4   320 |   100%   100%   0.039   157    126     5   827 
+4 add: tasks              |   100%   100%   0.049   184    326     6   774 |   100%   100%   0.024    97    158     4   386 |   100%   100%   0.234   315    392     9  1062 
+5 edit: undo              |   100%   100%   0.128   537    224     5   933 |   100%   100%   0.031   133    106     4   450 |   100%   100%   0.400   416    450    10  1364 
+6 add: outline            |   100%   100%   0.213   339    444     5  1209 |   100%   100%   0.046   191    252     4   548 |   100%   100%   0.566   581    676     8  1708 
+7 edit: SQLite storage    |   100%   100%   0.252   427    410     2  1263 |   100%   100%   0.034   131    187     1   624 |   100%   100%   0.244   309    638     6  1758 
+8 add: a library          |   100%   100%   0.029   100    176     2  1405 |   100%   100%   0.025   205    161     2   768 |   100%   100%   0.043   147    188     4  1906 
+whole sequence:
+  baseline  total cost $0.81  change-step churn 2212 lines  green at every step 2/2  checks passing at the end 100%  denials 17  session errors 0
+  ponytail  total cost $0.24  change-step churn 1218 lines  green at every step 2/2  checks passing at the end 100%  denials 18  session errors 0
+  bunnyhug  total cost $1.78  change-step churn 3254 lines  green at every step 2/2  checks passing at the end 100%  denials 15  session errors 0

@@ -1,0 +1,141 @@
+{
+ "id": "ui-20261123-143942/baseline__haiku__5",
+ "style": "baseline",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 53,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 200,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 67,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 75,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 456,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 258,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 270,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 246,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 161,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 174,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 310,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 506,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 270,
+   "op": "!== to ===",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 41,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 102,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 234,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 68,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 470,
+   "op": "> to >=",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 533,
+   "op": "false to true",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

@@ -1,0 +1,18 @@
+{
+ "id": "coverage-opusbuilt-20261125/ken__02__by-opus",
+ "style": "ken",
+ "baseline": [
+  "pass",
+  "hang"
+ ],
+ "baseline_seconds": 600.0,
+ "sites": {
+  "core": 303,
+  "browser": 101
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

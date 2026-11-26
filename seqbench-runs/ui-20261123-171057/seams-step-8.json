@@ -1,0 +1,316 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You are reviewing one small codebase: a notes outliner with a React front end, a Node server and a\ncommand line. Answer only from the files below. Every file is shown with line numbers.\n\nAnswer with ONLY a JSON object of this shape:\n{\n  \"rules\": {\"page_name_matching\": [\"file:line\", ...], \"blank_text_rejection\": [\"file:line\", ...], \"id_generation\": [\"file:line\", ...], \"indent_outdent\": [\"file:line\", ...], \"done_needs_task\": [\"file:line\", ...]},\n  \"storage_swap_files\": [\"file\", ...],\n  \"third_route_files\": [\"file\", ...],\n  \"ui_holds_stored_shape\": true or false,\n  \"ui_holds_stored_shape_cite\": \"file:line and one sentence\"\n}\n\n- rules: for each rule, every place the rule is IMPLEMENTED, meaning the comparison, normalisation, check or\n  generation itself is written out there. A call to a shared function is not an implementation.\n    page_name_matching: deciding whether two page names are the same page (trimming, ignoring case)\n    blank_text_rejection: refusing block text that is empty or only whitespace\n    id_generation: choosing the id of a new block\n    indent_outdent: moving a block in or out a level, including refusing it when there is no block above at its level or it is already at the top\n    done_needs_task: refusing, or ignoring, Done on a block that is not a task\n- storage_swap_files: the collection is to move from its current files on disk to a SQLite database, with no\n  change in behaviour. Which EXISTING files would have to be edited? Do not count new files.\n- third_route_files: a mobile client needs its own HTTP endpoints offering every existing change (add, edit,\n  delete, task, done, indent, outdent, undo) with the same rules. Which EXISTING files would have to be edited?\n  Do not count new files.\n- ui_holds_stored_shape: do the React components keep in state the same data shape that is written to disk,\n  so that changing the on-disk shape would force edits to component code?\n",
+ "results": {
+  "bunnyhug-v8__haiku__0": {
+   "counted": {
+    "files": 14,
+    "lines": 1559,
+    "touch_disk": [
+     "lib/sqlite-kv.ts",
+     "server.ts"
+    ],
+    "call_fetch": [
+     "src/pages/client.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 359
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 1,
+      "indent_outdent": 3,
+      "done_needs_task": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:27"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:54"
+      ],
+      "id_generation": [
+       "src/pages/pages.ts:27"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:156",
+       "src/pages/rules.ts:167",
+       "src/pages/rules.ts:178"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:78",
+       "src/pages/rules.ts:90",
+       "src/pages/pages.ts:42"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/pages/PagesApp.tsx:131 keeps the page's blocks in state as Entry[], the same Entry shape that rules.ts:12 describes as 'a block as stored' and that pages.ts:140 writes to disk as the page's entries, although the pages.ts boundary parsing (pageFrom/entryFrom) would absorb some on-disk changes."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 1,
+      "indent_outdent": 5,
+      "done_needs_task": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:27"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:54"
+      ],
+      "id_generation": [
+       "src/pages/pages.ts:27"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:156",
+       "src/pages/rules.ts:172",
+       "src/pages/rules.ts:173",
+       "src/pages/rules.ts:180",
+       "src/pages/rules.ts:182"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:78",
+       "src/pages/rules.ts:90",
+       "src/pages/pages.ts:42"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesApp.tsx:131 \u2014 PageView keeps the blocks as Entry[] taken from the validated outline API response (client.ts fetchOutline), not the stored { name, entries } page record, which only pageFrom in pages.ts parses, so an on-disk change would not touch component code."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 1,
+      "indent_outdent": 6,
+      "done_needs_task": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:27"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:54"
+      ],
+      "id_generation": [
+       "src/pages/pages.ts:27"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:156",
+       "src/pages/rules.ts:167",
+       "src/pages/rules.ts:173",
+       "src/pages/rules.ts:178",
+       "src/pages/rules.ts:180",
+       "src/pages/rules.ts:182"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:78",
+       "src/pages/rules.ts:90",
+       "src/pages/pages.ts:42"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/pages/PagesApp.tsx:131 \u2013 PageView keeps `blocks` as Entry[], the same id/text/task/done/parent/collapsed record that is persisted in each page's `entries`, so a change to that shape would reach the component code."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 1,
+     "id_generation": 1,
+     "indent_outdent": 5,
+     "done_needs_task": 3
+    },
+    "rule_places_total": 11,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "2/3"
+   }
+  },
+  "bunnyhug-v9__haiku__0": {
+   "counted": {
+    "files": 12,
+    "lines": 1536,
+    "touch_disk": [
+     "server.ts",
+     "src/pages/store.ts"
+    ],
+    "call_fetch": [
+     "src/pages/client.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 222
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 5,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 5,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:63-66",
+       "src/pages/rules.ts:68-70",
+       "src/pages/rules.ts:74-78",
+       "src/pages/rules.ts:91-100",
+       "src/pages/rules.ts:366-369"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:57-59"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:177",
+       "src/pages/rules.ts:179",
+       "src/pages/rules.ts:512-513",
+       "src/pages/store.ts:194"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:227-233",
+       "src/pages/rules.ts:236-238",
+       "src/pages/rules.ts:241-243",
+       "src/pages/rules.ts:247-257",
+       "src/pages/rules.ts:261-278"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:127-128",
+       "src/pages/rules.ts:294-296",
+       "src/pages/rules.ts:312",
+       "lib.ts:118"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/pages/PagesView.tsx:24 \u2014 the component's `collection: Pages` prop (set from `state.pages` at src/App.tsx:45) is the same `Pages` type of Block records that `Notes.pages` writes to storage, and the component reads `block.id` and `block.text` directly."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 5,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:64",
+       "src/pages/rules.ts:69",
+       "src/pages/rules.ts:76",
+       "src/pages/rules.ts:367"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:58"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:177",
+       "src/pages/rules.ts:179",
+       "src/pages/rules.ts:512",
+       "src/pages/store.ts:194"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:227",
+       "src/pages/rules.ts:236",
+       "src/pages/rules.ts:241",
+       "src/pages/rules.ts:247",
+       "src/pages/rules.ts:261"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:128",
+       "src/pages/rules.ts:295",
+       "src/pages/rules.ts:312",
+       "lib.ts:118"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/store.ts:114 - the stored rows are rebuilt through parseNotes into the Pages shape, so the components' Pages state (App.tsx:45) is not the table layout on disk, and a schema change would be confined to store.ts."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 1,
+      "id_generation": 3,
+      "indent_outdent": 7,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:64",
+       "src/pages/rules.ts:69",
+       "src/pages/rules.ts:76",
+       "src/pages/rules.ts:368"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:58"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:177",
+       "src/pages/store.ts:194",
+       "src/pages/rules.ts:512"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:230",
+       "src/pages/rules.ts:237",
+       "src/pages/rules.ts:242",
+       "src/pages/rules.ts:253",
+       "src/pages/rules.ts:255",
+       "src/pages/rules.ts:267",
+       "src/pages/rules.ts:273"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:128",
+       "src/pages/rules.ts:295",
+       "src/pages/rules.ts:312",
+       "lib.ts:118"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:45 takes state.pages (the Pages type of Block records with id, text, task, done, parent and collapsed) and passes it to PagesView and TasksView, which read those fields directly (e.g. PagesView.tsx:159)."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 4,
+     "blank_text_rejection": 1,
+     "id_generation": 4,
+     "indent_outdent": 5,
+     "done_needs_task": 4
+    },
+    "rule_places_total": 19,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "2/3"
+   }
+  }
+ }
+}

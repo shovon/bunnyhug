@@ -1,0 +1,155 @@
+{
+ "id": "ui-20261123-143942/baseline__haiku__3",
+ "style": "baseline",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 149,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 145,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 488,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 474,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 114,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 181,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 201,
+   "op": "drop a negation",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 42,
+   "op": "drop a negation",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 219,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 193,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 40,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 29,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 64,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 177,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 338,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 324,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 297,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 168,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 362,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 205,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 181,
+   "op": "drop a negation",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

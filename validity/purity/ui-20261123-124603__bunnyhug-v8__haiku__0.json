@@ -1,0 +1,90 @@
+{
+ "id": "ui-20261123-124603/bunnyhug-v8__haiku__0",
+ "style": "bunnyhug",
+ "files": {
+  "lib.ts": {
+   "sites": 18,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 25,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 9,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/outline/rules.ts": {
+   "sites": 49,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 26,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/api.ts": {
+   "sites": 128,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/client.ts": {
+   "sites": 14,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/rules.ts": {
+   "sites": 21,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/store.ts": {
+   "sites": 86,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/TasksView.tsx": {
+   "sites": 1,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/rules.ts": {
+   "sites": 6,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/api.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/client.ts": {
+   "sites": 6,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/undo/rules.ts": {
+   "sites": 53,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "id": "coverage-20261125/bunnyhug__13",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 102,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 96,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/disk.ts",
+   "line": 322,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 37,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/server/api.ts",
+   "line": 117,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 231,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/Undo.tsx",
+   "line": 9,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 90,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 38,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/Undo.tsx",
+   "line": 38,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 19,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksApp.tsx",
+   "line": 38,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 33,
+   "op": "&& to ||",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "opus",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 1.1423722,
+  "seconds": 336.8958079814911,
+  "out_tokens": 20412,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 90,
+  "src_deleted": 40,
+  "src_touched": 1,
+  "test_added": 50,
+  "test_deleted": 0,
+  "agent_said": "I fixed it. 1,000 adds of the longest allowed text now take about 3 s and leave a 2 MB database. Before the fix the same run took 35 s and was getting slower with every add. `npm run build` passes and all 22 tests pass, including a new `test/size.test.ts`. Nothing is committed.\n\n**Why it happened** (`store.ts`):\n1. **The file grew without limit** because the undo history was never trimmed. Every edit kept the old text and every delete kept the whole deleted subtree, all in one JSON value in the `meta` table. A user who has had 2,000 blocks for a long time carries every change they ever made.\n2. **Adds got slower** because every change deleted and rewrote every row, and the whole history too. So each add cost more than the one before it.\n\n**What changed:**\n- **Undo keeps the latest 100 changes** (`MAX_HISTORY`), dropping the oldest. This is the one visible behaviour change: you can no longer undo more than 100 steps back. An older file with a longer history is trimmed on its next change.\n- **Only changed rows are written.** Each change is compared with what the database holds, and only rows that differ are rewritten or deleted.\n- **Existing big files shrink.** After a change, if more than half the file is unused space, it is compacted. The reporter's existing `notes.db` drops back to normal size on the next edit. If another process is busy at that moment, the compaction is simply retried on a later change; nothing is lost.\n\nThe new test covers the ticket's targets for 1,000 bl"
+ }
+]

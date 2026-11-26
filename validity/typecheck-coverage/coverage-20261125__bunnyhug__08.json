@@ -1,0 +1,113 @@
+{
+ "id": "coverage-20261125/bunnyhug__08",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 158,
+   "op": "|| to &&",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 82,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 442,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 433,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 220,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 127,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 87,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 86,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 189,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 87,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 170,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 101,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 220,
+   "op": "&& to ||",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 103,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 40,
+   "op": "&& to ||",
+   "type_error": true
+  }
+ ],
+ "same_bugs": true
+}

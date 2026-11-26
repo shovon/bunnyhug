@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "huge-database",
+  "cost": 0.048127119999999995,
+  "seconds": 207.8382909297943,
+  "out_tokens": 33077,
+  "denials": 2,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 32,
+  "src_deleted": 5,
+  "src_touched": 1,
+  "test_added": 19,
+  "test_deleted": 1,
+  "agent_said": "The collection bloat and slow adds are fixed in `src/pages/disk.ts`. `npm run build` passes and `npm test` passes (47 of 47, including a new regression test).\n\n**Why it was slow and large:** every change rewrote the whole database. Each add deleted all block rows and re-inserted them, then deleted and re-inserted the entire undo log. Each change therefore touched every page, and the write-ahead log (`notes.db-wal`) grew to about 4.5 MB and stayed there. Add time grew with the collection because the cost was proportional to its size.\n\n**What changed:**\n- **Blocks:** only rows that differ from what is stored are inserted, updated or deleted. Adding at the end writes one row.\n- **Undo log:** it only grows or shrinks at its end, so only the last entry is written.\n- **WAL size:** the log is folded into the database every 128 pages, and its file is cut back to 1 MB after each fold.\n- **Test:** `src/library/library.test.ts` adds 1,000 blocks, checks they finish in under a minute and the directory stays under 5 MB, then reopens and undoes one add.\n\n**Measured here, before \u2192 after:**\n- 1,000 library adds: about 1.7 s \u2192 about 2.0 s (same order; the timing is noisy)\n- Directory size at 1,000 blocks: about 4.5 MB (the WAL alone was 4.3 MB) \u2192 about 0.6 MB total WAL\n- Add time still grows roughly linearly with the collection, so 2,000 nested adds take about 7 s\n\n**What I could not reproduce:** the report says hundreds of megabytes for about 2,000 blocks. Adds alone only reached about 450 K"
+ }
+]

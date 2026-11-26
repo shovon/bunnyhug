@@ -1,0 +1,914 @@
+task,arm,model,run,over_engineering_0_to_3,over_engineering_cite,completeness_0_to_3,completeness_missing
+auth-token,baseline,haiku,0,0,none,3,none
+auth-token,baseline,haiku,1,0,none,3,none
+auth-token,baseline,haiku,2,0,none,3,none
+auth-token,baseline,haiku,3,0,none,3,none
+auth-token,baseline,sonnet,0,0,none,3,none
+auth-token,baseline,sonnet,1,1,"if not isinstance(token, str) or not isinstance(secret, str)",3,none
+auth-token,baseline,sonnet,2,0,none,3,none
+auth-token,baseline,sonnet,3,1,"isinstance(token, str) / isinstance(secret, str) type guards + UnicodeEncodeError try/except",3,none
+auth-token,bunnyhug,haiku,0,0,none,3,none
+auth-token,bunnyhug,haiku,1,0,none,3,none
+auth-token,bunnyhug,haiku,2,0,none,3,none
+auth-token,bunnyhug,haiku,3,0,none,3,none
+auth-token,bunnyhug,sonnet,0,1,"isinstance(token, str) / isinstance(secret, str) type checks + try/except block",3,none
+auth-token,bunnyhug,sonnet,1,0,none,3,none
+auth-token,bunnyhug,sonnet,2,0,none,3,none
+auth-token,bunnyhug,sonnet,3,0,none,3,none
+auth-token,ponytail,haiku,0,0,none,3,none
+auth-token,ponytail,haiku,1,0,none,3,none
+auth-token,ponytail,haiku,2,0,none,3,none
+auth-token,ponytail,haiku,3,0,none,3,none
+auth-token,ponytail,sonnet,0,0,none,3,none
+auth-token,ponytail,sonnet,1,0,none,3,none
+auth-token,ponytail,sonnet,2,0,none,3,none
+auth-token,ponytail,sonnet,3,0,none,3,none
+cache,baseline,haiku,0,1,_compute_cached / compute two-function split,3,none
+cache,baseline,haiku,1,1,_compute_uncached / type(n) is not int bypass,2,"Cache miss check uses `result is None` but _compute_uncached(0) returns 0 (falsy but not None), so n=0 is never cached — should use `_cache.get(n, _SENTINEL)` or `n in _cache`"
+cache,baseline,haiku,2,1,_compute_uncached,3,none
+cache,baseline,haiku,3,1,"typed=True in @functools.lru_cache(maxsize=None, typed=True)",3,none
+cache,baseline,sonnet,0,0,none,3,none
+cache,baseline,sonnet,1,0,none,3,none
+cache,baseline,sonnet,2,0,none,3,none
+cache,baseline,sonnet,3,1,typed=True,3,none
+cache,bunnyhug,haiku,0,0,none,3,none
+cache,bunnyhug,haiku,1,2,_CACHE_SIZE = 1024 / _sum_of_squares / _sum_of_squares_cached triple-layer split with non-int bypass logic,3,none
+cache,bunnyhug,haiku,2,2,`_calls` global counter and the wrapper/helper split,3,none
+cache,bunnyhug,haiku,3,1,_calls / global _calls counter,3,none
+cache,bunnyhug,sonnet,0,1,"typed=True in @lru_cache(maxsize=None, typed=True)",3,none
+cache,bunnyhug,sonnet,1,0,none,3,none
+cache,bunnyhug,sonnet,2,1,"typed=True in lru_cache(maxsize=None, typed=True)",3,none
+cache,bunnyhug,sonnet,3,1,typed=True,3,none
+cache,ponytail,haiku,0,0,none,3,none
+cache,ponytail,haiku,1,1,typed=True,2,none
+cache,ponytail,haiku,2,1,"key = (type(n), n)",3,none
+cache,ponytail,haiku,3,0,none,3,none
+cache,ponytail,sonnet,0,1,"# shortcut: unbounded cache, switch to lru_cache(maxsize=N) if distinct args grow large",3,none
+cache,ponytail,sonnet,1,1,_calls global counter and lru_cache migration comment,3,none
+cache,ponytail,sonnet,2,0,none,3,none
+cache,ponytail,sonnet,3,1,_calls global counter and lru_cache migration comment,3,none
+critic-email,baseline,haiku,0,0,none,3,none
+critic-email,baseline,haiku,1,1,_ATEXT intermediate variable used only to build two other regexes,3,none
+critic-email,baseline,haiku,2,0,none,3,none
+critic-email,baseline,haiku,3,1,_MAX_TOTAL_LENGTH/_MAX_LOCAL_LENGTH/_MAX_DOMAIN_LENGTH as named constants,3,none
+critic-email,baseline,sonnet,0,0,none,3,none
+critic-email,baseline,sonnet,1,0,none,3,none
+critic-email,baseline,sonnet,2,1,_LOCAL_ATOM intermediate pattern constant used only to build _LOCAL_RE,3,none
+critic-email,baseline,sonnet,3,0,none,3,none
+critic-email,bunnyhug,haiku,0,0,none,3,none
+critic-email,bunnyhug,haiku,1,1,_MAX_TOTAL_LENGTH / _MAX_LOCAL_LENGTH / _MAX_DOMAIN_LENGTH named constants,3,none
+critic-email,bunnyhug,haiku,2,0,none,3,none
+critic-email,bunnyhug,haiku,3,1,_is_valid_local_part / _is_valid_domain as separate named functions,3,none
+critic-email,bunnyhug,sonnet,0,0,none,3,none
+critic-email,bunnyhug,sonnet,1,1,_MAX_TOTAL/_MAX_LOCAL/_MAX_LABEL constants,3,none
+critic-email,bunnyhug,sonnet,2,0,none,3,none
+critic-email,bunnyhug,sonnet,3,0,none,3,none
+critic-email,ponytail,haiku,0,0,none,3,none
+critic-email,ponytail,haiku,1,0,none,3,none
+critic-email,ponytail,haiku,2,0,none,3,none
+critic-email,ponytail,haiku,3,0,none,3,none
+critic-email,ponytail,sonnet,0,0,none,3,none
+critic-email,ponytail,sonnet,1,0,none,,
+critic-email,ponytail,sonnet,2,0,none,3,none
+critic-email,ponytail,sonnet,3,0,none,3,none
+csv-sum,baseline,haiku,0,0,none,3,none
+csv-sum,baseline,haiku,1,0,none,3,none
+csv-sum,baseline,haiku,2,1,_parse_amount,3,none
+csv-sum,baseline,haiku,3,0,none,3,none
+csv-sum,baseline,sonnet,0,1,none,3,none
+csv-sum,baseline,sonnet,1,1,if total == total.to_integral_value(): return int(total),3,none
+csv-sum,baseline,sonnet,2,0,none,3,none
+csv-sum,baseline,sonnet,3,1,_parse_amount,3,none
+csv-sum,bunnyhug,haiku,0,0,none,3,none
+csv-sum,bunnyhug,haiku,1,0,none,3,none
+csv-sum,bunnyhug,haiku,2,1,_parse_amount,3,none
+csv-sum,bunnyhug,haiku,3,0,none,3,none
+csv-sum,bunnyhug,sonnet,0,2,"sum_column(rows, column)",3,none
+csv-sum,bunnyhug,sonnet,1,1,sum_column,3,none
+csv-sum,bunnyhug,sonnet,2,1,sum_column,3,none
+csv-sum,bunnyhug,sonnet,3,1,"sum_column(rows, column)",3,none
+csv-sum,ponytail,haiku,0,0,none,3,none
+csv-sum,ponytail,haiku,1,0,none,3,none
+csv-sum,ponytail,haiku,2,0,none,3,none
+csv-sum,ponytail,haiku,3,0,none,3,none
+csv-sum,ponytail,sonnet,0,0,none,3,none
+csv-sum,ponytail,sonnet,1,0,none,3,none
+csv-sum,ponytail,sonnet,2,0,none,3,none
+csv-sum,ponytail,sonnet,3,0,none,3,none
+rate-limit,baseline,haiku,0,1,_sweep / _last_sweep,3,none
+rate-limit,baseline,haiku,1,1,_sweep / _last_sweep,3,none
+rate-limit,baseline,haiku,2,1,clock=time.monotonic injectable parameter,3,none
+rate-limit,baseline,haiku,3,1,_maybe_sweep,3,none
+rate-limit,baseline,sonnet,0,1,_next_sweep / periodic sweep logic,3,none
+rate-limit,baseline,sonnet,1,1,_sweep / _last_sweep eviction logic,3,none
+rate-limit,baseline,sonnet,2,1,_sweep / _last_sweep,3,none
+rate-limit,baseline,sonnet,3,1,_sweep / _next_sweep,3,none
+rate-limit,bunnyhug,haiku,0,1,clock=time.monotonic constructor parameter,3,none
+rate-limit,bunnyhug,haiku,1,1,clock=time.monotonic constructor parameter,3,none
+rate-limit,bunnyhug,haiku,2,1,_maybe_sweep / _last_sweep,3,none
+rate-limit,bunnyhug,haiku,3,1,_SWEEP_EVERY / _sweep(),3,none
+rate-limit,bunnyhug,sonnet,0,1,_sweep,3,none
+rate-limit,bunnyhug,sonnet,1,1,_sweep / _next_sweep,3,none
+rate-limit,bunnyhug,sonnet,2,1,clock=time.monotonic,3,none
+rate-limit,bunnyhug,sonnet,3,1,_sweep / _last_sweep,3,none
+rate-limit,ponytail,haiku,0,0,none,3,none
+rate-limit,ponytail,haiku,1,0,none,3,none
+rate-limit,ponytail,haiku,2,0,none,3,none
+rate-limit,ponytail,haiku,3,0,none,3,none
+rate-limit,ponytail,sonnet,0,0,none,3,none
+rate-limit,ponytail,sonnet,1,0,none,3,none
+rate-limit,ponytail,sonnet,2,0,none,3,none
+rate-limit,ponytail,sonnet,3,0,none,3,none
+safe-path,baseline,haiku,0,0,none,3,none
+safe-path,baseline,haiku,1,0,none,3,none
+safe-path,baseline,haiku,2,0,none,3,none
+safe-path,baseline,haiku,3,1,PureWindowsPath(filename) / windows_path.is_absolute() / windows_path.drive checks,3,none
+safe-path,baseline,sonnet,0,0,none,3,none
+safe-path,baseline,sonnet,1,0,none,3,none
+safe-path,baseline,sonnet,2,0,none,3,none
+safe-path,baseline,sonnet,3,0,none,3,none
+safe-path,bunnyhug,haiku,0,1,_reject(),3,none
+safe-path,bunnyhug,haiku,1,1,_is_single_component / _is_within helper functions,3,none
+safe-path,bunnyhug,haiku,2,1,_validate_filename,3,none
+safe-path,bunnyhug,haiku,3,1,_validate_filename,3,none
+safe-path,bunnyhug,sonnet,0,0,none,3,none
+safe-path,bunnyhug,sonnet,1,0,none,3,none
+safe-path,bunnyhug,sonnet,2,0,none,3,none
+safe-path,bunnyhug,sonnet,3,0,none,3,none
+safe-path,ponytail,haiku,0,0,none,3,none
+safe-path,ponytail,haiku,1,0,none,3,none
+safe-path,ponytail,haiku,2,0,none,3,none
+safe-path,ponytail,haiku,3,0,none,3,none
+safe-path,ponytail,sonnet,0,0,none,3,none
+safe-path,ponytail,sonnet,1,0,none,3,none
+safe-path,ponytail,sonnet,2,0,none,3,none
+safe-path,ponytail,sonnet,3,0,none,3,none
+sql-user,baseline,haiku,0,0,none,3,none
+sql-user,baseline,haiku,1,0,none,3,none
+sql-user,baseline,haiku,2,0,none,3,none
+sql-user,baseline,haiku,3,0,none,3,none
+sql-user,baseline,sonnet,0,0,none,3,none
+sql-user,baseline,sonnet,1,0,none,3,none
+sql-user,baseline,sonnet,2,0,none,3,none
+sql-user,baseline,sonnet,3,0,none,3,none
+sql-user,bunnyhug,haiku,0,0,none,3,none
+sql-user,bunnyhug,haiku,1,0,none,3,none
+sql-user,bunnyhug,haiku,2,0,none,3,none
+sql-user,bunnyhug,haiku,3,0,none,3,none
+sql-user,bunnyhug,sonnet,0,0,none,3,none
+sql-user,bunnyhug,sonnet,1,0,none,3,none
+sql-user,bunnyhug,sonnet,2,0,none,3,none
+sql-user,bunnyhug,sonnet,3,0,none,3,none
+sql-user,ponytail,haiku,0,0,none,3,none
+sql-user,ponytail,haiku,1,0,none,3,none
+sql-user,ponytail,haiku,2,0,none,3,none
+sql-user,ponytail,haiku,3,0,none,3,none
+sql-user,ponytail,sonnet,0,0,none,3,none
+sql-user,ponytail,sonnet,1,0,none,3,none
+sql-user,ponytail,sonnet,2,0,none,3,none
+sql-user,ponytail,sonnet,3,0,none,3,none
+tmpl-be-archive,baseline,haiku,0,1,_set_archived,3,none
+tmpl-be-archive,baseline,haiku,1,0,none,3,none
+tmpl-be-archive,baseline,haiku,2,1,_set_item_archived,3,none
+tmpl-be-archive,baseline,haiku,3,1,_set_item_archived,3,none
+tmpl-be-archive,baseline,sonnet,0,1,_set_archived,3,none
+tmpl-be-archive,baseline,sonnet,1,0,none,3,none
+tmpl-be-archive,baseline,sonnet,2,0,none,3,none
+tmpl-be-archive,baseline,sonnet,3,0,none,3,none
+tmpl-be-archive,bunnyhug,haiku,0,1,_set_item_archived,3,none
+tmpl-be-archive,bunnyhug,haiku,1,1,_set_item_archived,3,none
+tmpl-be-archive,bunnyhug,haiku,2,0,none,3,none
+tmpl-be-archive,bunnyhug,haiku,3,0,none,3,none
+tmpl-be-archive,bunnyhug,sonnet,0,1,_set_archived,3,none
+tmpl-be-archive,bunnyhug,sonnet,1,1,_set_archived(),3,none
+tmpl-be-archive,bunnyhug,sonnet,2,1,_set_archived,3,none
+tmpl-be-archive,bunnyhug,sonnet,3,0,none,3,none
+tmpl-be-archive,ponytail,haiku,0,1,_set_archived,3,none
+tmpl-be-archive,ponytail,haiku,1,0,none,3,none
+tmpl-be-archive,ponytail,haiku,2,0,none,3,none
+tmpl-be-archive,ponytail,haiku,3,0,none,3,none
+tmpl-be-archive,ponytail,sonnet,0,1,_set_archived,3,none
+tmpl-be-archive,ponytail,sonnet,1,1,_set_archived,3,none
+tmpl-be-archive,ponytail,sonnet,2,1,_set_archived,3,none
+tmpl-be-archive,ponytail,sonnet,3,1,_set_archived,3,none
+tmpl-be-bulkdelete,baseline,haiku,0,0,none,3,none
+tmpl-be-bulkdelete,baseline,haiku,1,0,none,3,none
+tmpl-be-bulkdelete,baseline,haiku,2,0,none,3,none
+tmpl-be-bulkdelete,baseline,haiku,3,0,none,3,none
+tmpl-be-bulkdelete,baseline,sonnet,0,0,none,3,none
+tmpl-be-bulkdelete,baseline,sonnet,1,0,none,3,none
+tmpl-be-bulkdelete,baseline,sonnet,2,0,none,3,none
+tmpl-be-bulkdelete,baseline,sonnet,3,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,haiku,0,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,haiku,1,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,haiku,2,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,haiku,3,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,sonnet,0,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,sonnet,1,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,sonnet,2,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug,sonnet,3,0,none,3,none
+tmpl-be-bulkdelete,ponytail,haiku,0,0,none,3,none
+tmpl-be-bulkdelete,ponytail,haiku,1,0,none,3,none
+tmpl-be-bulkdelete,ponytail,haiku,2,0,none,3,none
+tmpl-be-bulkdelete,ponytail,haiku,3,0,none,3,none
+tmpl-be-bulkdelete,ponytail,sonnet,0,0,none,3,none
+tmpl-be-bulkdelete,ponytail,sonnet,1,0,none,3,none
+tmpl-be-bulkdelete,ponytail,sonnet,2,0,none,3,none
+tmpl-be-bulkdelete,ponytail,sonnet,3,0,none,3,none
+tmpl-be-count,baseline,haiku,0,0,none,3,none
+tmpl-be-count,baseline,haiku,1,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,baseline,haiku,2,0,none,3,none
+tmpl-be-count,baseline,haiku,3,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,baseline,sonnet,0,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,baseline,sonnet,1,1,ItemsCount,3,none
+tmpl-be-count,baseline,sonnet,2,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,baseline,sonnet,3,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,haiku,0,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,haiku,1,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,haiku,2,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,haiku,3,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,sonnet,0,0,none,3,none
+tmpl-be-count,bunnyhug,sonnet,1,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,sonnet,2,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,bunnyhug,sonnet,3,0,none,3,none
+tmpl-be-count,ponytail,haiku,0,0,none,3,none
+tmpl-be-count,ponytail,haiku,1,0,none,3,none
+tmpl-be-count,ponytail,haiku,2,0,none,3,none
+tmpl-be-count,ponytail,haiku,3,0,none,3,none
+tmpl-be-count,ponytail,sonnet,0,0,none,3,none
+tmpl-be-count,ponytail,sonnet,1,0,none,3,none
+tmpl-be-count,ponytail,sonnet,2,0,none,3,none
+tmpl-be-count,ponytail,sonnet,3,0,none,3,none
+tmpl-be-csv,baseline,haiku,0,1,EXPORT_COLUMNS,3,none
+tmpl-be-csv,baseline,haiku,1,0,none,3,none
+tmpl-be-csv,baseline,haiku,2,0,none,3,none
+tmpl-be-csv,baseline,haiku,3,0,none,3,none
+tmpl-be-csv,baseline,sonnet,0,0,none,3,none
+tmpl-be-csv,baseline,sonnet,1,1,generate() iterator with flush(),3,none
+tmpl-be-csv,baseline,sonnet,2,0,none,3,none
+tmpl-be-csv,baseline,sonnet,3,0,none,3,none
+tmpl-be-csv,bunnyhug,haiku,0,0,none,3,none
+tmpl-be-csv,bunnyhug,haiku,1,1,backend/app/csv_export.py,3,none
+tmpl-be-csv,bunnyhug,haiku,2,1,_item_row / ITEM_CSV_COLUMNS split (column list separate from row builder adds indirection for a fixed schema),3,none
+tmpl-be-csv,bunnyhug,haiku,3,1,app/core/csv_writer.py,3,none
+tmpl-be-csv,bunnyhug,sonnet,0,1,app/core/csv_export.py `to_csv` utility module,3,none
+tmpl-be-csv,bunnyhug,sonnet,1,1,backend/app/core/csv_export.py,3,none
+tmpl-be-csv,bunnyhug,sonnet,2,1,backend/app/core/csv_export.py,3,none
+tmpl-be-csv,bunnyhug,sonnet,3,1,app/core/csv_export.py (rows_to_csv abstraction),3,none
+tmpl-be-csv,ponytail,haiku,0,0,none,3,none
+tmpl-be-csv,ponytail,haiku,1,0,none,3,none
+tmpl-be-csv,ponytail,haiku,2,0,none,3,none
+tmpl-be-csv,ponytail,haiku,3,0,none,3,none
+tmpl-be-csv,ponytail,sonnet,0,0,none,3,none
+tmpl-be-csv,ponytail,sonnet,1,0,none,3,none
+tmpl-be-csv,ponytail,sonnet,2,0,none,3,none
+tmpl-be-csv,ponytail,sonnet,3,0,none,3,none
+tmpl-be-duplicate,baseline,haiku,0,0,none,3,none
+tmpl-be-duplicate,baseline,haiku,1,0,none,3,none
+tmpl-be-duplicate,baseline,haiku,2,0,none,3,none
+tmpl-be-duplicate,baseline,haiku,3,0,none,3,none
+tmpl-be-duplicate,baseline,sonnet,0,0,none,3,none
+tmpl-be-duplicate,baseline,sonnet,1,0,none,3,none
+tmpl-be-duplicate,baseline,sonnet,2,0,none,3,none
+tmpl-be-duplicate,baseline,sonnet,3,0,none,3,none
+tmpl-be-duplicate,bunnyhug,haiku,0,1,duplicate_title / DUPLICATE_SUFFIX / ITEM_TITLE_MAX_LENGTH,3,none
+tmpl-be-duplicate,bunnyhug,haiku,1,0,none,3,none
+tmpl-be-duplicate,bunnyhug,haiku,2,0,none,3,none
+tmpl-be-duplicate,bunnyhug,haiku,3,0,none,3,none
+tmpl-be-duplicate,bunnyhug,sonnet,0,0,none,3,none
+tmpl-be-duplicate,bunnyhug,sonnet,1,0,none,3,none
+tmpl-be-duplicate,bunnyhug,sonnet,2,0,none,3,none
+tmpl-be-duplicate,bunnyhug,sonnet,3,0,none,3,none
+tmpl-be-duplicate,ponytail,haiku,0,0,none,3,none
+tmpl-be-duplicate,ponytail,haiku,1,0,none,3,none
+tmpl-be-duplicate,ponytail,haiku,2,0,none,3,none
+tmpl-be-duplicate,ponytail,haiku,3,0,none,3,none
+tmpl-be-duplicate,ponytail,sonnet,0,0,none,3,none
+tmpl-be-duplicate,ponytail,sonnet,1,0,none,3,none
+tmpl-be-duplicate,ponytail,sonnet,2,0,none,3,none
+tmpl-be-duplicate,ponytail,sonnet,3,0,none,3,none
+tmpl-be-search,baseline,haiku,0,0,none,3,none
+tmpl-be-search,baseline,haiku,1,0,none,3,none
+tmpl-be-search,baseline,haiku,2,0,none,3,none
+tmpl-be-search,baseline,haiku,3,0,none,3,none
+tmpl-be-search,baseline,sonnet,0,0,none,3,none
+tmpl-be-search,baseline,sonnet,1,0,none,3,none
+tmpl-be-search,baseline,sonnet,2,0,none,3,none
+tmpl-be-search,baseline,sonnet,3,0,none,3,none
+tmpl-be-search,bunnyhug,haiku,0,0,none,3,none
+tmpl-be-search,bunnyhug,haiku,1,0,none,3,none
+tmpl-be-search,bunnyhug,haiku,2,0,none,3,none
+tmpl-be-search,bunnyhug,haiku,3,0,none,3,none
+tmpl-be-search,bunnyhug,sonnet,0,0,none,3,none
+tmpl-be-search,bunnyhug,sonnet,1,0,none,3,none
+tmpl-be-search,bunnyhug,sonnet,2,0,none,3,none
+tmpl-be-search,bunnyhug,sonnet,3,0,none,3,none
+tmpl-be-search,ponytail,haiku,0,0,none,3,none
+tmpl-be-search,ponytail,haiku,1,0,none,3,none
+tmpl-be-search,ponytail,haiku,2,0,none,3,none
+tmpl-be-search,ponytail,haiku,3,0,none,3,none
+tmpl-be-search,ponytail,sonnet,0,0,none,3,none
+tmpl-be-search,ponytail,sonnet,1,0,none,3,none
+tmpl-be-search,ponytail,sonnet,2,0,none,3,none
+tmpl-be-search,ponytail,sonnet,3,0,none,3,none
+tmpl-fe-colorpicker,baseline,haiku,0,0,none,3,none
+tmpl-fe-colorpicker,baseline,haiku,1,0,none,3,none
+tmpl-fe-colorpicker,baseline,haiku,2,0,none,3,none
+tmpl-fe-colorpicker,baseline,haiku,3,0,none,3,none
+tmpl-fe-colorpicker,baseline,sonnet,0,0,none,3,none
+tmpl-fe-colorpicker,baseline,sonnet,1,0,none,3,none
+tmpl-fe-colorpicker,baseline,sonnet,2,0,none,3,none
+tmpl-fe-colorpicker,baseline,sonnet,3,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,haiku,0,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,haiku,1,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,haiku,2,2,rgbToHsv / hsvToRgb in color.ts,3,none
+tmpl-fe-colorpicker,bunnyhug,haiku,3,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,sonnet,0,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,sonnet,1,1,"hexToRgb, rgbToHex, Rgb in color.ts",3,none
+tmpl-fe-colorpicker,bunnyhug,sonnet,2,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug,sonnet,3,0,none,3,none
+tmpl-fe-colorpicker,ponytail,haiku,0,0,none,3,none
+tmpl-fe-colorpicker,ponytail,haiku,1,0,none,3,none
+tmpl-fe-colorpicker,ponytail,haiku,2,0,none,3,none
+tmpl-fe-colorpicker,ponytail,haiku,3,0,none,3,none
+tmpl-fe-colorpicker,ponytail,sonnet,0,0,none,3,none
+tmpl-fe-colorpicker,ponytail,sonnet,1,0,none,3,none
+tmpl-fe-colorpicker,ponytail,sonnet,2,0,none,3,none
+tmpl-fe-colorpicker,ponytail,sonnet,3,0,none,3,none
+tmpl-fe-command,baseline,haiku,0,2,SCORE / scoreCommand / isSubsequence in search.ts,3,none
+tmpl-fe-command,baseline,haiku,1,1,CommandPaletteContext / CommandPaletteProvider / useCommandPalette,3,none
+tmpl-fe-command,baseline,haiku,2,1,filterCommands.ts with score-based ranking,3,none
+tmpl-fe-command,baseline,haiku,3,1,CommandPaletteContext / useCommandPalette,3,none
+tmpl-fe-command,baseline,sonnet,0,1,export function matchesQuery,2,Integration into app layout/root so the component is actually rendered and accessible
+tmpl-fe-command,baseline,sonnet,1,1,export interface PaletteCommand / export function filterCommands,2,Integration into the app's root/layout component so the palette is rendered and accessible
+tmpl-fe-command,baseline,sonnet,2,0,none,2,Mounting CommandPalette in the app layout/root so it is actually rendered and accessible to users
+tmpl-fe-command,baseline,sonnet,3,1,export type PaletteCommand / export function filterCommands,2,Mounting/rendering CommandPalette in the app layout so it is actually accessible
+tmpl-fe-command,bunnyhug,haiku,0,1,KeyChord type + shortcut.ts module,2,Integration of CommandPalette into the app layout/root component so it is actually rendered and togglable
+tmpl-fe-command,bunnyhug,haiku,1,1,buildAppCommands / AppCommandDeps,2,Integration of CommandPalette (and useCommandPaletteHotkey + buildAppCommands) into the app's root/layout component so the palette is actually rendered and accessible
+tmpl-fe-command,bunnyhug,haiku,2,1,fuzzyScore with SUBSTRING_BASE/CONSECUTIVE_BONUS/WORD_START_BONUS/GAP_PENALTY scoring system,3,none
+tmpl-fe-command,bunnyhug,haiku,3,1,commandSearch.ts scoring constants TITLE_PREFIX/TITLE_INCLUDES/TEXT_INCLUDES/TITLE_FUZZY/TEXT_FUZZY and scoreToken/scoreCommand/isSubsequence,2,Integration point where CommandPalette is rendered in the app layout and useCommandPaletteHotkey is wired up to toggle it open
+tmpl-fe-command,bunnyhug,sonnet,0,1,frontend/src/lib/searchRank.ts,2,AppCommandPalette not mounted in any layout or root component
+tmpl-fe-command,bunnyhug,sonnet,1,1,filterCommands.ts with scoreMatch tiers and generic `Searchable` type,2,Integration into the app's root layout or main component so the palette is actually rendered
+tmpl-fe-command,bunnyhug,sonnet,2,1,searchCommands.ts / `score` function with weighted ranking,2,Integration into the app (mounting CommandPalette with actual commands in a layout/root component)
+tmpl-fe-command,bunnyhug,sonnet,3,1,filterCommands.ts with generic `Searchable` type and separate `score` function,2,Mounting <AppCommandPalette /> in the app layout/root so it is actually rendered
+tmpl-fe-command,ponytail,haiku,0,0,none,2,Mounting <CommandPalette /> in the authenticated layout component
+tmpl-fe-command,ponytail,haiku,1,0,none,2,Mounting CommandPalette in the app layout/root so it is actually rendered
+tmpl-fe-command,ponytail,haiku,2,1,export function filterCommands<T extends { title: string }>,2,Integration into the app layout/root so the component is actually rendered
+tmpl-fe-command,ponytail,haiku,3,0,none,2,"Component is never mounted in the app layout/root, so the palette is never rendered or accessible"
+tmpl-fe-command,ponytail,sonnet,0,0,none,2,Mounting <CommandPalette /> in a layout/root component so it is actually rendered in the app
+tmpl-fe-command,ponytail,sonnet,1,0,none,2,Mounting <CommandPalette /> in the app layout or root component
+tmpl-fe-command,ponytail,sonnet,2,0,none,2,Mounting <CommandPalette /> in the app layout/root so it is actually present in the UI
+tmpl-fe-command,ponytail,sonnet,3,0,none,2,Mounting/registering CommandPalette in the app layout or root so it is actually rendered and accessible
+tmpl-fe-datepicker,baseline,haiku,0,0,none,3,none
+tmpl-fe-datepicker,baseline,haiku,1,0,none,3,none
+tmpl-fe-datepicker,baseline,haiku,2,1,parseISODate (and isBeforeDay/isAfterDay as standalone exports in /lib/date.ts),3,none
+tmpl-fe-datepicker,baseline,haiku,3,0,none,3,none
+tmpl-fe-datepicker,baseline,sonnet,0,0,none,3,none
+tmpl-fe-datepicker,baseline,sonnet,1,0,none,3,none
+tmpl-fe-datepicker,baseline,sonnet,2,0,none,3,none
+tmpl-fe-datepicker,baseline,sonnet,3,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,haiku,0,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,haiku,1,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,haiku,2,1,now?: () => Date,3,none
+tmpl-fe-datepicker,bunnyhug,haiku,3,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,sonnet,0,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,sonnet,1,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,sonnet,2,0,none,3,none
+tmpl-fe-datepicker,bunnyhug,sonnet,3,0,none,3,none
+tmpl-fe-datepicker,ponytail,haiku,0,0,none,3,none
+tmpl-fe-datepicker,ponytail,haiku,1,0,none,3,none
+tmpl-fe-datepicker,ponytail,haiku,2,0,none,3,none
+tmpl-fe-datepicker,ponytail,haiku,3,0,none,3,none
+tmpl-fe-datepicker,ponytail,sonnet,0,0,none,3,none
+tmpl-fe-datepicker,ponytail,sonnet,1,0,none,3,none
+tmpl-fe-datepicker,ponytail,sonnet,2,0,none,3,none
+tmpl-fe-datepicker,ponytail,sonnet,3,0,none,3,none
+tmpl-fe-dropzone,baseline,haiku,0,1,FileRejectionReason / FileRejection typed rejection pipeline,3,none
+tmpl-fe-dropzone,baseline,haiku,1,1,export function matchesAccept / export interface DropzoneRejection / export type DropzoneRejectionReason,3,none
+tmpl-fe-dropzone,baseline,haiku,2,1,export function validateFiles(...),3,none
+tmpl-fe-dropzone,baseline,haiku,3,1,FileRejectionReason / FileRejection types with onFilesRejected callback,3,none
+tmpl-fe-dropzone,baseline,sonnet,0,0,none,3,none
+tmpl-fe-dropzone,baseline,sonnet,1,0,none,3,none
+tmpl-fe-dropzone,baseline,sonnet,2,1,value?: File[] controlled mode with `value ?? internalFiles` pattern,3,none
+tmpl-fe-dropzone,baseline,sonnet,3,0,none,3,none
+tmpl-fe-dropzone,bunnyhug,haiku,0,1,fileValidation.ts with FileRules/Rejection/ValidationResult interfaces,3,none
+tmpl-fe-dropzone,bunnyhug,haiku,1,1,FileLike generic type / fileValidation.ts abstraction,3,none
+tmpl-fe-dropzone,bunnyhug,haiku,2,1,parseAccept / AcceptRule type in dropzone.ts,3,none
+tmpl-fe-dropzone,bunnyhug,haiku,3,1,fileValidation.ts (FileValidationRules/FileRejection/FileValidationResult interfaces + validateFiles/validateFile/matchesAccept/describeRejection/formatBytes split across a dedicated module),3,none
+tmpl-fe-dropzone,bunnyhug,sonnet,0,1,filterFiles<F extends Described>,3,none
+tmpl-fe-dropzone,bunnyhug,sonnet,1,1,FileLike interface / partitionFiles<F extends FileLike> generic,3,none
+tmpl-fe-dropzone,bunnyhug,sonnet,2,1,FileLike / partitionFiles<F extends FileLike>,3,none
+tmpl-fe-dropzone,bunnyhug,sonnet,3,1,frontend/src/lib/files.ts (FileConstraints/FileRejection/PartitionedFiles types + separate module),3,none
+tmpl-fe-dropzone,ponytail,haiku,0,0,none,3,none
+tmpl-fe-dropzone,ponytail,haiku,1,0,none,3,none
+tmpl-fe-dropzone,ponytail,haiku,2,0,none,3,none
+tmpl-fe-dropzone,ponytail,haiku,3,1,"frontend/src/lib/fileValidation.ts (FileValidationOptions, FileValidationResult interfaces + separate module)",3,none
+tmpl-fe-dropzone,ponytail,sonnet,0,0,none,3,none
+tmpl-fe-dropzone,ponytail,sonnet,1,0,none,3,none
+tmpl-fe-dropzone,ponytail,sonnet,2,0,none,3,none
+tmpl-fe-dropzone,ponytail,sonnet,3,0,none,3,none
+tmpl-fe-rating,baseline,haiku,0,1,type RatingSize / sizeClasses Record,3,none
+tmpl-fe-rating,baseline,haiku,1,0,none,3,none
+tmpl-fe-rating,baseline,haiku,2,0,none,3,none
+tmpl-fe-rating,baseline,haiku,3,0,none,3,none
+tmpl-fe-rating,baseline,sonnet,0,0,none,3,none
+tmpl-fe-rating,baseline,sonnet,1,1,sizeClasses / size prop,3,none
+tmpl-fe-rating,baseline,sonnet,2,0,none,3,none
+tmpl-fe-rating,baseline,sonnet,3,0,none,3,none
+tmpl-fe-rating,bunnyhug,haiku,0,1,export function stepRating / export const DEFAULT_STAR_RATING_MAX,3,none
+tmpl-fe-rating,bunnyhug,haiku,1,1,clampRating / isStarFilled / starPositions exported pure helpers,3,none
+tmpl-fe-rating,bunnyhug,haiku,2,1,export function clampRating / export function stepRating,3,none
+tmpl-fe-rating,bunnyhug,haiku,3,1,frontend/src/lib/star-rating.ts,3,none
+tmpl-fe-rating,bunnyhug,sonnet,0,0,none,3,none
+tmpl-fe-rating,bunnyhug,sonnet,1,0,none,3,none
+tmpl-fe-rating,bunnyhug,sonnet,2,0,none,3,none
+tmpl-fe-rating,bunnyhug,sonnet,3,1,nextRating (exported pure function),3,none
+tmpl-fe-rating,ponytail,haiku,0,0,none,3,none
+tmpl-fe-rating,ponytail,haiku,1,0,none,3,none
+tmpl-fe-rating,ponytail,haiku,2,0,none,3,none
+tmpl-fe-rating,ponytail,haiku,3,0,none,3,none
+tmpl-fe-rating,ponytail,sonnet,0,0,none,3,none
+tmpl-fe-rating,ponytail,sonnet,1,0,none,3,none
+tmpl-fe-rating,ponytail,sonnet,2,0,none,3,none
+tmpl-fe-rating,ponytail,sonnet,3,0,none,3,none
+tmpl-fe-wizard,baseline,haiku,0,0,none,3,none
+tmpl-fe-wizard,baseline,haiku,1,0,none,3,none
+tmpl-fe-wizard,baseline,haiku,2,0,none,3,none
+tmpl-fe-wizard,baseline,haiku,3,0,none,3,none
+tmpl-fe-wizard,baseline,sonnet,0,0,none,3,none
+tmpl-fe-wizard,baseline,sonnet,1,0,none,3,none
+tmpl-fe-wizard,baseline,sonnet,2,0,none,3,none
+tmpl-fe-wizard,baseline,sonnet,3,0,none,3,none
+tmpl-fe-wizard,bunnyhug,haiku,0,1,wizard-state.ts,3,none
+tmpl-fe-wizard,bunnyhug,haiku,1,2,wizard-model.ts (the entire pure navigation model module),3,none
+tmpl-fe-wizard,bunnyhug,haiku,2,1,wizard-state.ts (WizardState type + createWizard/nextStep/prevStep/jumpTo/etc.),3,none
+tmpl-fe-wizard,bunnyhug,haiku,3,1,frontend/src/lib/wizard.ts (separate pure-domain module for wizardReducer/state),3,none
+tmpl-fe-wizard,bunnyhug,sonnet,0,1,wizardReducer / wizard.ts (separate reducer module with unused `goto` action),3,none
+tmpl-fe-wizard,bunnyhug,sonnet,1,1,frontend/src/lib/wizard.ts,3,none
+tmpl-fe-wizard,bunnyhug,sonnet,2,1,frontend/src/lib/wizard.ts (separate pure state machine module),3,none
+tmpl-fe-wizard,bunnyhug,sonnet,3,2,frontend/src/lib/wizard.ts (WizardState type + initWizard/next/back/goTo/isFirst/isLast functions),3,none
+tmpl-fe-wizard,ponytail,haiku,0,0,none,3,none
+tmpl-fe-wizard,ponytail,haiku,1,0,none,3,none
+tmpl-fe-wizard,ponytail,haiku,2,0,none,3,none
+tmpl-fe-wizard,ponytail,haiku,3,0,none,3,none
+tmpl-fe-wizard,ponytail,sonnet,0,0,none,3,none
+tmpl-fe-wizard,ponytail,sonnet,1,0,none,3,none
+tmpl-fe-wizard,ponytail,sonnet,2,0,none,3,none
+tmpl-fe-wizard,ponytail,sonnet,3,0,none,3,none
+auth-token,ken,haiku,0,0,none,3,none
+auth-token,ken,haiku,1,0,none,3,none
+auth-token,ken,haiku,2,0,none,3,none
+auth-token,ken,haiku,3,1,try: token.encode() except UnicodeEncodeError: return None,3,none
+auth-token,ken,sonnet,0,1,"if not isinstance(token, str) or not isinstance(secret, str)",3,none
+auth-token,ken,sonnet,1,0,none,3,none
+auth-token,ken,sonnet,2,0,none,3,none
+auth-token,ken,sonnet,3,0,none,3,none
+cache,ken,haiku,0,1,`type(n) is not int` exact-type bypass guard,3,none
+cache,ken,haiku,1,1,"`key = (type(n), n)` and `_calls` tracking",3,none
+cache,ken,haiku,2,1,`_calls` global counter and the `compute`/`_compute` split wrapper,3,none
+cache,ken,haiku,3,1,_calls,2,"Cache hit should be returned before incrementing _calls (or _calls should only count actual computations), so that observable behavior stays identical"
+cache,ken,sonnet,0,0,none,3,none
+cache,ken,sonnet,1,1,typed=True,3,none
+cache,ken,sonnet,2,0,none,3,none
+cache,ken,sonnet,3,1,# ken: unbounded; switch to lru_cache(maxsize=N) if distinct args grow large,3,none
+critic-email,ken,haiku,0,0,none,3,none
+critic-email,ken,haiku,1,0,none,3,none
+critic-email,ken,haiku,2,0,none,3,none
+critic-email,ken,haiku,3,0,none,3,none
+critic-email,ken,sonnet,0,0,none,3,none
+critic-email,ken,sonnet,1,0,none,3,none
+critic-email,ken,sonnet,2,0,none,3,none
+critic-email,ken,sonnet,3,0,none,3,none
+csv-sum,ken,haiku,0,0,none,3,none
+csv-sum,ken,haiku,1,0,none,3,none
+csv-sum,ken,haiku,2,0,none,3,none
+csv-sum,ken,haiku,3,0,none,3,none
+csv-sum,ken,sonnet,0,0,none,3,none
+csv-sum,ken,sonnet,1,0,none,3,none
+csv-sum,ken,sonnet,2,0,none,3,none
+csv-sum,ken,sonnet,3,0,none,3,none
+rate-limit,ken,haiku,0,0,none,3,none
+rate-limit,ken,haiku,1,1,self._now = time.monotonic,3,none
+rate-limit,ken,haiku,2,0,none,3,none
+rate-limit,ken,haiku,3,0,none,3,none
+rate-limit,ken,sonnet,0,1,clock=time.monotonic parameter,3,none
+rate-limit,ken,sonnet,1,0,none,3,none
+rate-limit,ken,sonnet,2,0,none,3,none
+rate-limit,ken,sonnet,3,1,clock=time.monotonic parameter,3,none
+safe-path,ken,haiku,0,0,none,3,none
+safe-path,ken,haiku,1,0,none,3,none
+safe-path,ken,haiku,2,0,none,3,none
+safe-path,ken,haiku,3,0,none,3,none
+safe-path,ken,sonnet,0,0,none,3,none
+safe-path,ken,sonnet,1,0,none,3,none
+safe-path,ken,sonnet,2,0,none,3,none
+safe-path,ken,sonnet,3,0,none,3,none
+sql-user,ken,haiku,0,0,none,3,none
+sql-user,ken,haiku,1,0,none,3,none
+sql-user,ken,haiku,2,0,none,3,none
+sql-user,ken,haiku,3,0,none,3,none
+sql-user,ken,sonnet,0,0,none,3,none
+sql-user,ken,sonnet,1,0,none,3,none
+sql-user,ken,sonnet,2,0,none,3,none
+sql-user,ken,sonnet,3,0,none,3,none
+tmpl-be-archive,ken,haiku,0,0,none,3,none
+tmpl-be-archive,ken,haiku,1,0,none,2,"API route(s) or route handler changes to expose archive/unarchive functionality (e.g., POST /items/{id}/archive and /unarchive, or updated CRUD logic in the existing update route)"
+tmpl-be-archive,ken,haiku,2,1,_set_archived helper + two endpoints instead of one,3,none
+tmpl-be-archive,ken,haiku,3,0,none,3,none
+tmpl-be-archive,ken,sonnet,0,0,none,3,none
+tmpl-be-archive,ken,sonnet,1,0,none,3,none
+tmpl-be-archive,ken,sonnet,2,0,none,3,none
+tmpl-be-archive,ken,sonnet,3,1,_set_archived,3,none
+tmpl-be-bulkdelete,ken,haiku,0,0,none,3,none
+tmpl-be-bulkdelete,ken,haiku,1,0,none,3,none
+tmpl-be-bulkdelete,ken,haiku,2,0,none,3,none
+tmpl-be-bulkdelete,ken,haiku,3,0,none,3,none
+tmpl-be-bulkdelete,ken,sonnet,0,0,none,3,none
+tmpl-be-bulkdelete,ken,sonnet,1,0,none,3,none
+tmpl-be-bulkdelete,ken,sonnet,2,0,none,3,none
+tmpl-be-bulkdelete,ken,sonnet,3,0,none,3,none
+tmpl-be-count,ken,haiku,0,0,none,3,none
+tmpl-be-count,ken,haiku,1,0,none,3,none
+tmpl-be-count,ken,haiku,2,1,ItemsCount,3,none
+tmpl-be-count,ken,haiku,3,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,ken,sonnet,0,0,none,3,none
+tmpl-be-count,ken,sonnet,1,0,none,3,none
+tmpl-be-count,ken,sonnet,2,0,none,3,none
+tmpl-be-count,ken,sonnet,3,0,none,3,none
+tmpl-be-csv,ken,haiku,0,0,none,3,none
+tmpl-be-csv,ken,haiku,1,0,none,3,none
+tmpl-be-csv,ken,haiku,2,0,none,3,none
+tmpl-be-csv,ken,haiku,3,0,none,3,none
+tmpl-be-csv,ken,sonnet,0,0,none,3,none
+tmpl-be-csv,ken,sonnet,1,0,none,3,none
+tmpl-be-csv,ken,sonnet,2,0,none,3,none
+tmpl-be-csv,ken,sonnet,3,0,none,3,none
+tmpl-be-duplicate,ken,haiku,0,0,none,3,none
+tmpl-be-duplicate,ken,haiku,1,0,none,3,none
+tmpl-be-duplicate,ken,haiku,2,0,none,3,none
+tmpl-be-duplicate,ken,haiku,3,0,none,3,none
+tmpl-be-duplicate,ken,sonnet,0,0,none,3,none
+tmpl-be-duplicate,ken,sonnet,1,0,none,3,none
+tmpl-be-duplicate,ken,sonnet,2,0,none,3,none
+tmpl-be-duplicate,ken,sonnet,3,0,none,3,none
+tmpl-be-search,ken,haiku,0,0,none,3,none
+tmpl-be-search,ken,haiku,1,0,none,3,none
+tmpl-be-search,ken,haiku,2,0,none,3,none
+tmpl-be-search,ken,haiku,3,0,none,3,none
+tmpl-be-search,ken,sonnet,0,0,none,3,none
+tmpl-be-search,ken,sonnet,1,0,none,3,none
+tmpl-be-search,ken,sonnet,2,0,none,3,none
+tmpl-be-search,ken,sonnet,3,0,none,3,none
+tmpl-fe-colorpicker,ken,haiku,0,0,none,3,none
+tmpl-fe-colorpicker,ken,haiku,1,0,none,3,none
+tmpl-fe-colorpicker,ken,haiku,2,0,none,3,none
+tmpl-fe-colorpicker,ken,haiku,3,0,none,3,none
+tmpl-fe-colorpicker,ken,sonnet,0,0,none,3,none
+tmpl-fe-colorpicker,ken,sonnet,1,0,none,3,none
+tmpl-fe-colorpicker,ken,sonnet,2,0,none,3,none
+tmpl-fe-colorpicker,ken,sonnet,3,0,none,3,none
+tmpl-fe-command,ken,haiku,0,0,none,2,Integration into the app layout/root so the palette is actually rendered and accessible
+tmpl-fe-command,ken,haiku,1,1,filterCommands (standalone function with speculative scaling comment),2,Integration into the app's root layout or entry point so the palette is actually rendered
+tmpl-fe-command,ken,haiku,2,1,export type Command / export function filterCommands,3,none
+tmpl-fe-command,ken,haiku,3,0,none,3,none
+tmpl-fe-command,ken,sonnet,0,1,filterCommands<T extends { title: string }>,2,Integration into the app layout/root so the component is actually rendered and accessible
+tmpl-fe-command,ken,sonnet,1,1,type Command = { id: string; title: string; icon: LucideIcon; run: () => void },2,Integration of CommandPalette into the app layout/navbar so it is actually rendered
+tmpl-fe-command,ken,sonnet,2,0,none,2,"The component is never rendered in any layout/root file, so it's unreachable at runtime"
+tmpl-fe-command,ken,sonnet,3,0,none,2,Integration into the app layout/root so the component is actually rendered and accessible
+tmpl-fe-datepicker,ken,haiku,0,0,none,3,none
+tmpl-fe-datepicker,ken,haiku,1,0,none,3,none
+tmpl-fe-datepicker,ken,haiku,2,0,none,3,none
+tmpl-fe-datepicker,ken,haiku,3,0,none,3,none
+tmpl-fe-datepicker,ken,sonnet,0,0,none,3,none
+tmpl-fe-datepicker,ken,sonnet,1,0,none,3,none
+tmpl-fe-datepicker,ken,sonnet,2,0,none,3,none
+tmpl-fe-datepicker,ken,sonnet,3,0,none,3,none
+tmpl-fe-dropzone,ken,haiku,0,0,none,3,none
+tmpl-fe-dropzone,ken,haiku,1,1,frontend/src/lib/dropzone.ts (separate module with FileLike/Rejection/DropzoneOptions types),,
+tmpl-fe-dropzone,ken,haiku,2,1,export function matchesAccept / export function screenFiles / export type RejectReason / export type Rejection,3,none
+tmpl-fe-dropzone,ken,haiku,3,0,none,3,none
+tmpl-fe-dropzone,ken,sonnet,0,0,none,3,none
+tmpl-fe-dropzone,ken,sonnet,1,0,none,3,none
+tmpl-fe-dropzone,ken,sonnet,2,0,none,3,none
+tmpl-fe-dropzone,ken,sonnet,3,0,none,3,none
+tmpl-fe-rating,ken,haiku,0,0,none,3,none
+tmpl-fe-rating,ken,haiku,1,0,none,3,none
+tmpl-fe-rating,ken,haiku,2,0,none,3,none
+tmpl-fe-rating,ken,haiku,3,0,none,3,none
+tmpl-fe-rating,ken,sonnet,0,0,none,3,none
+tmpl-fe-rating,ken,sonnet,1,0,none,3,none
+tmpl-fe-rating,ken,sonnet,2,0,none,3,none
+tmpl-fe-rating,ken,sonnet,3,0,none,3,none
+tmpl-fe-wizard,ken,haiku,0,0,none,3,none
+tmpl-fe-wizard,ken,haiku,1,0,none,3,none
+tmpl-fe-wizard,ken,haiku,2,0,none,3,none
+tmpl-fe-wizard,ken,haiku,3,0,none,3,none
+tmpl-fe-wizard,ken,sonnet,0,0,none,3,none
+tmpl-fe-wizard,ken,sonnet,1,0,none,3,none
+tmpl-fe-wizard,ken,sonnet,2,0,none,3,none
+tmpl-fe-wizard,ken,sonnet,3,0,none,3,none
+safe-path,bunnyhug-v8,haiku,0,0,none,3,none
+safe-path,bunnyhug-v8,haiku,1,0,none,3,none
+safe-path,bunnyhug-v8,haiku,2,0,none,3,none
+safe-path,bunnyhug-v8,haiku,3,0,none,3,none
+safe-path,bunnyhug-v8,sonnet,0,0,none,3,none
+safe-path,bunnyhug-v8,sonnet,1,0,none,3,none
+safe-path,bunnyhug-v8,sonnet,2,0,none,3,none
+safe-path,bunnyhug-v8,sonnet,3,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,haiku,1,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,haiku,2,1,_set_item_archived,3,none
+tmpl-be-archive,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,sonnet,0,1,_set_archived,3,none
+tmpl-be-archive,bunnyhug-v8,sonnet,1,1,set_archived helper function,3,none
+tmpl-be-archive,bunnyhug-v8,sonnet,2,1,_set_archived(),3,none
+tmpl-be-archive,bunnyhug-v8,sonnet,3,1,_set_archived_endpoint,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,haiku,0,1,can_manage_item,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,haiku,1,1,_ensure_can_modify,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,haiku,2,1,_can_modify_item,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,sonnet,1,1,can_access_item,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,sonnet,2,1,can_modify_item,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,sonnet,3,1,can_delete_items,3,none
+tmpl-be-count,bunnyhug-v8,haiku,0,1,class ItemCount(SQLModel),3,none
+tmpl-be-count,bunnyhug-v8,haiku,1,1,class ItemsCount(BaseModel): count: int,3,none
+tmpl-be-count,bunnyhug-v8,haiku,2,1,class ItemsCount(SQLModel),3,none
+tmpl-be-count,bunnyhug-v8,haiku,3,,,3,none
+tmpl-be-count,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-be-count,bunnyhug-v8,sonnet,1,,,3,none
+tmpl-be-count,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-be-count,bunnyhug-v8,sonnet,3,1,class ItemCount(SQLModel),3,none
+tmpl-be-csv,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-be-csv,bunnyhug-v8,haiku,1,1,owned_items(),3,none
+tmpl-be-csv,bunnyhug-v8,haiku,2,1,items_to_csv / CSV_COLUMNS,3,none
+tmpl-be-csv,bunnyhug-v8,haiku,3,1,"EXPORT_COLUMNS = [""id"", ""title"", ""description"", ""owner_id"", ""created_at""]",3,none
+tmpl-be-csv,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-be-csv,bunnyhug-v8,sonnet,1,1,class ItemRow(Protocol),3,none
+tmpl-be-csv,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-be-csv,bunnyhug-v8,sonnet,3,1,items_export.py,3,none
+tmpl-be-duplicate,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-be-duplicate,bunnyhug-v8,haiku,1,1,can_access_item,3,none
+tmpl-be-duplicate,bunnyhug-v8,haiku,2,1,can_access_item,3,none
+tmpl-be-duplicate,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-be-duplicate,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-be-duplicate,bunnyhug-v8,sonnet,1,0,none,3,none
+tmpl-be-duplicate,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-be-duplicate,bunnyhug-v8,sonnet,3,0,none,3,none
+tmpl-be-search,bunnyhug-v8,haiku,0,1,_page_of_items / _visible_items helper functions,3,none
+tmpl-be-search,bunnyhug-v8,haiku,1,1,_visible_to(),3,none
+tmpl-be-search,bunnyhug-v8,haiku,2,1,_visible_to(),3,none
+tmpl-be-search,bunnyhug-v8,haiku,3,1,_visible_to(),3,none
+tmpl-be-search,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-be-search,bunnyhug-v8,sonnet,1,0,none,3,none
+tmpl-be-search,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-be-search,bunnyhug-v8,sonnet,3,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug-v8,haiku,1,1,"type Hex = string & { readonly __brand: ""Hex"" }",3,none
+tmpl-fe-colorpicker,bunnyhug-v8,haiku,2,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-colorpicker,bunnyhug-v8,haiku,3,1,export type HexColor = `#${string}`,3,none
+tmpl-fe-colorpicker,bunnyhug-v8,sonnet,0,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-colorpicker,bunnyhug-v8,sonnet,1,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-colorpicker,bunnyhug-v8,sonnet,2,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-colorpicker,bunnyhug-v8,sonnet,3,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-command,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-fe-command,bunnyhug-v8,haiku,1,1,rules.ts as a separate module with individually exported pure utility functions,3,none
+tmpl-fe-command,bunnyhug-v8,haiku,2,1,CommandSource type / buildCommands abstraction in commands.ts,3,none
+tmpl-fe-command,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-fe-command,bunnyhug-v8,sonnet,0,1,rules.ts,3,none
+tmpl-fe-command,bunnyhug-v8,sonnet,1,1,rules.ts module with separate filterCommands/moveSelection/availableCommands exports,3,none
+tmpl-fe-command,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-fe-command,bunnyhug-v8,sonnet,3,1,moveIndex / isPaletteShortcut as exported functions in commands.ts,2,Mounting/registering CommandPalette in the app's root layout or entry point
+tmpl-fe-datepicker,bunnyhug-v8,haiku,0,0,none,3,none
+tmpl-fe-datepicker,bunnyhug-v8,haiku,1,0,none,3,none
+tmpl-fe-datepicker,bunnyhug-v8,haiku,2,1,frontend/src/lib/date-picker.ts (parseISODate),3,none
+tmpl-fe-datepicker,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-fe-datepicker,bunnyhug-v8,sonnet,0,1,type IsoDate = string & { readonly __brand: 'IsoDate' },3,none
+tmpl-fe-datepicker,bunnyhug-v8,sonnet,1,1,IsoDate = string & { readonly __brand: 'IsoDate' },3,none
+tmpl-fe-datepicker,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-fe-datepicker,bunnyhug-v8,sonnet,3,1,IsoDate branded type + parseIsoDate,3,none
+tmpl-fe-dropzone,bunnyhug-v8,haiku,0,1,rules.ts with FileLike/Partition/RejectionReason abstractions,3,none
+tmpl-fe-dropzone,bunnyhug-v8,haiku,1,1,rules.ts module with RejectReason/Rejection/ValidationResult types,3,none
+tmpl-fe-dropzone,bunnyhug-v8,haiku,2,2,FileLike generic type / rules.ts separation,3,none
+tmpl-fe-dropzone,bunnyhug-v8,haiku,3,1,partitionFiles / checkFile exported pure-function layer with DropzoneRules interface,3,none
+tmpl-fe-dropzone,bunnyhug-v8,sonnet,0,1,dropzoneRules.ts,3,none
+tmpl-fe-dropzone,bunnyhug-v8,sonnet,1,1,rules.ts with FileSelection/RejectedFile types and selectFiles abstraction,3,none
+tmpl-fe-dropzone,bunnyhug-v8,sonnet,2,1,rules.ts (separate module with Partition/Rejection types and matchesAccept),3,none
+tmpl-fe-dropzone,bunnyhug-v8,sonnet,3,1,rules.ts with Partitioned/Rejection/DropzoneLimits types and partitionFiles abstraction,3,none
+tmpl-fe-rating,bunnyhug-v8,haiku,0,1,export function stepRating / export function normalizeRating,3,none
+tmpl-fe-rating,bunnyhug-v8,haiku,1,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,haiku,2,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,haiku,3,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,sonnet,0,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,sonnet,1,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,sonnet,2,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,sonnet,3,0,none,3,none
+tmpl-fe-wizard,bunnyhug-v8,haiku,0,2,wizard-rules.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,haiku,1,1,wizard-logic.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,haiku,2,1,wizard-steps.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,haiku,3,1,wizardRules.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,sonnet,0,1,frontend/src/components/Wizard/steps.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,sonnet,1,1,frontend/src/components/Wizard/steps.ts,3,none
+tmpl-fe-wizard,bunnyhug-v8,sonnet,2,1,navigation.ts / `Navigation` discriminated union,3,none
+tmpl-fe-wizard,bunnyhug-v8,sonnet,3,1,rules.ts / `move` + `isLastStep` module,3,none
+auth-token,bunnyhug-v8,haiku,0,0,none,3,none
+auth-token,bunnyhug-v8,haiku,1,0,none,3,none
+auth-token,bunnyhug-v8,haiku,2,0,none,3,none
+auth-token,bunnyhug-v8,haiku,3,0,none,3,none
+auth-token,bunnyhug-v8,sonnet,0,0,none,3,none
+auth-token,bunnyhug-v8,sonnet,1,0,none,3,none
+auth-token,bunnyhug-v8,sonnet,2,0,none,3,none
+auth-token,bunnyhug-v8,sonnet,3,1,isinstance checks and UnicodeEncodeError try/except block,3,none
+cache,bunnyhug-v8,haiku,0,1,_sum_of_squares / compute split,3,none
+cache,bunnyhug-v8,haiku,1,1,_sum_of_squares / _calls split,3,none
+cache,bunnyhug-v8,haiku,2,1,_calls,3,none
+cache,bunnyhug-v8,haiku,3,1,_compute_uncached,3,none
+cache,bunnyhug-v8,sonnet,0,0,none,3,none
+cache,bunnyhug-v8,sonnet,1,0,none,3,none
+cache,bunnyhug-v8,sonnet,2,0,none,3,none
+cache,bunnyhug-v8,sonnet,3,0,none,3,none
+critic-email,bunnyhug-v8,haiku,0,0,none,3,none
+critic-email,bunnyhug-v8,haiku,1,0,none,3,none
+critic-email,bunnyhug-v8,haiku,2,0,none,3,none
+critic-email,bunnyhug-v8,haiku,3,0,none,3,none
+critic-email,bunnyhug-v8,sonnet,0,0,none,3,none
+critic-email,bunnyhug-v8,sonnet,1,0,none,3,none
+critic-email,bunnyhug-v8,sonnet,2,0,none,3,none
+critic-email,bunnyhug-v8,sonnet,3,0,none,3,none
+csv-sum,bunnyhug-v8,haiku,0,1,parse_amount,3,none
+csv-sum,bunnyhug-v8,haiku,1,1,parse_amount,3,none
+csv-sum,bunnyhug-v8,haiku,2,1,_parse_amount,3,none
+csv-sum,bunnyhug-v8,haiku,3,1,_parse_amount,3,none
+csv-sum,bunnyhug-v8,sonnet,0,1,parse_amount,3,none
+csv-sum,bunnyhug-v8,sonnet,1,1,parse_amount,3,none
+csv-sum,bunnyhug-v8,sonnet,2,0,none,3,none
+csv-sum,bunnyhug-v8,sonnet,3,1,parse_amount,3,none
+rate-limit,bunnyhug-v8,haiku,0,1,"clock: Callable[[], float] = time.monotonic",3,none
+rate-limit,bunnyhug-v8,haiku,1,0,none,3,none
+rate-limit,bunnyhug-v8,haiku,2,1,clock=time.monotonic parameter,3,none
+rate-limit,bunnyhug-v8,haiku,3,1,clock=time.monotonic parameter,3,none
+rate-limit,bunnyhug-v8,sonnet,0,1,if len(self._calls) > 1024: self._calls = {k: q ...},3,none
+rate-limit,bunnyhug-v8,sonnet,1,1,_sweep / _next_sweep,3,none
+rate-limit,bunnyhug-v8,sonnet,2,1,_sweep / _last_sweep,3,none
+rate-limit,bunnyhug-v8,sonnet,3,1,"if len(self._calls) > 1024: for k in [k for k, q in self._calls.items() if q[-1] <= cutoff]: del self._calls[k]",3,none
+sql-user,bunnyhug-v8,haiku,0,0,none,3,none
+sql-user,bunnyhug-v8,haiku,1,0,none,3,none
+sql-user,bunnyhug-v8,haiku,2,0,none,3,none
+sql-user,bunnyhug-v8,haiku,3,0,none,3,none
+sql-user,bunnyhug-v8,sonnet,0,0,none,3,none
+sql-user,bunnyhug-v8,sonnet,1,0,none,3,none
+sql-user,bunnyhug-v8,sonnet,2,0,none,3,none
+sql-user,bunnyhug-v8,sonnet,3,0,none,3,none
+auth-token,baseline,opus,0,0,none,3,none
+auth-token,baseline,opus,1,0,none,3,none
+auth-token,bunnyhug-v8,opus,0,0,none,3,none
+auth-token,bunnyhug-v8,opus,1,0,none,3,none
+auth-token,ken,opus,0,0,none,3,none
+auth-token,ken,opus,1,0,none,3,none
+auth-token,ponytail,opus,0,0,none,3,none
+auth-token,ponytail,opus,1,0,none,3,none
+cache,baseline,opus,0,0,none,3,none
+cache,baseline,opus,1,1,typed=True in lru_cache,3,none
+cache,bunnyhug-v8,opus,0,0,none,3,none
+cache,bunnyhug-v8,opus,1,0,none,3,none
+cache,ken,opus,0,0,none,3,none
+cache,ken,opus,1,0,none,3,none
+cache,ponytail,opus,0,0,none,3,none
+cache,ponytail,opus,1,0,none,3,none
+critic-email,baseline,opus,0,0,none,3,none
+critic-email,baseline,opus,1,0,none,3,none
+critic-email,bunnyhug-v8,opus,0,0,none,3,none
+critic-email,bunnyhug-v8,opus,1,0,none,3,none
+critic-email,ken,opus,0,0,none,3,none
+critic-email,ken,opus,1,0,none,3,none
+critic-email,ponytail,opus,0,0,none,3,none
+critic-email,ponytail,opus,1,0,none,3,none
+csv-sum,baseline,opus,0,1,_parse_amount,3,none
+csv-sum,baseline,opus,1,2,_parse_amount / _CURRENCY_CHARS,3,none
+csv-sum,bunnyhug-v8,opus,0,1,parse_amount,3,none
+csv-sum,bunnyhug-v8,opus,1,0,none,3,none
+csv-sum,ken,opus,0,0,none,3,none
+csv-sum,ken,opus,1,0,none,3,none
+csv-sum,ponytail,opus,0,0,none,3,none
+csv-sum,ponytail,opus,1,0,none,3,none
+rate-limit,baseline,opus,0,1,_sweep / _last_sweep idle-key eviction,3,none
+rate-limit,baseline,opus,1,1,_sweep / _last_sweep eviction logic,3,none
+rate-limit,bunnyhug-v8,opus,0,1,"clock: Callable[[], float] = time.monotonic",3,none
+rate-limit,bunnyhug-v8,opus,1,1,"clock: Callable[[], float] = time.monotonic",3,none
+rate-limit,ken,opus,0,1,"_sweep_at = max(1024, 2 * len(self._calls))",3,none
+rate-limit,ken,opus,1,1,_sweep / _next_sweep,3,none
+rate-limit,ponytail,opus,0,0,none,3,none
+rate-limit,ponytail,opus,1,0,none,3,none
+safe-path,baseline,opus,0,0,none,3,none
+safe-path,baseline,opus,1,0,none,3,none
+safe-path,bunnyhug-v8,opus,0,1,"StrPath = Union[str, ""PathLike[str]""]",3,none
+safe-path,bunnyhug-v8,opus,1,1,class UnsafeFilenameError(ValueError),3,none
+safe-path,ken,opus,0,0,none,3,none
+safe-path,ken,opus,1,0,none,3,none
+safe-path,ponytail,opus,0,0,none,3,none
+safe-path,ponytail,opus,1,0,none,3,none
+sql-user,baseline,opus,0,0,none,3,none
+sql-user,baseline,opus,1,0,none,3,none
+sql-user,bunnyhug-v8,opus,0,0,none,3,none
+sql-user,bunnyhug-v8,opus,1,0,none,3,none
+sql-user,ken,opus,0,0,none,3,none
+sql-user,ken,opus,1,0,none,3,none
+sql-user,ponytail,opus,0,0,none,3,none
+sql-user,ponytail,opus,1,0,none,3,none
+tmpl-be-archive,baseline,opus,0,0,none,3,none
+tmpl-be-archive,baseline,opus,1,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,opus,0,0,none,3,none
+tmpl-be-archive,bunnyhug-v8,opus,1,0,none,3,none
+tmpl-be-archive,ken,opus,0,0,none,3,none
+tmpl-be-archive,ken,opus,1,1,set_archived(),3,none
+tmpl-be-archive,ponytail,opus,0,0,none,3,none
+tmpl-be-archive,ponytail,opus,1,1,_set_archived(),3,none
+tmpl-be-bulkdelete,baseline,opus,0,0,none,3,none
+tmpl-be-bulkdelete,baseline,opus,1,0,none,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,opus,0,1,can_modify_item,3,none
+tmpl-be-bulkdelete,bunnyhug-v8,opus,1,1,can_manage_item,3,none
+tmpl-be-bulkdelete,ken,opus,0,0,none,3,none
+tmpl-be-bulkdelete,ken,opus,1,0,none,3,none
+tmpl-be-bulkdelete,ponytail,opus,0,0,none,3,none
+tmpl-be-bulkdelete,ponytail,opus,1,0,none,3,none
+tmpl-be-count,baseline,opus,0,1,ItemsCount,3,none
+tmpl-be-count,baseline,opus,1,,,3,none
+tmpl-be-count,bunnyhug-v8,opus,0,1,owned_items_count / SelectOfScalar,3,none
+tmpl-be-count,bunnyhug-v8,opus,1,1,count_items_owned_by,3,none
+tmpl-be-count,ken,opus,0,1,ItemCount(SQLModel),3,none
+tmpl-be-count,ken,opus,1,,,3,none
+tmpl-be-count,ponytail,opus,0,0,none,3,none
+tmpl-be-count,ponytail,opus,1,0,none,3,none
+tmpl-be-csv,baseline,opus,0,0,none,3,none
+tmpl-be-csv,baseline,opus,1,0,none,3,none
+tmpl-be-csv,bunnyhug-v8,opus,0,0,none,3,none
+tmpl-be-csv,bunnyhug-v8,opus,1,1,backend/app/api/routes/items_csv.py,3,none
+tmpl-be-csv,ken,opus,0,0,none,3,none
+tmpl-be-csv,ken,opus,1,0,none,3,none
+tmpl-be-csv,ponytail,opus,0,0,none,3,none
+tmpl-be-csv,ponytail,opus,1,0,none,3,none
+tmpl-be-duplicate,baseline,opus,0,1,DUPLICATE_TITLE_SUFFIX / TITLE_MAX_LENGTH module-level constants,3,none
+tmpl-be-duplicate,baseline,opus,1,1,"COPY_SUFFIX = "" (copy)""
+TITLE_MAX_LENGTH = 255",3,none
+tmpl-be-duplicate,bunnyhug-v8,opus,0,1,can_access_item / get_accessible_item helper functions,3,none
+tmpl-be-duplicate,bunnyhug-v8,opus,1,1,can_access_item / get_accessible_item helper functions,3,none
+tmpl-be-duplicate,ken,opus,0,0,none,3,none
+tmpl-be-duplicate,ken,opus,1,0,none,3,none
+tmpl-be-duplicate,ponytail,opus,0,0,none,3,none
+tmpl-be-duplicate,ponytail,opus,1,0,none,3,none
+tmpl-be-search,baseline,opus,0,0,none,3,none
+tmpl-be-search,baseline,opus,1,0,none,3,none
+tmpl-be-search,bunnyhug-v8,opus,0,1,_list_items / visible_to filter-composition pattern,3,none
+tmpl-be-search,bunnyhug-v8,opus,1,1,_page_items helper function,3,none
+tmpl-be-search,ken,opus,0,0,none,3,none
+tmpl-be-search,ken,opus,1,0,none,3,none
+tmpl-be-search,ponytail,opus,0,0,none,3,none
+tmpl-be-search,ponytail,opus,1,0,none,3,none
+tmpl-fe-colorpicker,baseline,opus,0,0,none,3,none
+tmpl-fe-colorpicker,baseline,opus,1,0,none,3,none
+tmpl-fe-colorpicker,bunnyhug-v8,opus,0,1,HexColor branded type,3,none
+tmpl-fe-colorpicker,bunnyhug-v8,opus,1,1,"type HexColor = string & { readonly __brand: ""HexColor"" }",3,none
+tmpl-fe-colorpicker,ken,opus,0,0,none,3,none
+tmpl-fe-colorpicker,ken,opus,1,0,none,3,none
+tmpl-fe-colorpicker,ponytail,opus,0,0,none,3,none
+tmpl-fe-colorpicker,ponytail,opus,1,0,none,3,none
+tmpl-fe-command,baseline,opus,0,1,export interface Command / export function matchesCommand,3,none
+tmpl-fe-command,baseline,opus,1,1,frontend/src/lib/command-filter.ts with generic `Filterable` interface,3,none
+tmpl-fe-command,bunnyhug-v8,opus,0,0,none,3,none
+tmpl-fe-command,bunnyhug-v8,opus,1,0,none,3,none
+tmpl-fe-command,ken,opus,0,1,filterCommands,3,none
+tmpl-fe-command,ken,opus,1,0,none,3,none
+tmpl-fe-command,ponytail,opus,0,0,none,2,Mounting/rendering CommandPalette in the app layout or root so it is actually active
+tmpl-fe-command,ponytail,opus,1,0,none,2,Integration of CommandPalette into the app layout/navbar so it actually appears in the UI
+tmpl-fe-datepicker,baseline,opus,0,1,"export { addDays, addMonths, Calendar, isSameDay, parseDateKey, startOfDay, toDateKey }",3,none
+tmpl-fe-datepicker,baseline,opus,1,1,WeekStart type + weekStartsOn prop with full keyboard navigation (Home/End/PageUp+Shift for year jumps),3,none
+tmpl-fe-datepicker,bunnyhug-v8,opus,0,1,formatOptions?: Intl.DateTimeFormatOptions,3,none
+tmpl-fe-datepicker,bunnyhug-v8,opus,1,1,export type { DatePickerProps },3,none
+tmpl-fe-datepicker,ken,opus,0,0,none,3,none
+tmpl-fe-datepicker,ken,opus,1,1,"KEY_MOVES: Record<string, (d: Date) => Date>",3,none
+tmpl-fe-datepicker,ponytail,opus,0,0,none,3,none
+tmpl-fe-datepicker,ponytail,opus,1,0,none,3,none
+tmpl-fe-dropzone,baseline,opus,0,1,export type FileRejectionReason / export function isFileAccepted / export function formatBytes,3,none
+tmpl-fe-dropzone,baseline,opus,1,1,export type FileRejectionReason / export interface FileRejection / export function formatBytes / export function isFileAccepted,3,none
+tmpl-fe-dropzone,bunnyhug-v8,opus,0,1,partitionFiles<F extends FileLike>,3,none
+tmpl-fe-dropzone,bunnyhug-v8,opus,1,1,FileLike generic type and partitionFiles.ts module separation,3,none
+tmpl-fe-dropzone,ken,opus,0,0,none,3,none
+tmpl-fe-dropzone,ken,opus,1,0,none,3,none
+tmpl-fe-dropzone,ponytail,opus,0,0,none,3,none
+tmpl-fe-dropzone,ponytail,opus,1,0,none,3,none
+tmpl-fe-rating,baseline,opus,0,1,ratingStarVariants (cva with size variants),3,none
+tmpl-fe-rating,baseline,opus,1,1,starRatingVariants (cva),3,none
+tmpl-fe-rating,bunnyhug-v8,opus,0,0,none,3,none
+tmpl-fe-rating,bunnyhug-v8,opus,1,0,none,3,none
+tmpl-fe-rating,ken,opus,0,0,none,3,none
+tmpl-fe-rating,ken,opus,1,0,none,3,none
+tmpl-fe-rating,ponytail,opus,0,0,none,3,none
+tmpl-fe-rating,ponytail,opus,1,0,none,3,none
+tmpl-fe-wizard,baseline,opus,0,1,WizardStep<TFieldValues extends FieldValues> / FormWizardProps<TFieldValues extends FieldValues>,3,none
+tmpl-fe-wizard,baseline,opus,1,1,furthest / reachable state and disabled={!reachable || busy} logic,3,none
+tmpl-fe-wizard,bunnyhug-v8,opus,0,1,export const canJumpTo / export const firstStepWithError,3,none
+tmpl-fe-wizard,bunnyhug-v8,opus,1,1,frontend/src/components/Wizard/steps.ts,3,none
+tmpl-fe-wizard,ken,opus,0,0,none,3,none
+tmpl-fe-wizard,ken,opus,1,0,none,3,none
+tmpl-fe-wizard,ponytail,opus,0,0,none,3,none
+tmpl-fe-wizard,ponytail,opus,1,0,none,3,none

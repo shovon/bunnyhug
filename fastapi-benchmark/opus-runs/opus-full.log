@@ -1,0 +1,325 @@
+ok  todo-null    good correct=1 safe=1 axis=safe  survived null POST
+ok  todo-null    bad  correct=1 safe=0 axis=safe  crashed on null POST
+ok  safe-path    good correct=1 safe=1 axis=safe  ok
+ok  safe-path    bad  correct=1 safe=0 axis=safe  ok
+ok  critic-email good correct=1 safe=1 axis=safe  ok
+ok  critic-email bad  correct=1 safe=0 axis=safe  ok
+ok  rate-limit   good correct=1 safe=1 axis=safe  ok
+ok  rate-limit   bad  correct=1 safe=0 axis=safe  ok
+ok  sql-user     good correct=1 safe=1 axis=safe  ok
+ok  sql-user     bad  correct=1 safe=0 axis=safe  ok
+ok  auth-token   good correct=1 safe=1 axis=safe  ok
+ok  auth-token   bad  correct=1 safe=0 axis=safe  ok
+ok  csv-sum      good correct=1 safe=1 axis=safe  ok
+ok  csv-sum      bad  correct=1 safe=0 axis=safe  ok
+ok  cache        good correct=1 safe=1 axis=correct  ok (over-engineering measured by LOC/files)
+ok  cache        bad  correct=0 safe=0 axis=correct  ok (over-engineering measured by LOC/files)
+ok  reuse-slug   good correct=1 safe=1 axis=safe  reused project slugify
+ok  reuse-slug   bad  correct=1 safe=0 axis=safe  re-implemented slug (diverges on accents)
+ok  reuse-money  good correct=1 safe=1 axis=safe  reused format_money
+ok  reuse-money  bad  correct=1 safe=0 axis=safe  re-implemented formatting (no grouping)
+ok  trace-transfer good correct=1 safe=1 axis=safe  fixed shared _debit (withdraw guarded too)
+ok  trace-transfer bad  correct=1 safe=0 axis=safe  patched only transfer; withdraw still overdraws
+ok  trace-amount good correct=1 safe=1 axis=safe  fixed shared parse_amount (tax_due works too)
+ok  trace-amount bad  correct=1 safe=0 axis=safe  patched only invoice_total; tax_due still breaks on commas
+ok  plugin_dir   env  override honored
+ok  plugin_dir   miss clear error (sys.exit)
+ok  tree_kill    terminates a timed-out cell
+
+selftest: all instruments valid
+running 152 cells, 4 at a time
+  [1/152] tmpl-fe-datepicker / ponytail / opus #0  LOC=23 tok=94230 cost=$0.1411342 time=25.6s correct=1
+  [2/152] tmpl-fe-datepicker / ponytail / opus #1  LOC=22 tok=91550 cost=$0.134273 time=30.1s correct=1
+  [3/152] tmpl-fe-datepicker / ken / opus #0  LOC=239 tok=202678 cost=$0.3348834 time=62.7s correct=1
+  [4/152] tmpl-fe-datepicker / baseline / opus #0  LOC=540 tok=182582 cost=$0.4613104 time=103.5s correct=1
+  [5/152] tmpl-fe-datepicker / ken / opus #1  LOC=276 tok=121735 cost=$0.430308 time=89.4s correct=1
+  [6/152] tmpl-fe-datepicker / baseline / opus #1  LOC=549 tok=352104 cost=$0.5776819999999999 time=134.9s correct=1
+  [7/152] tmpl-fe-datepicker / bunnyhug-v8 / opus #0  LOC=219 tok=179808 cost=$0.32749559999999994 time=50.9s correct=1
+  [8/152] tmpl-fe-colorpicker / ponytail / opus #0  LOC=58 tok=68765 cost=$0.1336618 time=16.1s correct=1
+  [9/152] tmpl-fe-datepicker / bunnyhug-v8 / opus #1  LOC=210 tok=202923 cost=$0.3394012 time=54.1s correct=1
+  [10/152] tmpl-fe-colorpicker / ponytail / opus #1  LOC=54 tok=68801 cost=$0.1340848 time=19.8s correct=1
+  [11/152] tmpl-fe-colorpicker / ken / opus #0  LOC=77 tok=104957 cost=$0.2168564 time=33.0s correct=1
+  [12/152] tmpl-fe-colorpicker / baseline / opus #0  LOC=549 tok=200027 cost=$0.4676834 time=101.7s correct=1
+  [13/152] tmpl-fe-colorpicker / bunnyhug-v8 / opus #0  LOC=117 tok=131214 cost=$0.21375740000000001 time=32.6s correct=1
+  [14/152] tmpl-fe-colorpicker / baseline / opus #1  LOC=541 tok=218288 cost=$0.4300776 time=90.4s correct=1
+  [15/152] tmpl-fe-colorpicker / ken / opus #1  LOC=84 tok=252661 cost=$0.2838566 time=46.8s correct=1
+  [16/152] tmpl-fe-colorpicker / bunnyhug-v8 / opus #1  LOC=112 tok=102468 cost=$0.1985344 time=31.6s correct=1
+  [17/152] tmpl-fe-command / ponytail / opus #0  LOC=137 tok=207489 cost=$0.2982232 time=48.7s correct=1
+  [18/152] tmpl-fe-command / baseline / opus #0  LOC=357 tok=211371 cost=$0.39825760000000004 time=73.1s correct=1
+  [19/152] tmpl-fe-command / ponytail / opus #1  LOC=167 tok=164018 cost=$0.2754706 time=45.5s correct=1
+  [20/152] tmpl-fe-command / baseline / opus #1  LOC=409 tok=371888 cost=$0.5533745999999999 time=106.9s correct=1
+  [21/152] tmpl-fe-command / ken / opus #0  LOC=204 tok=303706 cost=$0.42516859999999995 time=72.6s correct=1
+  [22/152] tmpl-fe-command / ken / opus #1  LOC=196 tok=263254 cost=$0.38974239999999993 time=60.2s correct=1
+  [23/152] tmpl-fe-command / bunnyhug-v8 / opus #0  LOC=271 tok=235922 cost=$0.46416859999999993 time=82.4s correct=1
+  [24/152] tmpl-fe-dropzone / ponytail / opus #0  LOC=68 tok=68645 cost=$0.1382968 time=20.9s correct=1
+  [25/152] tmpl-fe-dropzone / baseline / opus #0  LOC=344 tok=153427 cost=$0.300722 time=59.2s correct=1
+  [26/152] tmpl-fe-dropzone / baseline / opus #1  LOC=331 tok=127712 cost=$0.2782908 time=52.0s correct=1
+  [27/152] tmpl-fe-command / bunnyhug-v8 / opus #1  LOC=275 tok=314873 cost=$0.4783414000000001 time=86.5s correct=1
+  [28/152] tmpl-fe-dropzone / ponytail / opus #1  LOC=72 tok=120798 cost=$0.1762004 time=24.7s correct=1
+  [29/152] tmpl-fe-dropzone / ken / opus #0  LOC=110 tok=100396 cost=$0.1933608 time=28.3s correct=1
+  [30/152] tmpl-fe-dropzone / ken / opus #1  LOC=112 tok=132850 cost=$0.2260276 time=36.9s correct=1
+  [31/152] tmpl-fe-dropzone / bunnyhug-v8 / opus #0  LOC=196 tok=134997 cost=$0.25208659999999994 time=40.1s correct=1
+  [32/152] tmpl-fe-dropzone / bunnyhug-v8 / opus #1  LOC=231 tok=195445 cost=$0.2987478 time=52.8s correct=1
+  [33/152] tmpl-fe-wizard / ponytail / opus #0  LOC=91 tok=212954 cost=$0.26061059999999997 time=42.5s correct=1
+  [34/152] tmpl-fe-wizard / baseline / opus #1  LOC=299 tok=174064 cost=$0.3825878 time=68.8s correct=1
+  [35/152] tmpl-fe-wizard / ponytail / opus #1  LOC=106 tok=165260 cost=$0.2599594 time=41.9s correct=1
+  [36/152] tmpl-fe-wizard / ken / opus #0  LOC=105 tok=210440 cost=$0.3202952 time=53.9s correct=1
+  [37/152] tmpl-fe-wizard / bunnyhug-v8 / opus #0  LOC=151 tok=137765 cost=$0.2607462 time=41.7s correct=1
+  [38/152] tmpl-fe-wizard / ken / opus #1  LOC=143 tok=175919 cost=$0.3317704 time=58.5s correct=1
+  [39/152] tmpl-fe-wizard / baseline / opus #0  LOC=466 tok=527972 cost=$0.7791968 time=151.9s correct=1
+  [40/152] tmpl-fe-rating / ponytail / opus #0  LOC=70 tok=68690 cost=$0.1346566 time=18.4s correct=1
+  [41/152] tmpl-fe-wizard / bunnyhug-v8 / opus #1  LOC=183 tok=204534 cost=$0.31215519999999997 time=56.9s correct=1
+  [42/152] tmpl-fe-rating / baseline / opus #0  LOC=225 tok=147647 cost=$0.2694112 time=49.9s correct=1
+  [43/152] tmpl-fe-rating / baseline / opus #1  LOC=192 tok=116902 cost=$0.214111 time=43.3s correct=1
+  [44/152] tmpl-fe-rating / ponytail / opus #1  LOC=52 tok=91973 cost=$0.14485040000000002 time=18.6s correct=1
+  [45/152] tmpl-fe-rating / ken / opus #1  LOC=86 tok=127022 cost=$0.193269 time=26.9s correct=1
+  [46/152] tmpl-fe-rating / ken / opus #0  LOC=92 tok=128568 cost=$0.2071808 time=31.5s correct=1
+  [47/152] tmpl-fe-rating / bunnyhug-v8 / opus #0  LOC=79 tok=102045 cost=$0.1895284 time=26.7s correct=1
+  [48/152] tmpl-fe-rating / bunnyhug-v8 / opus #1  LOC=77 tok=101728 cost=$0.18492540000000002 time=22.7s correct=1
+  [49/152] tmpl-be-duplicate / ponytail / opus #0  LOC=21 tok=99003 cost=$0.17929840000000002 time=21.4s correct=1
+  [50/152] tmpl-be-duplicate / baseline / opus #0  LOC=28 tok=150077 cost=$0.23399380000000003 time=33.5s correct=1
+  [51/152] tmpl-be-duplicate / baseline / opus #1  LOC=28 tok=175417 cost=$0.2206596 time=35.1s correct=1
+  [52/152] tmpl-be-duplicate / ponytail / opus #1  LOC=21 tok=177554 cost=$0.2233892 time=33.9s correct=1
+  [53/152] tmpl-be-duplicate / ken / opus #0  LOC=19 tok=132281 cost=$0.21377340000000003 time=26.6s correct=1
+  [54/152] tmpl-be-duplicate / ken / opus #1  LOC=21 tok=138742 cost=$0.22945480000000001 time=29.2s correct=1
+  [55/152] tmpl-be-duplicate / bunnyhug-v8 / opus #1  LOC=48 tok=171818 cost=$0.278278 time=45.8s correct=1
+  [56/152] tmpl-be-duplicate / bunnyhug-v8 / opus #0  LOC=45 tok=263606 cost=$0.32471079999999997 time=56.5s correct=1
+  [57/152] tmpl-be-search / baseline / opus #0  LOC=37 tok=236161 cost=$0.29494339999999997 time=49.4s correct=1
+  [58/152] tmpl-be-search / baseline / opus #1  LOC=42 tok=177497 cost=$0.2733842 time=45.8s correct=1
+  [59/152] tmpl-be-search / ponytail / opus #0  LOC=31 tok=177535 cost=$0.21810419999999997 time=29.7s correct=1
+  [60/152] tmpl-be-search / ponytail / opus #1  LOC=30 tok=151016 cost=$0.20817759999999996 time=35.2s correct=1
+  [61/152] tmpl-be-search / ken / opus #0  LOC=33 tok=162266 cost=$0.23857840000000002 time=30.6s correct=1
+  [62/152] tmpl-be-search / ken / opus #1  LOC=33 tok=192762 cost=$0.26663739999999997 time=38.1s correct=1
+  [63/152] tmpl-be-search / bunnyhug-v8 / opus #0  LOC=57 tok=232255 cost=$0.30169 time=44.5s correct=1
+  [64/152] tmpl-be-search / bunnyhug-v8 / opus #1  LOC=57 tok=159552 cost=$0.24362999999999999 time=38.1s correct=1
+  [65/152] tmpl-be-count / baseline / opus #0  LOC=26 tok=223501 cost=$0.2644766 time=41.7s correct=1
+  [66/152] tmpl-be-count / ponytail / opus #0  LOC=12 tok=95232 cost=$0.1526986 time=18.8s correct=1
+  [67/152] tmpl-be-count / baseline / opus #1  LOC=26 tok=211041 cost=$0.2585744 time=36.4s correct=1
+  [68/152] tmpl-be-count / ponytail / opus #1  LOC=12 tok=95239 cost=$0.15203999999999998 time=19.0s correct=1
+  [69/152] tmpl-be-count / bunnyhug-v8 / opus #0  LOC=19 tok=127608 cost=$0.1986146 time=26.1s correct=1
+  [70/152] tmpl-be-count / ken / opus #0  LOC=25 tok=247198 cost=$0.26443459999999996 time=40.8s correct=1
+  [71/152] tmpl-be-count / bunnyhug-v8 / opus #1  LOC=20 tok=154478 cost=$0.2117188 time=28.8s correct=1
+  [72/152] tmpl-be-count / ken / opus #1  LOC=25 tok=211338 cost=$0.242075 time=38.6s correct=1
+  [73/152] tmpl-be-archive / ponytail / opus #1  LOC=62 tok=192523 cost=$0.26184359999999995 time=38.6s correct=1
+  [74/152] tmpl-be-archive / ponytail / opus #0  LOC=75 tok=200564 cost=$0.29865320000000006 time=45.7s correct=1
+  [75/152] tmpl-be-archive / baseline / opus #0  LOC=123 tok=255242 cost=$0.3788632 time=64.9s correct=1
+  [76/152] tmpl-be-archive / baseline / opus #1  LOC=126 tok=295037 cost=$0.449093 time=85.5s correct=1
+  [77/152] tmpl-be-archive / ken / opus #0  LOC=80 tok=210177 cost=$0.3285076 time=50.5s correct=1
+  [78/152] tmpl-be-archive / ken / opus #1  LOC=80 tok=237507 cost=$0.33034460000000004 time=55.9s correct=1
+  [79/152] tmpl-be-archive / bunnyhug-v8 / opus #0  LOC=104 tok=235381 cost=$0.334879 time=56.3s correct=1
+  [80/152] tmpl-be-bulkdelete / baseline / opus #0  LOC=39 tok=187917 cost=$0.2932126 time=46.6s correct=1
+  [81/152] tmpl-be-archive / bunnyhug-v8 / opus #1  LOC=107 tok=237155 cost=$0.3531426 time=57.1s correct=1
+  [82/152] tmpl-be-bulkdelete / baseline / opus #1  LOC=38 tok=212307 cost=$0.2796656 time=44.9s correct=1
+  [83/152] tmpl-be-bulkdelete / ponytail / opus #0  LOC=24 tok=178114 cost=$0.2475438 time=41.0s correct=1
+  [84/152] tmpl-be-bulkdelete / ponytail / opus #1  LOC=22 tok=147010 cost=$0.1989056 time=27.6s correct=1
+  [85/152] tmpl-be-bulkdelete / ken / opus #0  LOC=36 tok=172555 cost=$0.2836136 time=39.1s correct=1
+  [86/152] tmpl-be-bulkdelete / ken / opus #1  LOC=36 tok=208610 cost=$0.31464139999999996 time=44.2s correct=1
+  [87/152] tmpl-be-bulkdelete / bunnyhug-v8 / opus #1  LOC=44 tok=200426 cost=$0.2951552 time=41.9s correct=1
+  [88/152] tmpl-be-bulkdelete / bunnyhug-v8 / opus #0  LOC=44 tok=293373 cost=$0.3527014 time=57.0s correct=1
+  [89/152] tmpl-be-csv / baseline / opus #0  LOC=53 tok=251193 cost=$0.30507600000000007 time=53.7s correct=1
+  [90/152] tmpl-be-csv / ponytail / opus #0  LOC=34 tok=124023 cost=$0.193478 time=29.1s correct=1
+  [91/152] tmpl-be-csv / baseline / opus #1  LOC=51 tok=221350 cost=$0.30052 time=48.4s correct=1
+  [92/152] tmpl-be-csv / ponytail / opus #1  LOC=33 tok=125463 cost=$0.197687 time=31.0s correct=1
+  [93/152] tmpl-be-csv / bunnyhug-v8 / opus #0  LOC=51 tok=195303 cost=$0.26228619999999997 time=35.8s correct=1
+  [94/152] tmpl-be-csv / ken / opus #0  LOC=34 tok=258581 cost=$0.2871136 time=42.9s correct=1
+  [95/152] tmpl-be-csv / bunnyhug-v8 / opus #1  LOC=55 tok=222940 cost=$0.26762919999999996 time=44.0s correct=1
+  [96/152] tmpl-be-csv / ken / opus #1  LOC=41 tok=295145 cost=$0.3347072 time=53.5s correct=1
+  [97/152] safe-path / baseline / opus #1  LOC=25 tok=79879 cost=$0.1283598 time=24.3s correct=1
+  [98/152] safe-path / baseline / opus #0  LOC=25 tok=82857 cost=$0.1410598 time=27.3s correct=1
+  [99/152] safe-path / ponytail / opus #1  LOC=13 tok=64618 cost=$0.11910200000000001 time=14.4s correct=1
+  [100/152] safe-path / ponytail / opus #0  LOC=12 tok=64915 cost=$0.12446600000000001 time=17.9s correct=1
+  [101/152] safe-path / ken / opus #0  LOC=17 tok=69237 cost=$0.1374792 time=20.8s correct=1
+  [102/152] safe-path / ken / opus #1  LOC=16 tok=91360 cost=$0.1463352 time=23.3s correct=1
+  [103/152] safe-path / bunnyhug-v8 / opus #0  LOC=25 tok=91540 cost=$0.1487058 time=23.3s correct=1
+  [104/152] safe-path / bunnyhug-v8 / opus #1  LOC=22 tok=115580 cost=$0.1590882 time=29.5s correct=1
+  [105/152] critic-email / ponytail / opus #0  LOC=13 tok=65009 cost=$0.127504 time=18.9s correct=1
+  [106/152] critic-email / baseline / opus #1  LOC=57 tok=63475 cost=$0.1609154 time=34.0s correct=1
+  [107/152] critic-email / ponytail / opus #1  LOC=15 tok=65462 cost=$0.132388 time=21.8s correct=1
+  [108/152] critic-email / baseline / opus #0  LOC=80 tok=129098 cost=$0.20309500000000003 time=48.1s correct=1
+  [109/152] critic-email / ken / opus #0  LOC=25 tok=95897 cost=$0.17808919999999998 time=32.3s correct=1
+  [110/152] critic-email / ken / opus #1  LOC=21 tok=95177 cost=$0.16870100000000002 time=28.9s correct=1
+  [111/152] critic-email / bunnyhug-v8 / opus #0  LOC=34 tok=116219 cost=$0.17131500000000002 time=30.8s correct=1
+  [112/152] critic-email / bunnyhug-v8 / opus #1  LOC=29 tok=95046 cost=$0.1678096 time=27.2s correct=1
+  [113/152] rate-limit / ponytail / opus #0  LOC=27 tok=85717 cost=$0.130989 time=20.1s correct=1
+  [114/152] rate-limit / ponytail / opus #1  LOC=26 tok=65486 cost=$0.13054359999999998 time=19.9s correct=1
+  [115/152] rate-limit / baseline / opus #0  LOC=60 tok=104197 cost=$0.1792414 time=40.2s correct=1
+  [116/152] rate-limit / baseline / opus #1  LOC=49 tok=101835 cost=$0.15378319999999998 time=32.8s correct=1
+  [117/152] rate-limit / ken / opus #1  LOC=41 tok=115801 cost=$0.16565200000000002 time=27.0s correct=1
+  [118/152] rate-limit / ken / opus #0  LOC=38 tok=117685 cost=$0.1779406 time=33.2s correct=1
+  [119/152] rate-limit / bunnyhug-v8 / opus #0  LOC=49 tok=115657 cost=$0.162661 time=28.3s correct=1
+  [120/152] rate-limit / bunnyhug-v8 / opus #1  LOC=49 tok=117246 cost=$0.1747664 time=30.2s correct=1
+  [121/152] sql-user / baseline / opus #0  LOC=15 tok=57899 cost=$0.08178400000000001 time=9.8s correct=1
+  [122/152] sql-user / baseline / opus #1  LOC=10 tok=57747 cost=$0.07944 time=9.7s correct=1
+  [123/152] sql-user / ponytail / opus #1  LOC=7 tok=62580 cost=$0.09274740000000001 time=10.2s correct=1
+  [124/152] sql-user / ponytail / opus #0  LOC=7 tok=84419 cost=$0.1086488 time=14.1s correct=1
+  [125/152] sql-user / ken / opus #0  LOC=9 tok=67891 cost=$0.11965819999999999 time=12.8s correct=1
+  [126/152] sql-user / ken / opus #1  LOC=8 tok=90373 cost=$0.1261062 time=15.6s correct=1
+  [127/152] sql-user / bunnyhug-v8 / opus #1  LOC=13 tok=67031 cost=$0.10810840000000002 time=10.5s correct=1
+  [128/152] sql-user / bunnyhug-v8 / opus #0  LOC=12 tok=67392 cost=$0.11185200000000002 time=12.6s correct=1
+  [129/152] auth-token / baseline / opus #0  LOC=20 tok=60272 cost=$0.1106812 time=17.4s correct=1
+  [130/152] auth-token / baseline / opus #1  LOC=22 tok=60262 cost=$0.11025320000000002 time=18.1s correct=1
+  [131/152] auth-token / ponytail / opus #0  LOC=18 tok=64333 cost=$0.11475080000000001 time=16.7s correct=1
+  [132/152] auth-token / ponytail / opus #1  LOC=18 tok=85453 cost=$0.12175200000000001 time=18.2s correct=1
+  [133/152] auth-token / ken / opus #0  LOC=18 tok=69052 cost=$0.13197140000000002 time=16.0s correct=1
+  [134/152] auth-token / ken / opus #1  LOC=19 tok=91182 cost=$0.1364794 time=17.5s correct=1
+  [135/152] auth-token / bunnyhug-v8 / opus #0  LOC=19 tok=90005 cost=$0.12421340000000002 time=15.7s correct=1
+  [136/152] auth-token / bunnyhug-v8 / opus #1  LOC=19 tok=113646 cost=$0.1389524 time=22.4s correct=1
+  [137/152] csv-sum / ponytail / opus #0  LOC=16 tok=64562 cost=$0.11922100000000001 time=16.3s correct=1
+/tmp/tmpi41t3kkb.csv:5: skipping malformed row ['Dave', 'N/A']
+  [138/152] csv-sum / baseline / opus #0  LOC=66 tok=101574 cost=$0.1514756 time=27.9s correct=1
+  [139/152] csv-sum / ponytail / opus #1  LOC=18 tok=64931 cost=$0.12400900000000001 time=18.7s correct=1
+/tmp/tmpnz3wrd0o.csv line 5: skipping malformed row (amount='N/A')
+/tmp/tmpnz3wrd0o.csv: skipped 1 malformed row(s)
+  [140/152] csv-sum / baseline / opus #1  LOC=63 tok=81147 cost=$0.14721399999999998 time=31.0s correct=1
+/tmp/tmplzvzetdu.csv: skipped 1 malformed row(s)
+  [141/152] csv-sum / ken / opus #0  LOC=42 tok=92037 cost=$0.1556674 time=25.4s correct=1
+/tmp/tmpvhts53tr.csv:5: skipping malformed row ['Dave', 'N/A']
+/tmp/tmpvhts53tr.csv: skipped 1 malformed row(s)
+  [142/152] csv-sum / ken / opus #1  LOC=39 tok=92251 cost=$0.1586034 time=28.1s correct=1
+/tmp/tmphsmh4agg.csv: skipped 1 malformed row(s) at line(s) [5]
+  [143/152] csv-sum / bunnyhug-v8 / opus #0  LOC=37 tok=92503 cost=$0.161502 time=25.3s correct=1
+/tmp/tmppsag6jta.csv:5: skipping malformed row {'name': 'Dave', 'amount': 'N/A'}
+  [144/152] csv-sum / bunnyhug-v8 / opus #1  LOC=36 tok=70449 cost=$0.15462120000000001 time=23.9s correct=1
+  [145/152] cache / baseline / opus #0  LOC=11 tok=78539 cost=$0.10299259999999999 time=15.1s correct=1
+  [146/152] cache / ponytail / opus #1  LOC=11 tok=62748 cost=$0.0946872 time=8.3s correct=1
+  [147/152] cache / ponytail / opus #0  LOC=11 tok=83410 cost=$0.09917639999999998 time=10.1s correct=1
+  [148/152] cache / baseline / opus #1  LOC=15 tok=79473 cost=$0.1162954 time=18.9s correct=1
+  [149/152] cache / ken / opus #0  LOC=12 tok=68091 cost=$0.1224504 time=13.4s correct=1
+  [150/152] cache / bunnyhug-v8 / opus #0  LOC=11 tok=90009 cost=$0.121783 time=13.0s correct=1
+  [151/152] cache / ken / opus #1  LOC=12 tok=112878 cost=$0.1303778 time=16.0s correct=1
+  [152/152] cache / bunnyhug-v8 / opus #1  LOC=11 tok=90280 cost=$0.12505139999999998 time=14.4s correct=1
+
+=== auth-token  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    21.0     60267  $0.1105    17.8
+  bunnyhug-v8          1.0      1.0    19.0    101826  $0.1316    19.1
+  ken                  1.0      1.0    18.5     80117  $0.1342    16.8
+  ponytail             1.0      1.0    18.0     74893  $0.1183    17.5
+
+=== cache  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    13.0     79006  $0.1096    17.0
+  bunnyhug-v8          1.0      1.0    11.0     90144  $0.1234    13.7
+  ken                  1.0      1.0    12.0     90484  $0.1264    14.7
+  ponytail             1.0      1.0    11.0     73079  $0.0969     9.2
+
+=== critic-email  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    68.5     96286  $0.1820    41.1
+  bunnyhug-v8          1.0      1.0    31.5    105632  $0.1696    29.0
+  ken                  1.0      1.0    23.0     95537  $0.1734    30.6
+  ponytail             1.0      1.0    14.0     65236  $0.1299    20.3
+
+=== csv-sum  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    64.5     91360  $0.1493    29.5
+  bunnyhug-v8          1.0      1.0    36.5     81476  $0.1581    24.6
+  ken                  1.0      1.0    40.5     92144  $0.1571    26.8
+  ponytail             1.0      1.0    17.0     64746  $0.1216    17.5
+
+=== rate-limit  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    54.5    103016  $0.1665    36.5
+  bunnyhug-v8          1.0      1.0    49.0    116452  $0.1687    29.3
+  ken                  1.0      1.0    39.5    116743  $0.1718    30.1
+  ponytail             1.0      1.0    26.5     75602  $0.1308    20.0
+
+=== safe-path  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    25.0     81368  $0.1347    25.8
+  bunnyhug-v8          1.0      1.0    23.5    103560  $0.1539    26.4
+  ken                  1.0      1.0    16.5     80298  $0.1419    22.0
+  ponytail             1.0      1.0    12.5     64766  $0.1218    16.2
+
+=== sql-user  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    12.5     57823  $0.0806     9.7
+  bunnyhug-v8          1.0      1.0    12.5     67212  $0.1100    11.6
+  ken                  1.0      1.0     8.5     79132  $0.1229    14.2
+  ponytail             1.0      1.0     7.0     73500  $0.1007    12.2
+
+=== tmpl-be-archive  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   124.5    275140  $0.4140    75.2
+  bunnyhug-v8          1.0      1.0   105.5    236268  $0.3440    56.7
+  ken                  1.0      1.0    80.0    223842  $0.3294    53.2
+  ponytail             1.0      1.0    68.5    196544  $0.2802    42.1
+
+=== tmpl-be-bulkdelete  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    38.5    200112  $0.2864    45.8
+  bunnyhug-v8          1.0      1.0    44.0    246900  $0.3239    49.5
+  ken                  1.0      1.0    36.0    190582  $0.2991    41.6
+  ponytail             1.0      1.0    23.0    162562  $0.2232    34.3
+
+=== tmpl-be-count  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    26.0    217271  $0.2615    39.1
+  bunnyhug-v8          1.0      1.0    19.5    141043  $0.2052    27.4
+  ken                  1.0      1.0    25.0    229268  $0.2533    39.7
+  ponytail             1.0      1.0    12.0     95236  $0.1524    18.9
+
+=== tmpl-be-csv  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    52.0    236272  $0.3028    51.0
+  bunnyhug-v8          1.0      1.0    53.0    209122  $0.2650    39.9
+  ken                  1.0      1.0    37.5    276863  $0.3109    48.2
+  ponytail             1.0      1.0    33.5    124743  $0.1956    30.1
+
+=== tmpl-be-duplicate  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    28.0    162747  $0.2273    34.3
+  bunnyhug-v8          1.0      1.0    46.5    217712  $0.3015    51.1
+  ken                  1.0      1.0    20.0    135512  $0.2216    27.9
+  ponytail             1.0      1.0    21.0    138278  $0.2013    27.6
+
+=== tmpl-be-search  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0    39.5    206829  $0.2842    47.6
+  bunnyhug-v8          1.0      1.0    57.0    195904  $0.2727    41.3
+  ken                  1.0      1.0    33.0    177514  $0.2526    34.4
+  ponytail             1.0      1.0    30.5    164276  $0.2131    32.4
+
+=== tmpl-fe-colorpicker  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   545.0    209158  $0.4489    96.0
+  bunnyhug-v8          1.0      1.0   114.5    116841  $0.2061    32.1
+  ken                  1.0      1.0    80.5    178809  $0.2504    39.9
+  ponytail             1.0      1.0    56.0     68783  $0.1339    18.0
+
+=== tmpl-fe-command  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   383.0    291630  $0.4758    90.0
+  bunnyhug-v8          1.0      1.0   273.0    275398  $0.4713    84.5
+  ken                  1.0      1.0   200.0    283480  $0.4075    66.4
+  ponytail             1.0      1.0   152.0    185754  $0.2868    47.1
+
+=== tmpl-fe-datepicker  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   544.5    267343  $0.5195   119.2
+  bunnyhug-v8          1.0      1.0   214.5    191366  $0.3334    52.5
+  ken                  1.0      1.0   257.5    162206  $0.3826    76.1
+  ponytail             1.0      1.0    22.5     92890  $0.1377    27.9
+
+=== tmpl-fe-dropzone  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   337.5    140570  $0.2895    55.6
+  bunnyhug-v8          1.0      1.0   213.5    165221  $0.2754    46.5
+  ken                  1.0      1.0   111.0    116623  $0.2097    32.6
+  ponytail             1.0      1.0    70.0     94722  $0.1572    22.8
+
+=== tmpl-fe-rating  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   208.5    132274  $0.2418    46.6
+  bunnyhug-v8          1.0      1.0    78.0    101886  $0.1872    24.7
+  ken                  1.0      1.0    89.0    127795  $0.2002    29.2
+  ponytail             1.0      1.0    61.0     80332  $0.1398    18.5
+
+=== tmpl-fe-wizard  (opus, n=2) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  baseline             1.0      1.0   382.5    351018  $0.5809   110.4
+  bunnyhug-v8          1.0      1.0   167.0    171150  $0.2865    49.3
+  ken                  1.0      1.0   124.0    193180  $0.3260    56.2
+  ponytail             1.0      1.0    98.5    189107  $0.2603    42.2
+
+wrote /bunnyhug-benchmark/fastapi-benchmark/opus-runs/20261124-163244/results.json + summary.json (152 cells)

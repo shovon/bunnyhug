@@ -1,0 +1,60 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__10",
+ "style": "bunnyhug",
+ "files": {
+  "lib.ts": {
+   "sites": 43,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 24,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 26,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/client.ts": {
+   "sites": 21,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/legacy.ts": {
+   "sites": 6,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/rules.ts": {
+   "sites": 160,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/server.ts": {
+   "sites": 229,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/store.ts": {
+   "sites": 12,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

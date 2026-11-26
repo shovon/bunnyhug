@@ -1,0 +1,329 @@
+{
+ "id": "ui-20261123-171057/bunnyhug-v8__haiku__0",
+ "style": "bunnyhug",
+ "suite": "pass",
+ "mutants": [
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 134,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 212,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.ts",
+   "line": 24,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 64,
+   "op": "false to true",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 62,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.ts",
+   "line": 97,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 36,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "lib/sqlite-kv.ts",
+   "line": 73,
+   "op": "true to false",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "lib/sqlite-kv.ts",
+   "line": 123,
+   "op": "!== to ===",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 88,
+   "op": "a number one higher",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.ts",
+   "line": 165,
+   "op": "!== to ===",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 32,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.ts",
+   "line": 57,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 46,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 251,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 34,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 20,
+   "op": "drop a negation",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 66,
+   "op": "true to false",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.ts",
+   "line": 60,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 121,
+   "op": "!== to ===",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 51,
+   "op": "=== to !==",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/pages.ts",
+   "line": 219,
+   "op": "=== to !==",
+   "result": "hang",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/history.ts",
+   "line": 44,
+   "op": "&& to ||",
+   "result": "fail",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 33,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 19,
+   "op": "|| to &&",
+   "result": "pass",
+   "ran": true
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 57,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 318,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 124,
+   "op": "true to false",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 244,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 10,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 15,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 21,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 37,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 50,
+   "op": "false to true",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 14,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 221,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 21,
+   "op": "!== to ===",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 41,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 190,
+   "op": "=== to !==",
+   "result": "pass",
+   "ran": false
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/client.ts",
+   "line": 23,
+   "op": "&& to ||",
+   "result": "pass",
+   "ran": false
+  }
+ ],
+ "same_bugs": true,
+ "files_loaded": 21
+}

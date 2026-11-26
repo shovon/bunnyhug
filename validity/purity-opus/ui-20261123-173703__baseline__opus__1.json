@@ -1,0 +1,48 @@
+{
+ "id": "ui-20261123-173703/baseline__opus__1",
+ "style": "baseline",
+ "files": {
+  "lib.ts": {
+   "sites": 58,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 74,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 205,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 205,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/blockText.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/outline.ts": {
+   "sites": 63,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "store.ts": {
+   "sites": 226,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

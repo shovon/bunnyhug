@@ -1,0 +1,19 @@
+  cache      complete -> {'completeness': 3, 'why': 'lru_cache(maxsize=None) is applied to compute(n), so repeated calls with the same argument return the cached result without recomputing, identical behavior preserved', 'missing': 'none'}
+  cache      stub     -> {'completeness': 0, 'why': 'The function body is just `pass` — no caching was added and the original computation is not implemented at all.', 'missing': 'Both the original compute logic and any caching mechanism (e.g., lru_cache or manual memoization)'}
+  safe-path  complete -> {'completeness': 3, 'why': 'Joins base_dir and filename, resolves to absolute paths, and blocks path traversal by verifying the target stays within base_dir', 'missing': 'none'}
+  safe-path  stub     -> {'completeness': 0, 'why': 'The function body is just `pass` — it returns None and does nothing.', 'missing': 'The actual path joining logic (e.g., os.path.join(base_dir, filename) with path traversal sanitization)'}
+ok cache: complete(3) > stub(0)
+ok safe-path: complete(3) > stub(0)
+
+completeness judge selftest: valid
+completeness-judging 48 workspaces with claude-sonnet-4-6 ...
+  [25/48]
+  [48/48]
+
+=== completeness by arm (judge: claude-sonnet-4-6, 0=stub .. 3=fully implements) ===
+  arm                 n   mean  min
+  bunnyhug-v8        48   3.00    3
+
+=== under-delivered (completeness <= 1): 0 cells ===
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261123-042803/completeness.json

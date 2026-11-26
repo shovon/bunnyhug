@@ -1,0 +1,15 @@
+{
+ "title": "One-off tasks, by contender and model",
+ "description": "Means over 76 sessions per contender and model on nineteen small tasks, with the two judges' mean scores.",
+ "source": {
+  "kind": "file",
+  "url": "/_blob/b7a82d13fe9fa3cf54ea25c3ed075fca",
+  "name": "single_tasks.json",
+  "format": "json"
+ },
+ "updated": {
+  "at": "2026-11-23T05:20:06Z",
+  "by": "Claude Code"
+ },
+ "fixed": true
+}

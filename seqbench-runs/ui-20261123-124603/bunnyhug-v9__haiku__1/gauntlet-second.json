@@ -1,0 +1,14 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "browser_two_tabs_one_block": {
+   "pass": false,
+   "detail": "the collection ended as [\"edited in A\"]"
+  }
+ }
+}

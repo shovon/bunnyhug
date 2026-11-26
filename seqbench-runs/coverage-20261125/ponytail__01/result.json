@@ -1,0 +1,40 @@
+{
+ "id": "ui-20261123-124603/ponytail__haiku__1",
+ "built_by": "ponytail",
+ "n": 1,
+ "cost": 0.03873294,
+ "seconds": 181.81344485282898,
+ "out_tokens": 39691,
+ "denials": 0,
+ "session_error": false,
+ "capped": false,
+ "turns": 24,
+ "tokens_read": 939970,
+ "before": {
+  "spots": 260,
+  "unit": 115,
+  "any": 244,
+  "suite": "pass"
+ },
+ "after": {
+  "spots": 260,
+  "unit": 253,
+  "any": 253,
+  "suite": "pass"
+ },
+ "build_passes": true,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  47,
+  47
+ ],
+ "detail": [],
+ "src_added": 111,
+ "src_deleted": 88,
+ "src_touched": 3,
+ "test_added": 281,
+ "test_deleted": 0
+}

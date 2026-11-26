@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.025055570000000003,
+  "seconds": 80.79837322235107,
+  "out_tokens": 13939,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 23,
+  "src_deleted": 8,
+  "src_touched": 3,
+  "test_added": 107,
+  "test_deleted": 0,
+  "agent_said": "Pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. Build passes and all 66 tests pass, including 4 new ones in `test/empty.test.ts`. I did not drive a real browser, since the session only allows `node`, `npm run build` and `npm test`. The browser path is covered by the build and by server-level tests, not by a browser test.\n\nWhat changed:\n\n- **`src/App.tsx`**: `add()` sends `{ page, text: '', empty: true }` when the draft is blank, and clears the draft. Too-long text is still refused with the draft kept.\n- **`server.ts`**: `POST /api/blocks` accepts blank text only with `empty: true`. Any other blank POST still gets 400, because `test/notes.test.ts` pins that.\n- **`collection.ts`**: `addBlock` now calls a shared `insertBlock`. The new `addEmptyBlock` uses it without the blank check, so CLI and library refusals of blank text are unchanged.\n\nDecisions to check:\n\n- **The `empty: true` flag** is what separates a spacer from a plain blank POST, so the API stays strict for everything except the browser's blank New block. A different marker or endpoint would also work.\n- **Blank edits are still refused**, so an empty block can't be edited to blank. That is existing behaviour and the ticket didn't cover it.\n\nI have not committed."
+ }
+]

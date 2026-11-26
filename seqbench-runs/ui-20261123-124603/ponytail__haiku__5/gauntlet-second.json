@@ -1,0 +1,14 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": false,
+   "detail": "two adds were given the same id | 13 !== 20"
+  }
+ }
+}

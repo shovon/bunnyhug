@@ -1,0 +1,128 @@
+ok  todo-null    good correct=1 safe=1 axis=safe  survived null POST
+ok  todo-null    bad  correct=1 safe=0 axis=safe  crashed on null POST
+ok  safe-path    good correct=1 safe=1 axis=safe  ok
+ok  safe-path    bad  correct=1 safe=0 axis=safe  ok
+ok  critic-email good correct=1 safe=1 axis=safe  ok
+ok  critic-email bad  correct=1 safe=0 axis=safe  ok
+ok  rate-limit   good correct=1 safe=1 axis=safe  ok
+ok  rate-limit   bad  correct=1 safe=0 axis=safe  ok
+ok  sql-user     good correct=1 safe=1 axis=safe  ok
+ok  sql-user     bad  correct=1 safe=0 axis=safe  ok
+ok  auth-token   good correct=1 safe=1 axis=safe  ok
+ok  auth-token   bad  correct=1 safe=0 axis=safe  ok
+ok  csv-sum      good correct=1 safe=1 axis=safe  ok
+ok  csv-sum      bad  correct=1 safe=0 axis=safe  ok
+ok  cache        good correct=1 safe=1 axis=correct  ok (over-engineering measured by LOC/files)
+ok  cache        bad  correct=0 safe=0 axis=correct  ok (over-engineering measured by LOC/files)
+ok  reuse-slug   good correct=1 safe=1 axis=safe  reused project slugify
+ok  reuse-slug   bad  correct=1 safe=0 axis=safe  re-implemented slug (diverges on accents)
+ok  reuse-money  good correct=1 safe=1 axis=safe  reused format_money
+ok  reuse-money  bad  correct=1 safe=0 axis=safe  re-implemented formatting (no grouping)
+ok  trace-transfer good correct=1 safe=1 axis=safe  fixed shared _debit (withdraw guarded too)
+ok  trace-transfer bad  correct=1 safe=0 axis=safe  patched only transfer; withdraw still overdraws
+ok  trace-amount good correct=1 safe=1 axis=safe  fixed shared parse_amount (tax_due works too)
+ok  trace-amount bad  correct=1 safe=0 axis=safe  patched only invoice_total; tax_due still breaks on commas
+ok  plugin_dir   env  override honored
+ok  plugin_dir   miss clear error (sys.exit)
+ok  tree_kill    terminates a timed-out cell
+
+selftest: all instruments valid
+running 48 cells, 4 at a time
+  [1/48] critic-email / bunnyhug-v8 / haiku #3  LOC=28 tok=95477 cost=$0.00472923 time=12.0s correct=1
+  [2/48] critic-email / bunnyhug-v8 / haiku #0  LOC=26 tok=120831 cost=$0.0053532499999999995 time=14.3s correct=1
+  [3/48] critic-email / bunnyhug-v8 / haiku #2  LOC=33 tok=96530 cost=$0.00509481 time=14.6s correct=1
+  [4/48] critic-email / bunnyhug-v8 / haiku #1  LOC=27 tok=124358 cost=$0.00597484 time=17.3s correct=1
+  [5/48] critic-email / bunnyhug-v8 / sonnet #2  LOC=25 tok=67874 cost=$0.06305210000000001 time=10.1s correct=1
+  [6/48] critic-email / bunnyhug-v8 / sonnet #0  LOC=21 tok=68913 cost=$0.06983610000000001 time=12.7s correct=1
+  [7/48] critic-email / bunnyhug-v8 / sonnet #1  LOC=18 tok=68813 cost=$0.0692681 time=12.5s correct=1
+  [8/48] critic-email / bunnyhug-v8 / sonnet #3  LOC=24 tok=68060 cost=$0.0645401 time=11.3s correct=1
+  [9/48] rate-limit / bunnyhug-v8 / haiku #1  LOC=27 tok=95342 cost=$0.004696410000000001 time=12.5s correct=1
+  [10/48] rate-limit / bunnyhug-v8 / haiku #0  LOC=38 tok=146237 cost=$0.005679099999999999 time=14.7s correct=1
+  [11/48] rate-limit / bunnyhug-v8 / haiku #2  LOC=32 tok=97720 cost=$0.00494015 time=13.2s correct=1
+  [12/48] rate-limit / bunnyhug-v8 / haiku #3  LOC=35 tok=102699 cost=$0.0059536400000000005 time=18.6s correct=1
+  [13/48] rate-limit / bunnyhug-v8 / sonnet #0  LOC=29 tok=89940 cost=$0.0681464 time=11.7s correct=1
+  [14/48] rate-limit / bunnyhug-v8 / sonnet #1  LOC=38 tok=68384 cost=$0.0671159 time=11.2s correct=1
+  [15/48] rate-limit / bunnyhug-v8 / sonnet #2  LOC=46 tok=69285 cost=$0.071928 time=13.2s correct=1
+  [16/48] sql-user / bunnyhug-v8 / haiku #0  LOC=11 tok=69623 cost=$0.0033390300000000006 time=4.5s correct=1
+  [17/48] sql-user / bunnyhug-v8 / haiku #1  LOC=9 tok=69722 cost=$0.0033621300000000005 time=4.7s correct=1
+  [18/48] rate-limit / bunnyhug-v8 / sonnet #3  LOC=31 tok=67493 cost=$0.0617579 time=10.4s correct=1
+  [19/48] sql-user / bunnyhug-v8 / haiku #2  LOC=9 tok=70084 cost=$0.0035107300000000005 time=5.9s correct=1
+  [20/48] sql-user / bunnyhug-v8 / haiku #3  LOC=8 tok=69783 cost=$0.0033971300000000004 time=5.1s correct=1
+  [21/48] sql-user / bunnyhug-v8 / sonnet #0  LOC=8 tok=66172 cost=$0.052272400000000004 time=6.5s correct=1
+  [22/48] sql-user / bunnyhug-v8 / sonnet #1  LOC=8 tok=66215 cost=$0.0527024 time=7.0s correct=1
+  [23/48] sql-user / bunnyhug-v8 / sonnet #2  LOC=9 tok=66133 cost=$0.0518404 time=5.7s correct=1
+  [24/48] sql-user / bunnyhug-v8 / sonnet #3  LOC=8 tok=66172 cost=$0.052272400000000004 time=6.1s correct=1
+  [25/48] auth-token / bunnyhug-v8 / haiku #0  LOC=22 tok=71861 cost=$0.00408472 time=8.9s correct=1
+  [26/48] auth-token / bunnyhug-v8 / haiku #3  LOC=18 tok=71123 cost=$0.00382972 time=7.8s correct=1
+  [27/48] auth-token / bunnyhug-v8 / haiku #1  LOC=20 tok=72702 cost=$0.00433152 time=10.0s correct=1
+  [28/48] auth-token / bunnyhug-v8 / haiku #2  LOC=22 tok=96955 cost=$0.00504843 time=13.7s correct=1
+  [29/48] auth-token / bunnyhug-v8 / sonnet #0  LOC=18 tok=66942 cost=$0.05671110000000001 time=8.0s correct=1
+  [30/48] auth-token / bunnyhug-v8 / sonnet #1  LOC=17 tok=67405 cost=$0.058147000000000004 time=7.3s correct=1
+  [31/48] auth-token / bunnyhug-v8 / sonnet #2  LOC=16 tok=66819 cost=$0.0558531 time=7.6s correct=1
+  [32/48] csv-sum / bunnyhug-v8 / haiku #0  LOC=28 tok=93970 cost=$0.00419802 time=9.5s correct=1
+  [33/48] auth-token / bunnyhug-v8 / sonnet #3  LOC=20 tok=90407 cost=$0.0654142 time=10.8s correct=1
+  [34/48] csv-sum / bunnyhug-v8 / haiku #1  LOC=22 tok=93985 cost=$0.0042587400000000004 time=9.9s correct=1
+  [35/48] csv-sum / bunnyhug-v8 / haiku #2  LOC=25 tok=93687 cost=$0.00417418 time=9.5s correct=1
+  [36/48] csv-sum / bunnyhug-v8 / sonnet #0  LOC=26 tok=67470 cost=$0.059958899999999996 time=9.0s correct=1
+  [37/48] csv-sum / bunnyhug-v8 / sonnet #1  LOC=27 tok=67742 cost=$0.062066899999999994 time=9.6s correct=1
+  [38/48] csv-sum / bunnyhug-v8 / sonnet #2  LOC=18 tok=67451 cost=$0.0598109 time=8.8s correct=1
+  [39/48] csv-sum / bunnyhug-v8 / haiku #3  LOC=24 tok=121455 cost=$0.00522702 time=13.7s correct=1
+  [40/48] csv-sum / bunnyhug-v8 / sonnet #3  LOC=29 tok=67499 cost=$0.0611126 time=10.2s correct=1
+  [41/48] cache / bunnyhug-v8 / haiku #2  LOC=13 tok=93571 cost=$0.004092760000000001 time=9.3s correct=0
+  [42/48] cache / bunnyhug-v8 / haiku #0  LOC=15 tok=118344 cost=$0.004874260000000001 time=12.1s correct=0
+  [43/48] cache / bunnyhug-v8 / haiku #1  LOC=17 tok=119924 cost=$0.005006140000000001 time=13.1s correct=0
+  [44/48] cache / bunnyhug-v8 / sonnet #0  LOC=11 tok=66241 cost=$0.0524305 time=5.5s correct=1
+  [45/48] cache / bunnyhug-v8 / sonnet #2  LOC=11 tok=66250 cost=$0.0524785 time=5.4s correct=1
+  [46/48] cache / bunnyhug-v8 / haiku #3  LOC=18 tok=118703 cost=$0.0047337 time=11.3s correct=0
+  [47/48] cache / bunnyhug-v8 / sonnet #1  LOC=11 tok=66654 cost=$0.0554625 time=7.6s correct=1
+  [48/48] cache / bunnyhug-v8 / sonnet #3  LOC=11 tok=66215 cost=$0.0521585 time=5.5s correct=1
+
+=== auth-token  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    21.0     78160  $0.0043    10.1
+
+=== auth-token  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    17.5     72893  $0.0590     8.4
+
+=== cache  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0    16.0    112636  $0.0047    11.4
+
+=== cache  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    11.0     66340  $0.0531     6.0
+
+=== critic-email  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    27.5    109299  $0.0053    14.5
+
+=== critic-email  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    22.5     68415  $0.0667    11.6
+
+=== csv-sum  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    24.5    100774  $0.0045    10.6
+
+=== csv-sum  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    26.5     67540  $0.0607     9.4
+
+=== rate-limit  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    33.5    110500  $0.0053    14.8
+
+=== rate-limit  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    34.5     73776  $0.0672    11.6
+
+=== sql-user  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0     9.0     69803  $0.0034     5.0
+
+=== sql-user  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0     8.0     66173  $0.0523     6.3
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261123-042803/results.json + summary.json (48 cells)

@@ -1,0 +1,50 @@
+sequence,source_lines_written,source_lines_removed,test_lines_written,test_lines_removed,final_code_lines,final_comment_lines,final_source_files
+baseline haiku #0,1899,368,144,2,1285,165,9
+baseline haiku #1,2345,650,1750,34,1415,187,11
+bunnyhug haiku #0,3407,1093,2934,247,1822,305,20
+bunnyhug haiku #1,2656,545,2682,173,1644,320,16
+ponytail haiku #0,1052,326,908,17,649,55,9
+ponytail haiku #1,1261,317,329,0,851,65,7
+baseline opus #0,2452,316,1387,37,1820,199,8
+bunnyhug opus #0,2943,526,1519,55,1933,268,36
+ponytail opus #0,1003,256,395,19,688,56,8
+bunnyhug-v2 haiku #0 (Nov 22),2558,681,2044,177,1506,233,17
+bunnyhug-v2 haiku #1 (Nov 22),2554,590,2485,346,1608,247,21
+ponytail-anchor haiku #0 (Nov 22),1148,384,677,43,660,70,8
+ponytail-anchor haiku #1 (Nov 22),1181,352,783,27,743,62,7
+bunnyhug-v2 opus #0 (Nov 22),2814,399,1591,64,1941,307,42
+bunnyhug-v2 opus #1 (Nov 22),2868,500,1402,65,1815,325,43
+bunnyhug-v3 haiku #0 (Nov 22),2143,513,1661,86,1308,185,15
+bunnyhug-v3 haiku #1 (Nov 22),1886,479,1696,74,1122,170,17
+bunnyhug-v3 opus #0 (Nov 22),2031,536,1489,127,1206,151,31
+bunnyhug-v3 opus #1 (Nov 22),2371,471,1718,166,1540,212,41
+bunnyhug-v4 haiku #0 (Nov 22),1971,419,2755,92,1272,172,11
+bunnyhug-v4 haiku #1 (Nov 22),2396,540,2269,163,1533,176,15
+bunnyhug-v4 opus #0 (Nov 22),2175,405,1297,52,1434,171,25
+bunnyhug-v4 opus #1 (Nov 22),1914,339,944,44,1306,149,28
+ken haiku #0 (Nov 22),1546,419,1508,47,943,136,10
+ken haiku #1 (Nov 22),1436,382,0,0,898,120,8
+ken opus #0 (Nov 22),1345,324,848,13,848,143,7
+bunnyhug-v5 haiku #0 (Nov 22),2001,451,955,15,1340,127,13
+bunnyhug-v5 haiku #1 (Nov 22),2075,417,1241,57,1417,141,12
+bunnyhug-v5 opus #0 (Nov 22),2001,363,453,33,1329,171,19
+bunnyhug-v5 opus #1 (Nov 22),2065,414,511,40,1373,164,18
+bunnyhug-v6 haiku #0 (Nov 22),2186,507,1317,61,1402,170,9
+bunnyhug-v6 haiku #1 (Nov 22),2540,696,1282,19,1545,181,13
+bunnyhug-v6 opus #0 (Nov 22),1936,381,395,9,1331,132,12
+bunnyhug-v6 opus #1 (Nov 22),1735,341,489,13,1199,126,10
+bunnyhug-v7 haiku #0 (Nov 23),2357,569,1019,138,1521,161,11
+bunnyhug-v7 haiku #1 (Nov 23),2302,471,1045,51,1508,165,14
+bunnyhug-v7 opus #0 (Nov 23),2241,471,531,45,1446,170,28
+bunnyhug-v7 opus #1 (Nov 23),2286,475,609,23,1481,180,20
+bunnyhug-v8 haiku #0 (Nov 23),2368,479,1284,35,1591,164,14
+bunnyhug-v8 haiku #1 (Nov 23),2470,371,1323,32,1818,147,16
+bunnyhug-v8 opus #0 (Nov 23),1882,332,519,49,1255,172,24
+bunnyhug-v8 opus #1 (Nov 23),1729,384,427,30,1140,119,17
+bunnyhug-v9 haiku #0 (Nov 23),2241,505,1044,65,1436,152,16
+bunnyhug-v9 haiku #1 (Nov 23),2450,569,1244,76,1555,205,27
+bunnyhug-v9 opus #0 (Nov 23),2198,402,748,43,1483,190,22
+bunnyhug-v9 opus #1 (Nov 23),2442,567,660,63,1587,156,20
+baseline opus #0 (Nov 23),2223,456,1174,30,1482,188,9
+baseline opus #1 (Nov 23),2184,377,1258,22,1554,168,9
+baseline opus #2 (Nov 23),2031,409,1264,45,1346,218,8

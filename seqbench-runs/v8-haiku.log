@@ -1,0 +1,87 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+2 sequences x 11 steps = 22 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261123-005527
+  bunnyhug-v8 haiku  #1 step 0 build                          new 6/6 old 0/0  $0.028 121s  +291/-7 in 5 files
+  bunnyhug-v8 haiku  #0 step 0 build                          new 6/6 old 0/0  $0.033 147s  +345/-3 in 7 files
+  bunnyhug-v8 haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.018 66s  +156/-21 in 4 files
+  bunnyhug-v8 haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.029 107s  +169/-13 in 5 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.077 263s  +280/-71 in 8 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.047 207s  +297/-117 in 8 files
+  bunnyhug-v8 haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.036 118s  +85/-21 in 5 files  DENIALS 2
+  bunnyhug-v8 haiku  #0 step 3 edit: page names               new 3/3 old 14/14  $0.038 162s  +113/-33 in 3 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.138 198s  +286/-29 in 8 files
+  bunnyhug-v8 haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.073 324s  +309/-32 in 6 files  DENIALS 4
+  bunnyhug-v8 haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.088 231s  +303/-19 in 9 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 5 edit: undo                     new 5/6 old 20/20  $0.074 217s  +298/-34 in 7 files
+  bunnyhug-v8 haiku  #0 step 6 add: outline                   new 7/7 old 24/25  $0.282 313s  +367/-76 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.458 514s  +618/-146 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 7 edit: SQLite storage           new 3/3 old 30/31  $0.054 203s  +210/-155 in 1 files  DENIALS 1
+  bunnyhug-v8 haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.134 214s  +151/-31 in 2 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 8 add: a library                 new 6/6 old 32/33  $0.027 87s  +150/-0 in 3 files
+  bunnyhug-v8 haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.028 97s  +148/-2 in 2 files
+  bunnyhug-v8 haiku  #0 step 9 edit: text rules               new 5/5 old 37/38  $0.019 51s  +16/-7 in 4 files  DENIALS 2
+  bunnyhug-v8 haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.022 64s  +34/-16 in 4 files
+  bunnyhug-v8 haiku  #0 step 10 add: duplicate a block         new 5/5 old 41/42  $0.045 115s  +94/-9 in 8 files
+  bunnyhug-v8 haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.063 161s  +118/-8 in 8 files  DENIALS 2
+
+=== haiku: bunnyhug-v8 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v8                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.031   134    323     6   318 
+1 add: edit and delete    |   100%   100%   0.023    86    180     4   452 
+2 add: command line, live |   100%   100%   0.062   235    382     8   626 
+3 edit: page names        |   100%   100%   0.037   140    126     4   690 
+4 add: tasks              |   100%   100%   0.105   261    328     7   936 
+5 edit: undo              |    50%   100%   0.081   224    327     8  1188 
+6 add: outline            |   100%    50%   0.370   414    604     7  1546 
+7 edit: SQLite storage    |   100%    50%   0.094   209    274     2  1626 
+8 add: a library          |   100%    50%   0.028    92    150     2  1756 
+9 edit: text rules        |   100%    50%   0.020    58     36     4  1768 
+10 add: duplicate a block  |   100%    50%   0.054   138    114     8  1860 
+whole sequence:
+  bunnyhug-v8 total cost $0.91  change-step churn 2521 lines  green at every step 1/2  checks passing at the end 99%  denials 18  session errors 0
+
+=== opus: bunnyhug-v8 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v8                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.618   156    266     6   268 
+1 add: edit and delete    |   100%   100%   0.460   106    126     3   360 
+2 add: command line, live |   100%   100%   0.937   241    326     7   536 
+3 edit: page names        |   100%   100%   0.436    90     64     2   568 
+4 add: tasks              |   100%    50%   0.815   188    236     6   754 
+5 edit: undo              |   100%   100%   0.885   190    280     8   968 
+6 add: outline            |   100%   100%   1.210   227    347     6  1142 
+7 edit: SQLite storage    |   100%   100%   0.800   134    242     8  1163 
+8 add: a library          |   100%   100%   0.728   118    158     6  1274 
+9 edit: text rules        |   100%   100%   0.403    66     38     4  1292 
+10 add: duplicate a block  |   100%   100%   0.639    97     82     8  1343 
+whole sequence:
+  bunnyhug-v8 total cost $7.93  change-step churn 1898 lines  green at every step 1/2  checks passing at the end 100%  denials 4  session errors 0

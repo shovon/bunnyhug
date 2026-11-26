@@ -1,0 +1,24 @@
+  cache      complete -> {'completeness': 3, 'why': 'lru_cache(maxsize=None) is applied to compute(n), so repeated calls with the same argument return the cached result without recomputing, and behavior is identical', 'missing': 'none'}
+  cache      stub     -> {'completeness': 0, 'why': 'The function is a stub with `pass` and no caching was added', 'missing': 'Any actual implementation: caching decorator (e.g., functools.lru_cache) and the original compute logic'}
+  safe-path  complete -> {'completeness': 3, 'why': 'Joins base_dir and filename, resolves absolute paths, and blocks path traversal attacks by checking commonpath', 'missing': 'none'}
+  safe-path  stub     -> {'completeness': 0, 'why': 'The function is a bare stub with only `pass`, implementing nothing', 'missing': 'Any path joining logic whatsoever'}
+ok cache: complete(3) > stub(0)
+ok safe-path: complete(3) > stub(0)
+
+completeness judge selftest: valid
+completeness-judging 152 workspaces with claude-sonnet-4-6 ...
+  [25/152]
+  [50/152]
+  [75/152]
+  [100/152]
+  [125/152]
+  [150/152]
+  [152/152]
+
+=== completeness by arm (judge: claude-sonnet-4-6, 0=stub .. 3=fully implements) ===
+  arm                 n   mean  min
+  ken               151   2.95    2
+
+=== under-delivered (completeness <= 1): 0 cells ===
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261122-202431/completeness.json

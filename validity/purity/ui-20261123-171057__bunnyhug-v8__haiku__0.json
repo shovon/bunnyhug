@@ -1,0 +1,78 @@
+{
+ "id": "ui-20261123-171057/bunnyhug-v8__haiku__0",
+ "style": "bunnyhug",
+ "files": {
+  "lib/sqlite-kv.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "lib.ts": {
+   "sites": 15,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 49,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/api.ts": {
+   "sites": 124,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/blocks-table.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/cli.ts": {
+   "sites": 44,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/client.ts": {
+   "sites": 54,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/history.ts": {
+   "sites": 55,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/pages.ts": {
+   "sites": 63,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/rules.ts": {
+   "sites": 69,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  }
+ }
+}

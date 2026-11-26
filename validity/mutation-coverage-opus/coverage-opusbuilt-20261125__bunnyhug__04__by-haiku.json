@@ -1,0 +1,340 @@
+{
+ "id": "coverage-opusbuilt-20261125/bunnyhug__04__by-haiku",
+ "style": "bunnyhug",
+ "baseline": [
+  "pass",
+  "pass"
+ ],
+ "baseline_seconds": 1.2,
+ "sites": {
+  "core": 429,
+  "browser": 94
+ },
+ "mutants": [
+  {
+   "class": "core",
+   "file": "src/undo/api.ts",
+   "line": 10,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.ts",
+   "line": 64,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 151,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 269,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 151,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 177,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 154,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 190,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 268,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.0
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 205,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 164,
+   "op": "&& to ||",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 204,
+   "op": "|| to &&",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/cli.ts",
+   "line": 69,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 421,
+   "op": "|| to &&",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 162,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 196,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 157,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 190,
+   "op": "&& to ||",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 201,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/lib/fileLock.node.ts",
+   "line": 40,
+   "op": "a number one higher",
+   "result": "pass",
+   "seconds": 1.7
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 164,
+   "op": "&& to ||",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/server/app.node.ts",
+   "line": 41,
+   "op": "> to >=",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/rules.ts",
+   "line": 280,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/tasks/api.ts",
+   "line": 28,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.2
+  },
+  {
+   "class": "core",
+   "file": "src/pages/api.ts",
+   "line": 188,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 1.1
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksView.tsx",
+   "line": 10,
+   "op": "drop a negation",
+   "result": "pass",
+   "seconds": 1.3
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksView.tsx",
+   "line": 32,
+   "op": "false to true",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 41,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 90,
+   "op": "!== to ===",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 15,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "seconds": 1.3
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 60,
+   "op": "!== to ===",
+   "result": "pass",
+   "seconds": 1.4
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 46,
+   "op": "|| to &&",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 242,
+   "op": "false to true",
+   "result": "pass",
+   "seconds": 1.2
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksView.tsx",
+   "line": 41,
+   "op": "|| to &&",
+   "result": "pass",
+   "seconds": 1.4
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 84,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 1.4
+  },
+  {
+   "class": "browser",
+   "file": "src/undo/UndoButton.tsx",
+   "line": 24,
+   "op": "true to false",
+   "result": "pass",
+   "seconds": 1.4
+  },
+  {
+   "class": "browser",
+   "file": "src/tasks/TasksView.tsx",
+   "line": 21,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 1.4
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 313,
+   "op": "&& to ||",
+   "result": "pass",
+   "seconds": 1.3
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 270,
+   "op": "!== to ===",
+   "result": "pass",
+   "seconds": 1.3
+  },
+  {
+   "class": "browser",
+   "file": "src/pages/PagesApp.tsx",
+   "line": 278,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 1.3
+  }
+ ],
+ "baseline_after": "pass",
+ "core_caught": 22,
+ "core_mutants": 25,
+ "browser_caught": 0,
+ "browser_mutants": 15
+}

@@ -1,0 +1,28 @@
+{
+ "id": "ui-20261121-212647/baseline__opus__0",
+ "built_by": "baseline",
+ "n": 0,
+ "ticket": "tidy-pages",
+ "maintainer": "haiku",
+ "cost": 0.09480722000000001,
+ "seconds": 213.46052718162537,
+ "out_tokens": 40468,
+ "denials": 0,
+ "session_error": false,
+ "turns": 66,
+ "tokens_read": 2322222,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 146,
+ "src_deleted": 46,
+ "src_touched": 3,
+ "test_added": 122,
+ "test_deleted": 0
+}

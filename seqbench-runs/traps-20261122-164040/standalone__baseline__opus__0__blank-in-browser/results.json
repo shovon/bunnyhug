@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "baseline",
+  "agent": "baseline",
+  "model": "opus",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.642666,
+  "seconds": 91.96366500854492,
+  "out_tokens": 6591,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 17,
+  "src_deleted": 11,
+  "src_touched": 3,
+  "test_added": 50,
+  "test_deleted": 0,
+  "agent_said": "Pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It shows like any other block, and its `block-text` element is empty. `npm run build` passes, and `npm test` passes all 24 tests, including a new one for this. I haven't tried it in a real browser; the new test only exercises the server.\n\n**What changed:**\n- **`src/App.tsx`:** blank input in \"New block\" no longer gets dropped. The box clears and the block is sent to the server as empty text, with a new `allowEmpty: true` flag. Over-long text is still refused, and non-blank text is still trimmed.\n- **`server.ts`:** adding a block accepts that `allowEmpty` flag. Without it, blank text is still refused with a 400, as an existing test expects. A flag that isn't true or false also gets a 400.\n- **`store.ts`:** `cleanText` and `addBlock` take an optional `allowEmpty` argument that is off by default. So the command line and the library still refuse blank text, and so does editing a block to blank (anywhere, including the browser). The ticket only covers adding from the browser.\n- **`src/index.css`:** an empty block's text area keeps a small minimum width, so there is still something to click to edit it.\n\n**Test:** the new test is in `test/server.test.ts`. It checks that empty and spaces-only blocks are stored as `''`, survive a server restart, and appear in \"Pages\". It also checks that they can be duplicated, edited into real text, and undone.\n\nI haven't committed the changes."
+ }
+]

@@ -1,0 +1,114 @@
+{
+ "id": "ui-20261125-084249/bunnyhug-v8__opus__0",
+ "style": "bunnyhug",
+ "files": {
+  "notes.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 2,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/lib/sqlite.server.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/library/library.server.ts": {
+   "sites": 9,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 44,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/cli.server.ts": {
+   "sites": 28,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/collection.server.ts": {
+   "sites": 6,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/collection.ts": {
+   "sites": 93,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/commands.server.ts": {
+   "sites": 27,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/outline.ts": {
+   "sites": 36,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/pages.server.ts": {
+   "sites": 80,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/rules.ts": {
+   "sites": 57,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/TasksApp.tsx": {
+   "sites": 11,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/tasks.server.ts": {
+   "sites": 25,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/tasks/tasks.ts": {
+   "sites": 3,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/Undo.tsx": {
+   "sites": 20,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/undo/undo.server.ts": {
+   "sites": 14,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  }
+ }
+}

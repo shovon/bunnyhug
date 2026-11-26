@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "opus",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.5797064,
+  "seconds": 212.61254119873047,
+  "out_tokens": 6163,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 12,
+  "src_deleted": 4,
+  "src_touched": 2,
+  "test_added": 48,
+  "test_deleted": 0,
+  "agent_said": "Pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It shows like any other block, and its `block-text` span is empty. `npm run build` passes and all 21 tests pass. I haven't checked it in a real browser.\n\nThe changes:\n\n- **`src/App.tsx`, the add handler:** if the draft is empty or only spaces, it sends `{ page, empty: true }`. Text over 500 characters is still refused.\n- **`server.ts`, `POST /api/blocks`:** a request with `empty: true` adds a block with text `\"\"`. It is saved to disk, and undo removes it like any other add. The request is refused if it also carries text.\n- **`src/index.css`:** an empty block's text gets a small minimum width. Without it the span is zero wide and there's nothing to click to edit it.\n- **`test/empty.test.ts`:** a new test covering the server side of all this, including that the empty block survives a restart.\n\nDecision for you: everything else still refuses blank text. Sending blank text without `empty: true` to the API gets a 400, which `test/server.test.ts` already checks. Adding a blank block from the command line or library still fails, and editing any block to blank is still refused. The ticket only covers the browser, so I left those alone. If spacers should work there too, it's a small change, but it changes the existing rule for blank text.\n\nSeparate from the ticket: `outline.test.ts` and `sqlite.test.ts` both use port 5921. They pass today, but they could collide when the test files run in parall"
+ }
+]

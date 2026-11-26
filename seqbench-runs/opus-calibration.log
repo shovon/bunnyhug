@@ -1,0 +1,37 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+3 sequences x 2 steps = 6 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261121-212647
+  ponytail  opus   #0 step 0 build                          new 6/6 old 0/0  $0.357 78s  +124/-3 in 2 files
+  baseline  opus   #0 step 0 build                          new 6/6 old 0/0  $0.459 99s  +244/-7 in 2 files  DENIALS 4
+  ponytail  opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.273 45s  +72/-9 in 2 files
+  bunnyhug  opus   #0 step 0 build                          new 6/6 old 0/0  $0.662 152s  +385/-9 in 12 files
+  baseline  opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.350 67s  +112/-1 in 2 files
+  bunnyhug  opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.855 187s  +272/-48 in 8 files  DENIALS 1
+
+=== opus: baseline n=1, ponytail n=1, bunnyhug n=1  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.459    99    251     2   251 |   100%   100%   0.357    78    127     2   147 |   100%   100%   0.662   152    394    12   372 
+1 add: edit and delete    |   100%   100%   0.350    67    113     2   357 |   100%   100%   0.273    45     81     2   208 |   100%   100%   0.855   187    320     8   569 
+whole sequence:
+  baseline  total cost $0.81  change-step churn 113 lines  green at every step 1/1  checks passing at the end 100%  denials 4  session errors 0
+  ponytail  total cost $0.63  change-step churn 81 lines  green at every step 1/1  checks passing at the end 100%  denials 0  session errors 0
+  bunnyhug  total cost $1.52  change-step churn 320 lines  green at every step 1/1  checks passing at the end 100%  denials 1  session errors 0

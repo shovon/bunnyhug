@@ -1,0 +1,15 @@
+{
+ "title": "Cost and code size after each ticket",
+ "description": "Money spent so far and source lines after each of the eleven tickets, averaged over a contender's runs.",
+ "source": {
+  "kind": "file",
+  "url": "/_blob/e6f9ffed8afe537f575442747f495059",
+  "name": "tickets.json",
+  "format": "json"
+ },
+ "updated": {
+  "at": "2026-11-23T05:20:06Z",
+  "by": "Claude Code"
+ },
+ "fixed": true
+}

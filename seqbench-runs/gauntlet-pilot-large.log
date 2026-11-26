@@ -1,0 +1,8 @@
+20261121-165541  baseline__haiku__0         sequences broken  0/40  probes failed 0/13: -
+20261121-165541  baseline__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261121-165541  ponytail__haiku__0         sequences broken  0/40  probes failed 3/13: writers_at_once_cli, writers_at_once_mixed, awkward_page_names
+20261121-165541  ponytail__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261122-095205  ponytail__haiku__0         sequences broken  0/40  probes failed 0/13: -
+20261122-095205  ponytail__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261121-212647  baseline__opus__0          sequences broken  0/40  probes failed 0/13: -
+20261121-212647  ponytail__opus__0          sequences broken  0/40  probes failed 0/13: -

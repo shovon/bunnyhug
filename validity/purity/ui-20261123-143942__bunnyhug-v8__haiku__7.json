@@ -1,0 +1,60 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__7",
+ "style": "bunnyhug",
+ "files": {
+  "lib.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/NotesApp.tsx": {
+   "sites": 56,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/api.ts": {
+   "sites": 93,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/cli.ts": {
+   "sites": 23,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/client.ts": {
+   "sites": 26,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/model.ts": {
+   "sites": 193,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/store.ts": {
+   "sites": 25,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

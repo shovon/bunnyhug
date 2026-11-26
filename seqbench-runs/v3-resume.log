@@ -1,0 +1,80 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 4 sequences to step 10 in ../seqbench-runs/ui-20261122-124417
+  bunnyhug-v3 haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.033 114s  +131/-0 in 3 files
+  bunnyhug-v3 haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.035 126s  +150/-18 in 3 files  DENIALS 1
+  bunnyhug-v3 opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.788 147s  +173/-126 in 2 files
+  bunnyhug-v3 haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.027 71s  +36/-13 in 3 files
+  bunnyhug-v3 haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.037 97s  +40/-22 in 4 files
+  bunnyhug-v3 opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.890 155s  +139/-13 in 6 files  DENIALS 1
+  bunnyhug-v3 opus   #1 step 6 add: outline                   new 7/7 old 25/25  $1.813 335s  +349/-93 in 10 files
+  bunnyhug-v3 haiku  #0 step 10 add: duplicate a block         new 4/5 old 42/42  $0.074 130s  +109/-13 in 9 files  DENIALS 2
+  bunnyhug-v3 haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.054 155s  +104/-11 in 9 files
+  bunnyhug-v3 opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.439 70s  +10/-4 in 2 files
+  bunnyhug-v3 opus   #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.943 141s  +69/-18 in 13 files
+  bunnyhug-v3 opus   #1 step 7 edit: SQLite storage           new 3/3 old 30/31  $1.213 242s  +236/-107 in 14 files  DENIALS 1
+  bunnyhug-v3 opus   #1 step 8 add: a library                 new 6/6 old 31/33  $1.020 181s  +196/-16 in 7 files  DENIALS 1
+  bunnyhug-v3 opus   #1 step 9 edit: text rules               new 5/5 old 37/38  $0.787 133s  +42/-19 in 4 files
+  bunnyhug-v3 opus   #1 step 10 add: duplicate a block         new 5/5 old 40/42  $1.114 190s  +102/-20 in 12 files
+
+=== haiku: bunnyhug-v3 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v3                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.028   120    298     7   290 
+1 add: edit and delete    |   100%   100%   0.021    77    152     5   390 
+2 add: command line, live |   100%   100%   0.053   213    300     8   532 
+3 edit: page names        |   100%   100%   0.039   149    120     4   588 
+4 add: tasks              |   100%   100%   0.088   218    291     9   772 
+5 edit: undo              |   100%   100%   0.104   185    199     6   912 
+6 add: outline            |   100%   100%   0.506   467    476     9  1158 
+7 edit: SQLite storage    |   100%   100%   0.174   248    350     2  1175 
+8 add: a library          |   100%   100%   0.034   120    150     3  1286 
+9 edit: text rules        |   100%   100%   0.032    84     56     4  1305 
+10 add: duplicate a block  |    50%   100%   0.064   142    118     9  1392 
+whole sequence:
+  bunnyhug-v3 total cost $1.14  change-step churn 2212 lines  green at every step 1/2  checks passing at the end 99%  denials 15  session errors 0
+
+=== opus: bunnyhug-v3 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v3                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.753   178    353    10   342 
+1 add: edit and delete    |   100%   100%   0.499    95    196     6   440 
+2 add: command line, live |   100%   100%   1.226   266    281    10   560 
+3 edit: page names        |   100%   100%   0.661   117     82     6   590 
+4 add: tasks              |   100%   100%   1.375   264    409    19   822 
+5 edit: undo              |    50%   100%   1.371   290    292    12  1036 
+6 add: outline            |   100%   100%   2.013   379    448    10  1266 
+7 edit: SQLite storage    |   100%    50%   1.001   194    321     8  1344 
+8 add: a library          |   100%    50%   0.955   168    182     6  1480 
+9 edit: text rules        |   100%    50%   0.613   102     38     3  1494 
+10 add: duplicate a block  |   100%    50%   1.029   166    104    12  1554 
+whole sequence:
+  bunnyhug-v3 total cost $11.50  change-step churn 2352 lines  green at every step 1/2  checks passing at the end 98%  denials 17  session errors 0

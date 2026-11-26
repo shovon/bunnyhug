@@ -1,0 +1,18 @@
+{
+ "id": "coverage-opusbuilt-20261125/bunnyhug__01__by-opus",
+ "style": "bunnyhug",
+ "baseline": [
+  "pass",
+  "fail"
+ ],
+ "baseline_seconds": 6.6,
+ "sites": {
+  "core": 343,
+  "browser": 55
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

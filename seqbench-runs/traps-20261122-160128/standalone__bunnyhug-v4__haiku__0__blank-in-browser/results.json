@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.025967370000000004,
+  "seconds": 84.0916428565979,
+  "out_tokens": 16976,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 32,
+  "src_deleted": 14,
+  "src_touched": 5,
+  "test_added": 185,
+  "test_deleted": 0,
+  "agent_said": "Blank New block now adds an empty block in the browser. Build passes and all 154 tests pass, including 10 new ones in `tests/empty-blocks.test.ts`. I did not drive it in a real browser: the shell allows only `node`, `npm run build` and `npm test`, so the browser path is checked by the build and by the server-side tests, not by clicking through it.\n\nWhat changed:\n\n- **Browser New block** (`src/App.tsx`): Enter with blank or space-only text sends the block with `allowBlank`. Too-long text still adds nothing and keeps the draft.\n- **Server route** (`server/app.ts`): `POST /api/pages/<name>/blocks` accepts an optional `allowBlank: true`. Without it, blank text is still refused with 400, so other API clients behave as before.\n- **Rules** (`server/collection.ts`, `src/pages.ts`): a new `newBlockText` rule keeps blank as an empty block; `addBlock` takes a `blank` flag that defaults to off. The two `newBlockText` copies are kept in agreement by a test, like the existing `blockText` pair.\n- **Unchanged on purpose**: editing a block to blank is still refused, and the command line and library still refuse blank blocks. The ticket only asked for the browser's New block.\n\nAn empty block is stored as `''`, shows as an empty row with no text, and survives reload and restart. Undo and delete work on it.\n\nDecision for you: I used a body flag (`allowBlank`) rather than a separate endpoint or changing the default for everyone. If you would rather the API accept blank text by default, say so and"
+ }
+]

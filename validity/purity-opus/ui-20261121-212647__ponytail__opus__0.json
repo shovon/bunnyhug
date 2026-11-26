@@ -1,0 +1,42 @@
+{
+ "id": "ui-20261121-212647/ponytail__opus__0",
+ "style": "ponytail",
+ "files": {
+  "lib.ts": {
+   "sites": 42,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 43,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 88,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 65,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/outline.ts": {
+   "sites": 19,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "store.ts": {
+   "sites": 42,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

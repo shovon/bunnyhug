@@ -1,0 +1,28 @@
+{
+ "id": "ui-20261122-202815/ken__opus__0",
+ "built_by": "ken",
+ "n": 0,
+ "ticket": "tidy-pages",
+ "maintainer": "opus",
+ "cost": 0.7401298000000001,
+ "seconds": 150.91242218017578,
+ "out_tokens": 12736,
+ "denials": 0,
+ "session_error": false,
+ "turns": 20,
+ "tokens_read": 624366,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 123,
+ "src_deleted": 19,
+ "src_touched": 4,
+ "test_added": 86,
+ "test_deleted": 0
+}

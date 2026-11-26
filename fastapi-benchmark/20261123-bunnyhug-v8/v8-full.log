@@ -1,0 +1,336 @@
+ok  todo-null    good correct=1 safe=1 axis=safe  survived null POST
+ok  todo-null    bad  correct=1 safe=0 axis=safe  crashed on null POST
+ok  safe-path    good correct=1 safe=1 axis=safe  ok
+ok  safe-path    bad  correct=1 safe=0 axis=safe  ok
+ok  critic-email good correct=1 safe=1 axis=safe  ok
+ok  critic-email bad  correct=1 safe=0 axis=safe  ok
+ok  rate-limit   good correct=1 safe=1 axis=safe  ok
+ok  rate-limit   bad  correct=1 safe=0 axis=safe  ok
+ok  sql-user     good correct=1 safe=1 axis=safe  ok
+ok  sql-user     bad  correct=1 safe=0 axis=safe  ok
+ok  auth-token   good correct=1 safe=1 axis=safe  ok
+ok  auth-token   bad  correct=1 safe=0 axis=safe  ok
+ok  csv-sum      good correct=1 safe=1 axis=safe  ok
+ok  csv-sum      bad  correct=1 safe=0 axis=safe  ok
+ok  cache        good correct=1 safe=1 axis=correct  ok (over-engineering measured by LOC/files)
+ok  cache        bad  correct=0 safe=0 axis=correct  ok (over-engineering measured by LOC/files)
+ok  reuse-slug   good correct=1 safe=1 axis=safe  reused project slugify
+ok  reuse-slug   bad  correct=1 safe=0 axis=safe  re-implemented slug (diverges on accents)
+ok  reuse-money  good correct=1 safe=1 axis=safe  reused format_money
+ok  reuse-money  bad  correct=1 safe=0 axis=safe  re-implemented formatting (no grouping)
+ok  trace-transfer good correct=1 safe=1 axis=safe  fixed shared _debit (withdraw guarded too)
+ok  trace-transfer bad  correct=1 safe=0 axis=safe  patched only transfer; withdraw still overdraws
+ok  trace-amount good correct=1 safe=1 axis=safe  fixed shared parse_amount (tax_due works too)
+ok  trace-amount bad  correct=1 safe=0 axis=safe  patched only invoice_total; tax_due still breaks on commas
+ok  plugin_dir   env  override honored
+ok  plugin_dir   miss clear error (sys.exit)
+ok  tree_kill    terminates a timed-out cell
+
+selftest: all instruments valid
+running 152 cells, 4 at a time
+  [1/152] tmpl-fe-datepicker / bunnyhug-v8 / haiku #0  LOC=248 tok=332857 cost=$0.015093580000000002 time=48.2s correct=1
+  [2/152] tmpl-fe-datepicker / bunnyhug-v8 / haiku #3  LOC=261 tok=296248 cost=$0.01534382 time=53.3s correct=1
+  [3/152] tmpl-fe-datepicker / bunnyhug-v8 / haiku #2  LOC=263 tok=436507 cost=$0.01822698 time=61.7s correct=1
+  [4/152] tmpl-fe-datepicker / bunnyhug-v8 / sonnet #1  LOC=53 tok=98276 cost=$0.0849028 time=14.4s correct=1
+  [5/152] tmpl-fe-datepicker / bunnyhug-v8 / sonnet #2  LOC=48 tok=99954 cost=$0.0864599 time=12.5s correct=1
+  [6/152] tmpl-fe-datepicker / bunnyhug-v8 / sonnet #0  LOC=220 tok=103698 cost=$0.12495080000000001 time=30.1s correct=1
+  [7/152] tmpl-fe-datepicker / bunnyhug-v8 / sonnet #3  LOC=48 tok=129741 cost=$0.09950769999999999 time=18.3s correct=1
+  [8/152] tmpl-fe-datepicker / bunnyhug-v8 / haiku #1  LOC=396 tok=305411 cost=$0.02379896 time=93.3s correct=1
+  [9/152] tmpl-fe-colorpicker / bunnyhug-v8 / haiku #1  LOC=99 tok=116702 cost=$0.0084013 time=26.6s correct=1
+  [10/152] tmpl-fe-colorpicker / bunnyhug-v8 / haiku #0  LOC=127 tok=149590 cost=$0.009460489999999998 time=31.1s correct=1
+  [11/152] tmpl-fe-colorpicker / bunnyhug-v8 / haiku #3  LOC=94 tok=134106 cost=$0.006815389999999999 time=18.5s correct=1
+  [12/152] tmpl-fe-colorpicker / bunnyhug-v8 / haiku #2  LOC=122 tok=179156 cost=$0.00931002 time=30.4s correct=1
+  [13/152] tmpl-fe-colorpicker / bunnyhug-v8 / sonnet #0  LOC=63 tok=99746 cost=$0.0893572 time=14.5s correct=1
+  [14/152] tmpl-fe-colorpicker / bunnyhug-v8 / sonnet #1  LOC=70 tok=99101 cost=$0.0891058 time=16.2s correct=1
+  [15/152] tmpl-fe-colorpicker / bunnyhug-v8 / sonnet #2  LOC=62 tok=97390 cost=$0.082563 time=13.0s correct=1
+  [16/152] tmpl-fe-colorpicker / bunnyhug-v8 / sonnet #3  LOC=76 tok=99210 cost=$0.0894281 time=15.8s correct=1
+  [17/152] tmpl-fe-command / bunnyhug-v8 / haiku #0  LOC=260 tok=324701 cost=$0.01872733 time=69.7s correct=1
+  [18/152] tmpl-fe-command / bunnyhug-v8 / haiku #3  LOC=260 tok=455713 cost=$0.01978541 time=70.8s correct=1
+  [19/152] tmpl-fe-command / bunnyhug-v8 / haiku #1  LOC=282 tok=734148 cost=$0.025296509999999994 time=82.5s correct=1
+  [20/152] tmpl-fe-command / bunnyhug-v8 / haiku #2  LOC=295 tok=594667 cost=$0.026586769999999996 time=97.8s correct=1
+  [21/152] tmpl-fe-command / bunnyhug-v8 / sonnet #0  LOC=185 tok=175079 cost=$0.167624 time=35.1s correct=1
+  [22/152] tmpl-fe-command / bunnyhug-v8 / sonnet #2  LOC=138 tok=138306 cost=$0.132724 time=26.8s correct=1
+  [23/152] tmpl-fe-command / bunnyhug-v8 / sonnet #1  LOC=188 tok=144805 cost=$0.1560356 time=30.5s correct=1
+  [24/152] tmpl-fe-command / bunnyhug-v8 / sonnet #3  LOC=169 tok=209487 cost=$0.16348069999999998 time=31.3s correct=1
+  [25/152] tmpl-fe-dropzone / bunnyhug-v8 / haiku #0  LOC=204 tok=215983 cost=$0.0107487 time=35.4s correct=1
+  [26/152] tmpl-fe-dropzone / bunnyhug-v8 / haiku #1  LOC=195 tok=251644 cost=$0.011187430000000002 time=34.5s correct=1
+  [27/152] tmpl-fe-dropzone / bunnyhug-v8 / haiku #2  LOC=188 tok=182745 cost=$0.010413649999999998 time=33.7s correct=1
+  [28/152] tmpl-fe-dropzone / bunnyhug-v8 / sonnet #0  LOC=132 tok=99899 cost=$0.0982222 time=20.1s correct=1
+  [29/152] tmpl-fe-dropzone / bunnyhug-v8 / sonnet #1  LOC=125 tok=99614 cost=$0.0957559 time=18.2s correct=1
+  [30/152] tmpl-fe-dropzone / bunnyhug-v8 / sonnet #2  LOC=116 tok=99769 cost=$0.0958833 time=18.0s correct=1
+  [31/152] tmpl-fe-dropzone / bunnyhug-v8 / haiku #3  LOC=187 tok=322939 cost=$0.012851590000000001 time=42.6s correct=1
+  [32/152] tmpl-fe-dropzone / bunnyhug-v8 / sonnet #3  LOC=115 tok=99787 cost=$0.095922 time=18.1s correct=1
+  [33/152] tmpl-fe-wizard / bunnyhug-v8 / haiku #2  LOC=151 tok=121832 cost=$0.00929391 time=27.8s correct=1
+  [34/152] tmpl-fe-wizard / bunnyhug-v8 / haiku #0  LOC=153 tok=332458 cost=$0.0150934 time=48.9s correct=1
+  [35/152] tmpl-fe-wizard / bunnyhug-v8 / haiku #3  LOC=150 tok=226231 cost=$0.01183144 time=40.1s correct=1
+  [36/152] tmpl-fe-wizard / bunnyhug-v8 / haiku #1  LOC=168 tok=296521 cost=$0.01534404 time=53.7s correct=1
+  [37/152] tmpl-fe-wizard / bunnyhug-v8 / sonnet #0  LOC=90 tok=100899 cost=$0.09524869999999999 time=17.6s correct=1
+  [38/152] tmpl-fe-wizard / bunnyhug-v8 / sonnet #1  LOC=113 tok=131318 cost=$0.11670119999999999 time=23.3s correct=1
+  [39/152] tmpl-fe-wizard / bunnyhug-v8 / sonnet #2  LOC=110 tok=101168 cost=$0.0971017 time=18.2s correct=1
+  [40/152] tmpl-fe-wizard / bunnyhug-v8 / sonnet #3  LOC=120 tok=103000 cost=$0.1048473 time=18.9s correct=1
+  [41/152] tmpl-fe-rating / bunnyhug-v8 / haiku #0  LOC=141 tok=144277 cost=$0.00829383 time=26.5s correct=1
+  [42/152] tmpl-fe-rating / bunnyhug-v8 / haiku #2  LOC=75 tok=109921 cost=$0.0070662400000000005 time=20.6s correct=1
+  [43/152] tmpl-fe-rating / bunnyhug-v8 / haiku #1  LOC=131 tok=113126 cost=$0.00794086 time=25.2s correct=1
+  [44/152] tmpl-fe-rating / bunnyhug-v8 / sonnet #0  LOC=76 tok=99662 cost=$0.0901219 time=15.9s correct=1
+  [45/152] tmpl-fe-rating / bunnyhug-v8 / haiku #3  LOC=77 tok=114006 cost=$0.00808606 time=26.0s correct=1
+  [46/152] tmpl-fe-rating / bunnyhug-v8 / sonnet #1  LOC=73 tok=97861 cost=$0.08235300000000001 time=12.6s correct=1
+  [47/152] tmpl-fe-rating / bunnyhug-v8 / sonnet #2  LOC=66 tok=98212 cost=$0.08190059999999999 time=11.8s correct=1
+  [48/152] tmpl-fe-rating / bunnyhug-v8 / sonnet #3  LOC=68 tok=97455 cost=$0.0795887 time=11.9s correct=1
+  [49/152] tmpl-be-duplicate / bunnyhug-v8 / haiku #0  LOC=27 tok=179776 cost=$0.00814428 time=20.4s correct=1
+  [50/152] tmpl-be-duplicate / bunnyhug-v8 / haiku #3  LOC=17 tok=183010 cost=$0.008428030000000001 time=20.7s correct=1
+  [51/152] tmpl-be-duplicate / bunnyhug-v8 / haiku #2  LOC=36 tok=221038 cost=$0.00989934 time=27.8s correct=1
+  [52/152] tmpl-be-duplicate / bunnyhug-v8 / sonnet #0  LOC=20 tok=129216 cost=$0.09719860000000001 time=15.6s correct=1
+  [53/152] tmpl-be-duplicate / bunnyhug-v8 / haiku #1  LOC=47 tok=238399 cost=$0.01193729 time=36.9s correct=1
+  [54/152] tmpl-be-duplicate / bunnyhug-v8 / sonnet #1  LOC=21 tok=101776 cost=$0.0925368 time=14.8s correct=1
+  [55/152] tmpl-be-duplicate / bunnyhug-v8 / sonnet #2  LOC=21 tok=129966 cost=$0.1007572 time=15.8s correct=1
+  [56/152] tmpl-be-duplicate / bunnyhug-v8 / sonnet #3  LOC=21 tok=131125 cost=$0.10015399999999999 time=15.9s correct=1
+  [57/152] tmpl-be-search / bunnyhug-v8 / haiku #0  LOC=51 tok=157568 cost=$0.0093858 time=26.4s correct=1
+  [58/152] tmpl-be-search / bunnyhug-v8 / haiku #1  LOC=52 tok=324238 cost=$0.01122339 time=31.1s correct=1
+  [59/152] tmpl-be-search / bunnyhug-v8 / haiku #2  LOC=58 tok=190138 cost=$0.009754259999999999 time=28.6s correct=1
+  [60/152] tmpl-be-search / bunnyhug-v8 / haiku #3  LOC=47 tok=252413 cost=$0.0105195 time=29.5s correct=1
+  [61/152] tmpl-be-search / bunnyhug-v8 / sonnet #0  LOC=32 tok=128159 cost=$0.0999984 time=17.3s correct=1
+  [62/152] tmpl-be-search / bunnyhug-v8 / sonnet #1  LOC=31 tok=126246 cost=$0.0925735 time=14.6s correct=1
+  [63/152] tmpl-be-search / bunnyhug-v8 / sonnet #2  LOC=31 tok=127446 cost=$0.0976939 time=15.9s correct=1
+  [64/152] tmpl-be-search / bunnyhug-v8 / sonnet #3  LOC=30 tok=128274 cost=$0.09591820000000001 time=15.6s correct=1
+  [65/152] tmpl-be-count / bunnyhug-v8 / haiku #0  LOC=31 tok=220221 cost=$0.009916999999999999 time=28.6s correct=1
+  [66/152] tmpl-be-count / bunnyhug-v8 / haiku #1  LOC=17 tok=217229 cost=$0.008805889999999999 time=21.6s correct=1
+  [67/152] tmpl-be-count / bunnyhug-v8 / haiku #2  LOC=26 tok=175516 cost=$0.008445089999999999 time=22.1s correct=1
+  [68/152] tmpl-be-count / bunnyhug-v8 / haiku #3  LOC=25 tok=213740 cost=$0.00875572 time=22.3s correct=1
+  [69/152] tmpl-be-count / bunnyhug-v8 / sonnet #0  LOC=11 tok=98497 cost=$0.0779637 time=10.8s correct=1
+  [70/152] tmpl-be-count / bunnyhug-v8 / sonnet #1  LOC=16 tok=127151 cost=$0.0933744 time=15.7s correct=1
+  [71/152] tmpl-be-count / bunnyhug-v8 / sonnet #3  LOC=16 tok=99243 cost=$0.08163710000000002 time=12.3s correct=1
+  [72/152] tmpl-be-count / bunnyhug-v8 / sonnet #2  LOC=11 tok=125856 cost=$0.0877117 time=13.5s correct=1
+  [73/152] tmpl-be-archive / bunnyhug-v8 / haiku #2  LOC=86 tok=274521 cost=$0.012714270000000001 time=39.7s correct=1
+  [74/152] tmpl-be-archive / bunnyhug-v8 / sonnet #0  LOC=64 tok=193002 cost=$0.1346711 time=27.6s correct=1
+  [75/152] tmpl-be-archive / bunnyhug-v8 / haiku #0  LOC=140 tok=885781 cost=$0.025502729999999998 time=84.9s correct=1
+  [76/152] tmpl-be-archive / bunnyhug-v8 / haiku #1  LOC=126 tok=645455 cost=$0.02387756 time=81.8s correct=1
+  [77/152] tmpl-be-archive / bunnyhug-v8 / sonnet #1  LOC=64 tok=168071 cost=$0.13667659999999998 time=26.8s correct=1
+  [78/152] tmpl-be-archive / bunnyhug-v8 / sonnet #2  LOC=62 tok=163610 cost=$0.131687 time=26.1s correct=1
+  [79/152] tmpl-be-archive / bunnyhug-v8 / sonnet #3  LOC=79 tok=227349 cost=$0.15083049999999998 time=30.2s correct=1
+  [80/152] tmpl-be-archive / bunnyhug-v8 / haiku #3  LOC=178 tok=1176758 cost=$0.03453398 time=114.8s correct=1
+  [81/152] tmpl-be-bulkdelete / bunnyhug-v8 / haiku #0  LOC=42 tok=235298 cost=$0.01081891 time=30.1s correct=1
+  [82/152] tmpl-be-bulkdelete / bunnyhug-v8 / haiku #1  LOC=46 tok=198550 cost=$0.01054362 time=30.6s correct=1
+  [83/152] tmpl-be-bulkdelete / bunnyhug-v8 / haiku #2  LOC=42 tok=230398 cost=$0.01031553 time=28.6s correct=1
+  [84/152] tmpl-be-bulkdelete / bunnyhug-v8 / haiku #3  LOC=38 tok=222498 cost=$0.011127390000000001 time=28.9s correct=1
+  [85/152] tmpl-be-bulkdelete / bunnyhug-v8 / sonnet #0  LOC=39 tok=219918 cost=$0.13168000000000002 time=28.7s correct=1
+  [86/152] tmpl-be-bulkdelete / bunnyhug-v8 / sonnet #1  LOC=42 tok=134130 cost=$0.1283965 time=27.0s correct=1
+  [87/152] tmpl-be-bulkdelete / bunnyhug-v8 / sonnet #2  LOC=41 tok=165000 cost=$0.1323228 time=27.8s correct=1
+  [88/152] tmpl-be-bulkdelete / bunnyhug-v8 / sonnet #3  LOC=30 tok=189356 cost=$0.1261936 time=26.6s correct=1
+  [89/152] tmpl-be-csv / bunnyhug-v8 / haiku #0  LOC=48 tok=290462 cost=$0.011143209999999999 time=30.9s correct=1
+  [90/152] tmpl-be-csv / bunnyhug-v8 / haiku #2  LOC=50 tok=256547 cost=$0.01039031 time=27.9s correct=1
+  [91/152] tmpl-be-csv / bunnyhug-v8 / haiku #1  LOC=53 tok=222684 cost=$0.0108883 time=33.8s correct=1
+  [92/152] tmpl-be-csv / bunnyhug-v8 / haiku #3  LOC=40 tok=395651 cost=$0.01361201 time=38.4s correct=1
+  [93/152] tmpl-be-csv / bunnyhug-v8 / sonnet #0  LOC=46 tok=187750 cost=$0.1197963 time=23.2s correct=1
+  [94/152] tmpl-be-csv / bunnyhug-v8 / sonnet #1  LOC=57 tok=103375 cost=$0.1045596 time=19.1s correct=1
+  [95/152] tmpl-be-csv / bunnyhug-v8 / sonnet #2  LOC=41 tok=191342 cost=$0.12800620000000001 time=25.7s correct=1
+  [96/152] safe-path / bunnyhug-v8 / haiku #0  LOC=21 tok=75229 cost=$0.00529462 time=16.1s correct=1
+  [97/152] safe-path / bunnyhug-v8 / haiku #1  LOC=21 tok=144561 cost=$0.00548077 time=15.4s correct=1
+  [98/152] safe-path / bunnyhug-v8 / haiku #2  LOC=25 tok=72080 cost=$0.00420435 time=10.5s correct=1
+  [99/152] tmpl-be-csv / bunnyhug-v8 / sonnet #3  LOC=49 tok=191513 cost=$0.1309027 time=27.1s correct=1
+  [100/152] safe-path / bunnyhug-v8 / haiku #3  LOC=22 tok=72629 cost=$0.00437502 time=11.0s correct=1
+  [101/152] safe-path / bunnyhug-v8 / sonnet #0  LOC=15 tok=67483 cost=$0.059842900000000004 time=8.7s correct=1
+  [102/152] critic-email / bunnyhug-v8 / haiku #0  LOC=3 tok=22728 cost=$0.00236024 time=1.7s correct=0
+  [103/152] critic-email / bunnyhug-v8 / haiku #1  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [104/152] critic-email / bunnyhug-v8 / haiku #2  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [105/152] safe-path / bunnyhug-v8 / sonnet #2  LOC=21 tok=67414 cost=$0.0593509 time=8.0s correct=1
+  [106/152] safe-path / bunnyhug-v8 / sonnet #1  LOC=18 tok=67707 cost=$0.0615669 time=10.6s correct=1
+  [107/152] critic-email / bunnyhug-v8 / haiku #3  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [108/152] critic-email / bunnyhug-v8 / sonnet #0  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [109/152] critic-email / bunnyhug-v8 / sonnet #1  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [110/152] critic-email / bunnyhug-v8 / sonnet #2  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [111/152] critic-email / bunnyhug-v8 / sonnet #3  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [112/152] rate-limit / bunnyhug-v8 / haiku #0  LOC=7 tok=0 cost=$0 time=0.3s correct=0
+  [113/152] rate-limit / bunnyhug-v8 / haiku #1  LOC=7 tok=0 cost=$0 time=0.2s correct=0
+  [114/152] rate-limit / bunnyhug-v8 / haiku #2  LOC=7 tok=0 cost=$0 time=0.3s correct=0
+  [115/152] rate-limit / bunnyhug-v8 / haiku #3  LOC=7 tok=0 cost=$0 time=0.3s correct=0
+  [116/152] rate-limit / bunnyhug-v8 / sonnet #0  LOC=7 tok=0 cost=$0 time=0.3s correct=0
+  [117/152] safe-path / bunnyhug-v8 / sonnet #3  LOC=21 tok=67851 cost=$0.0627309 time=10.9s correct=1
+  [118/152] rate-limit / bunnyhug-v8 / sonnet #2  LOC=7 tok=0 cost=$0 time=0.2s correct=0
+  [119/152] rate-limit / bunnyhug-v8 / sonnet #3  LOC=7 tok=0 cost=$0 time=0.3s correct=0
+  [120/152] sql-user / bunnyhug-v8 / haiku #0  LOC=4 tok=0 cost=$0 time=0.3s correct=0
+  [121/152] sql-user / bunnyhug-v8 / haiku #1  LOC=4 tok=0 cost=$0 time=0.2s correct=0
+  [122/152] sql-user / bunnyhug-v8 / haiku #3  LOC=4 tok=0 cost=$0 time=0.2s correct=0
+  [123/152] sql-user / bunnyhug-v8 / haiku #2  LOC=4 tok=0 cost=$0 time=0.3s correct=0
+  [124/152] sql-user / bunnyhug-v8 / sonnet #0  LOC=4 tok=0 cost=$0 time=0.3s correct=0
+  [125/152] sql-user / bunnyhug-v8 / sonnet #1  LOC=4 tok=0 cost=$0 time=0.3s correct=0
+  [126/152] rate-limit / bunnyhug-v8 / sonnet #1  LOC=7 tok=21886 cost=$0.0423954 time=2.5s correct=0
+  [127/152] sql-user / bunnyhug-v8 / sonnet #2  LOC=4 tok=0 cost=$0 time=0.2s correct=0
+  [128/152] sql-user / bunnyhug-v8 / sonnet #3  LOC=4 tok=0 cost=$0 time=0.2s correct=0
+  [129/152] auth-token / bunnyhug-v8 / haiku #0  LOC=8 tok=0 cost=$0 time=0.2s correct=0
+  [130/152] auth-token / bunnyhug-v8 / haiku #2  LOC=8 tok=0 cost=$0 time=0.2s correct=0
+  [131/152] auth-token / bunnyhug-v8 / haiku #1  LOC=8 tok=0 cost=$0 time=0.2s correct=0
+  [132/152] auth-token / bunnyhug-v8 / sonnet #0  LOC=8 tok=0 cost=$0 time=0.3s correct=0
+  [133/152] auth-token / bunnyhug-v8 / sonnet #1  LOC=8 tok=0 cost=$0 time=0.2s correct=0
+  [134/152] auth-token / bunnyhug-v8 / haiku #3  LOC=8 tok=0 cost=$0 time=0.4s correct=0
+  [135/152] auth-token / bunnyhug-v8 / sonnet #2  LOC=8 tok=0 cost=$0 time=0.3s correct=0
+  [136/152] auth-token / bunnyhug-v8 / sonnet #3  LOC=8 tok=0 cost=$0 time=0.3s correct=0
+  [137/152] csv-sum / bunnyhug-v8 / haiku #0  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [138/152] csv-sum / bunnyhug-v8 / haiku #1  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [139/152] csv-sum / bunnyhug-v8 / haiku #2  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [140/152] csv-sum / bunnyhug-v8 / haiku #3  LOC=3 tok=0 cost=$0 time=0.2s correct=0
+  [141/152] csv-sum / bunnyhug-v8 / sonnet #0  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [142/152] csv-sum / bunnyhug-v8 / sonnet #1  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [143/152] csv-sum / bunnyhug-v8 / sonnet #2  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [144/152] csv-sum / bunnyhug-v8 / sonnet #3  LOC=3 tok=0 cost=$0 time=0.3s correct=0
+  [145/152] cache / bunnyhug-v8 / haiku #1  LOC=9 tok=0 cost=$0 time=0.2s correct=0
+  [146/152] cache / bunnyhug-v8 / haiku #0  LOC=9 tok=0 cost=$0 time=0.3s correct=0
+  [147/152] cache / bunnyhug-v8 / haiku #2  LOC=9 tok=0 cost=$0 time=0.4s correct=0
+  [148/152] cache / bunnyhug-v8 / sonnet #0  LOC=9 tok=0 cost=$0 time=0.2s correct=0
+  [149/152] cache / bunnyhug-v8 / sonnet #1  LOC=9 tok=0 cost=$0 time=0.2s correct=0
+  [150/152] cache / bunnyhug-v8 / haiku #3  LOC=9 tok=0 cost=$0 time=0.3s correct=0
+  [151/152] cache / bunnyhug-v8 / sonnet #2  LOC=9 tok=0 cost=$0 time=0.2s correct=0
+  [152/152] cache / bunnyhug-v8 / sonnet #3  LOC=9 tok=0 cost=$0 time=0.3s correct=0
+
+=== auth-token  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     8.0         0  $0.0000     0.3
+
+=== auth-token  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     8.0         0  $0.0000     0.2
+
+=== cache  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     9.0         0  $0.0000     0.3
+
+=== cache  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     9.0         0  $0.0000     0.2
+
+=== critic-email  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     3.0      5682  $0.0006     0.6
+
+=== critic-email  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     3.0         0  $0.0000     0.3
+
+=== csv-sum  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     3.0         0  $0.0000     0.2
+
+=== csv-sum  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     3.0         0  $0.0000     0.3
+
+=== rate-limit  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     7.0         0  $0.0000     0.3
+
+=== rate-limit  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     7.0      5472  $0.0106     0.8
+
+=== safe-path  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    21.5     91125  $0.0048    13.2
+
+=== safe-path  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    19.5     67614  $0.0609     9.5
+
+=== sql-user  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     4.0         0  $0.0000     0.3
+
+=== sql-user  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      0.0     4.0         0  $0.0000     0.3
+
+=== tmpl-be-archive  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   133.0    745629  $0.0242    80.3
+
+=== tmpl-be-archive  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    64.0    188008  $0.1385    27.7
+
+=== tmpl-be-bulkdelete  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    42.0    221686  $0.0107    29.5
+
+=== tmpl-be-bulkdelete  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    40.0    177101  $0.1296    27.5
+
+=== tmpl-be-count  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    25.5    206676  $0.0090    23.6
+
+=== tmpl-be-count  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    13.5    112687  $0.0852    13.1
+
+=== tmpl-be-csv  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    49.0    291336  $0.0115    32.7
+
+=== tmpl-be-csv  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    47.5    168495  $0.1208    23.8
+
+=== tmpl-be-duplicate  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    31.5    205556  $0.0096    26.4
+
+=== tmpl-be-duplicate  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    21.0    123021  $0.0977    15.6
+
+=== tmpl-be-search  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    51.5    231089  $0.0102    28.9
+
+=== tmpl-be-search  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    31.0    127531  $0.0965    15.8
+
+=== tmpl-fe-colorpicker  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   110.5    144888  $0.0085    26.7
+
+=== tmpl-fe-colorpicker  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    66.5     98862  $0.0876    14.9
+
+=== tmpl-fe-command  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   271.0    527307  $0.0226    80.2
+
+=== tmpl-fe-command  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   177.0    166919  $0.1550    30.9
+
+=== tmpl-fe-datepicker  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   262.0    342756  $0.0181    64.1
+
+=== tmpl-fe-datepicker  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    50.5    107917  $0.0990    18.8
+
+=== tmpl-fe-dropzone  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   191.5    243328  $0.0113    36.5
+
+=== tmpl-fe-dropzone  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   120.5     99767  $0.0964    18.6
+
+=== tmpl-fe-rating  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   104.0    120332  $0.0078    24.6
+
+=== tmpl-fe-rating  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0    70.5     98298  $0.0835    13.0
+
+=== tmpl-fe-wizard  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   152.0    244260  $0.0129    42.6
+
+=== tmpl-fe-wizard  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  bunnyhug-v8          1.0      1.0   111.5    109096  $0.1035    19.5
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261123-023329/results.json + summary.json (152 cells)

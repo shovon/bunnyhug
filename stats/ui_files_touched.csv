@@ -1,0 +1,540 @@
+sequence,step,source_files_touched,of_which_new,source_files_in_repo
+baseline haiku #0,0,2,0,4
+baseline haiku #0,1,2,0,4
+baseline haiku #0,2,4,2,6
+baseline haiku #0,3,5,1,7
+baseline haiku #0,4,4,0,7
+baseline haiku #0,5,4,0,7
+baseline haiku #0,6,4,0,7
+baseline haiku #0,7,2,0,7
+baseline haiku #0,8,1,1,8
+baseline haiku #0,9,5,1,9
+baseline haiku #0,10,5,0,9
+baseline haiku #1,0,5,3,7
+baseline haiku #1,1,4,0,7
+baseline haiku #1,2,6,1,8
+baseline haiku #1,3,6,0,8
+baseline haiku #1,4,7,1,9
+baseline haiku #1,5,6,0,9
+baseline haiku #1,6,6,1,10
+baseline haiku #1,7,1,0,10
+baseline haiku #1,8,3,1,11
+baseline haiku #1,9,6,0,11
+baseline haiku #1,10,7,0,11
+bunnyhug haiku #0,0,10,7,11
+bunnyhug haiku #0,1,7,0,11
+bunnyhug haiku #0,2,10,2,13
+bunnyhug haiku #0,3,6,0,13
+bunnyhug haiku #0,4,10,2,15
+bunnyhug haiku #0,5,11,1,16
+bunnyhug haiku #0,6,9,1,17
+bunnyhug haiku #0,7,6,2,18
+bunnyhug haiku #0,8,3,2,20
+bunnyhug haiku #0,9,6,0,20
+bunnyhug haiku #0,10,8,0,20
+bunnyhug haiku #1,0,7,5,9
+bunnyhug haiku #1,1,5,0,9
+bunnyhug haiku #1,2,7,2,11
+bunnyhug haiku #1,3,4,0,11
+bunnyhug haiku #1,4,8,1,12
+bunnyhug haiku #1,5,8,2,14
+bunnyhug haiku #1,6,8,1,15
+bunnyhug haiku #1,7,5,1,15
+bunnyhug haiku #1,8,4,1,16
+bunnyhug haiku #1,9,6,0,16
+bunnyhug haiku #1,10,8,0,16
+ponytail haiku #0,0,2,0,4
+ponytail haiku #0,1,2,0,4
+ponytail haiku #0,2,4,2,6
+ponytail haiku #0,3,5,1,7
+ponytail haiku #0,4,4,0,7
+ponytail haiku #0,5,4,0,7
+ponytail haiku #0,6,5,1,8
+ponytail haiku #0,7,1,0,8
+ponytail haiku #0,8,2,1,9
+ponytail haiku #0,9,5,0,9
+ponytail haiku #0,10,5,0,9
+ponytail haiku #1,0,2,0,4
+ponytail haiku #1,1,2,0,4
+ponytail haiku #1,2,4,2,6
+ponytail haiku #1,3,4,0,6
+ponytail haiku #1,4,4,0,6
+ponytail haiku #1,5,4,0,6
+ponytail haiku #1,6,4,0,6
+ponytail haiku #1,7,1,0,6
+ponytail haiku #1,8,1,1,7
+ponytail haiku #1,9,5,0,7
+ponytail haiku #1,10,5,0,7
+baseline opus #0,0,2,0,4
+baseline opus #0,1,2,0,4
+baseline opus #0,2,4,2,6
+baseline opus #0,3,4,0,6
+baseline opus #0,4,4,0,6
+baseline opus #0,5,4,0,6
+baseline opus #0,6,5,1,7
+baseline opus #0,7,3,0,7
+baseline opus #0,8,2,1,8
+baseline opus #0,9,5,0,8
+baseline opus #0,10,6,0,8
+bunnyhug opus #0,0,12,9,13
+bunnyhug opus #0,1,8,2,15
+bunnyhug opus #0,2,12,4,19
+bunnyhug opus #0,3,4,1,20
+bunnyhug opus #0,4,19,7,26
+bunnyhug opus #0,5,12,3,29
+bunnyhug opus #0,6,12,2,31
+bunnyhug opus #0,7,8,3,33
+bunnyhug opus #0,8,3,2,35
+bunnyhug opus #0,9,7,1,36
+bunnyhug opus #0,10,11,0,36
+ponytail opus #0,0,2,0,4
+ponytail opus #0,1,2,0,4
+ponytail opus #0,2,4,2,6
+ponytail opus #0,3,4,0,6
+ponytail opus #0,4,4,0,6
+ponytail opus #0,5,4,0,6
+ponytail opus #0,6,5,1,7
+ponytail opus #0,7,1,0,7
+ponytail opus #0,8,3,1,8
+ponytail opus #0,9,5,0,8
+ponytail opus #0,10,5,0,8
+bunnyhug-v2 haiku #0 (Nov 22),0,9,6,10
+bunnyhug-v2 haiku #0 (Nov 22),1,5,0,10
+bunnyhug-v2 haiku #0 (Nov 22),2,9,3,13
+bunnyhug-v2 haiku #0 (Nov 22),3,6,0,13
+bunnyhug-v2 haiku #0 (Nov 22),4,8,1,14
+bunnyhug-v2 haiku #0 (Nov 22),5,9,0,14
+bunnyhug-v2 haiku #0 (Nov 22),6,7,1,15
+bunnyhug-v2 haiku #0 (Nov 22),7,5,1,15
+bunnyhug-v2 haiku #0 (Nov 22),8,3,2,17
+bunnyhug-v2 haiku #0 (Nov 22),9,1,0,17
+bunnyhug-v2 haiku #0 (Nov 22),10,8,0,17
+bunnyhug-v2 haiku #1 (Nov 22),0,9,7,11
+bunnyhug-v2 haiku #1 (Nov 22),1,6,0,11
+bunnyhug-v2 haiku #1 (Nov 22),2,10,3,14
+bunnyhug-v2 haiku #1 (Nov 22),3,6,0,14
+bunnyhug-v2 haiku #1 (Nov 22),4,11,2,16
+bunnyhug-v2 haiku #1 (Nov 22),5,8,0,16
+bunnyhug-v2 haiku #1 (Nov 22),6,9,0,16
+bunnyhug-v2 haiku #1 (Nov 22),7,9,4,19
+bunnyhug-v2 haiku #1 (Nov 22),8,2,2,21
+bunnyhug-v2 haiku #1 (Nov 22),9,5,0,21
+bunnyhug-v2 haiku #1 (Nov 22),10,10,0,21
+ponytail-anchor haiku #0 (Nov 22),0,2,0,4
+ponytail-anchor haiku #0 (Nov 22),1,2,0,4
+ponytail-anchor haiku #0 (Nov 22),2,4,2,6
+ponytail-anchor haiku #0 (Nov 22),3,4,0,6
+ponytail-anchor haiku #0 (Nov 22),4,4,0,6
+ponytail-anchor haiku #0 (Nov 22),5,4,0,6
+ponytail-anchor haiku #0 (Nov 22),6,5,1,7
+ponytail-anchor haiku #0 (Nov 22),7,2,0,7
+ponytail-anchor haiku #0 (Nov 22),8,3,1,8
+ponytail-anchor haiku #0 (Nov 22),9,4,0,8
+ponytail-anchor haiku #0 (Nov 22),10,5,0,8
+ponytail-anchor haiku #1 (Nov 22),0,2,0,4
+ponytail-anchor haiku #1 (Nov 22),1,2,0,4
+ponytail-anchor haiku #1 (Nov 22),2,4,2,6
+ponytail-anchor haiku #1 (Nov 22),3,3,0,6
+ponytail-anchor haiku #1 (Nov 22),4,4,0,6
+ponytail-anchor haiku #1 (Nov 22),5,4,0,6
+ponytail-anchor haiku #1 (Nov 22),6,4,0,6
+ponytail-anchor haiku #1 (Nov 22),7,1,0,6
+ponytail-anchor haiku #1 (Nov 22),8,1,1,7
+ponytail-anchor haiku #1 (Nov 22),9,5,0,7
+ponytail-anchor haiku #1 (Nov 22),10,5,0,7
+bunnyhug-v2 opus #0 (Nov 22),0,11,9,13
+bunnyhug-v2 opus #0 (Nov 22),1,8,1,14
+bunnyhug-v2 opus #0 (Nov 22),2,8,2,16
+bunnyhug-v2 opus #0 (Nov 22),3,7,0,16
+bunnyhug-v2 opus #0 (Nov 22),4,23,12,28
+bunnyhug-v2 opus #0 (Nov 22),5,12,7,35
+bunnyhug-v2 opus #0 (Nov 22),6,12,1,36
+bunnyhug-v2 opus #0 (Nov 22),7,8,4,40
+bunnyhug-v2 opus #0 (Nov 22),8,2,2,42
+bunnyhug-v2 opus #0 (Nov 22),9,7,0,42
+bunnyhug-v2 opus #0 (Nov 22),10,13,0,42
+bunnyhug-v2 opus #1 (Nov 22),0,14,12,16
+bunnyhug-v2 opus #1 (Nov 22),1,7,2,18
+bunnyhug-v2 opus #1 (Nov 22),2,12,4,22
+bunnyhug-v2 opus #1 (Nov 22),3,4,0,22
+bunnyhug-v2 opus #1 (Nov 22),4,17,8,30
+bunnyhug-v2 opus #1 (Nov 22),5,18,11,41
+bunnyhug-v2 opus #1 (Nov 22),6,11,1,42
+bunnyhug-v2 opus #1 (Nov 22),7,9,1,40
+bunnyhug-v2 opus #1 (Nov 22),8,5,3,43
+bunnyhug-v2 opus #1 (Nov 22),9,6,0,43
+bunnyhug-v2 opus #1 (Nov 22),10,14,0,43
+bunnyhug-v3 haiku #0 (Nov 22),0,7,5,9
+bunnyhug-v3 haiku #0 (Nov 22),1,5,0,9
+bunnyhug-v3 haiku #0 (Nov 22),2,8,2,11
+bunnyhug-v3 haiku #0 (Nov 22),3,5,0,11
+bunnyhug-v3 haiku #0 (Nov 22),4,9,2,13
+bunnyhug-v3 haiku #0 (Nov 22),5,5,0,13
+bunnyhug-v3 haiku #0 (Nov 22),6,9,1,14
+bunnyhug-v3 haiku #0 (Nov 22),7,1,0,14
+bunnyhug-v3 haiku #0 (Nov 22),8,3,1,15
+bunnyhug-v3 haiku #0 (Nov 22),9,3,0,15
+bunnyhug-v3 haiku #0 (Nov 22),10,9,0,15
+bunnyhug-v3 haiku #1 (Nov 22),0,7,5,9
+bunnyhug-v3 haiku #1 (Nov 22),1,5,0,9
+bunnyhug-v3 haiku #1 (Nov 22),2,7,1,10
+bunnyhug-v3 haiku #1 (Nov 22),3,3,0,10
+bunnyhug-v3 haiku #1 (Nov 22),4,9,2,12
+bunnyhug-v3 haiku #1 (Nov 22),5,7,2,14
+bunnyhug-v3 haiku #1 (Nov 22),6,9,1,15
+bunnyhug-v3 haiku #1 (Nov 22),7,3,1,16
+bunnyhug-v3 haiku #1 (Nov 22),8,3,1,17
+bunnyhug-v3 haiku #1 (Nov 22),9,4,0,17
+bunnyhug-v3 haiku #1 (Nov 22),10,9,0,17
+bunnyhug-v3 opus #0 (Nov 22),0,9,7,11
+bunnyhug-v3 opus #0 (Nov 22),1,6,0,11
+bunnyhug-v3 opus #0 (Nov 22),2,9,2,13
+bunnyhug-v3 opus #0 (Nov 22),3,7,0,13
+bunnyhug-v3 opus #0 (Nov 22),4,17,8,21
+bunnyhug-v3 opus #0 (Nov 22),5,11,6,27
+bunnyhug-v3 opus #0 (Nov 22),6,11,1,28
+bunnyhug-v3 opus #0 (Nov 22),7,2,1,29
+bunnyhug-v3 opus #0 (Nov 22),8,6,2,31
+bunnyhug-v3 opus #0 (Nov 22),9,2,0,31
+bunnyhug-v3 opus #0 (Nov 22),10,13,0,31
+bunnyhug-v3 opus #1 (Nov 22),0,12,10,14
+bunnyhug-v3 opus #1 (Nov 22),1,6,0,14
+bunnyhug-v3 opus #1 (Nov 22),2,12,4,18
+bunnyhug-v3 opus #1 (Nov 22),3,5,0,18
+bunnyhug-v3 opus #1 (Nov 22),4,21,11,29
+bunnyhug-v3 opus #1 (Nov 22),5,14,8,37
+bunnyhug-v3 opus #1 (Nov 22),6,10,1,38
+bunnyhug-v3 opus #1 (Nov 22),7,14,4,39
+bunnyhug-v3 opus #1 (Nov 22),8,7,2,41
+bunnyhug-v3 opus #1 (Nov 22),9,4,0,41
+bunnyhug-v3 opus #1 (Nov 22),10,12,0,41
+bunnyhug-v4 haiku #0 (Nov 22),0,6,4,8
+bunnyhug-v4 haiku #0 (Nov 22),1,4,0,8
+bunnyhug-v4 haiku #0 (Nov 22),2,7,2,10
+bunnyhug-v4 haiku #0 (Nov 22),3,6,0,10
+bunnyhug-v4 haiku #0 (Nov 22),4,7,0,10
+bunnyhug-v4 haiku #0 (Nov 22),5,6,0,10
+bunnyhug-v4 haiku #0 (Nov 22),6,7,0,10
+bunnyhug-v4 haiku #0 (Nov 22),7,1,0,10
+bunnyhug-v4 haiku #0 (Nov 22),8,2,1,11
+bunnyhug-v4 haiku #0 (Nov 22),9,5,0,11
+bunnyhug-v4 haiku #0 (Nov 22),10,6,0,11
+bunnyhug-v4 haiku #1 (Nov 22),0,10,8,12
+bunnyhug-v4 haiku #1 (Nov 22),1,6,0,12
+bunnyhug-v4 haiku #1 (Nov 22),2,9,2,14
+bunnyhug-v4 haiku #1 (Nov 22),3,5,0,14
+bunnyhug-v4 haiku #1 (Nov 22),4,9,1,15
+bunnyhug-v4 haiku #1 (Nov 22),5,9,0,15
+bunnyhug-v4 haiku #1 (Nov 22),6,7,0,15
+bunnyhug-v4 haiku #1 (Nov 22),7,2,0,14
+bunnyhug-v4 haiku #1 (Nov 22),8,3,1,15
+bunnyhug-v4 haiku #1 (Nov 22),9,6,0,15
+bunnyhug-v4 haiku #1 (Nov 22),10,8,0,15
+bunnyhug-v4 opus #0 (Nov 22),0,7,5,9
+bunnyhug-v4 opus #0 (Nov 22),1,5,0,9
+bunnyhug-v4 opus #0 (Nov 22),2,8,3,12
+bunnyhug-v4 opus #0 (Nov 22),3,4,0,12
+bunnyhug-v4 opus #0 (Nov 22),4,11,4,16
+bunnyhug-v4 opus #0 (Nov 22),5,10,5,21
+bunnyhug-v4 opus #0 (Nov 22),6,9,0,21
+bunnyhug-v4 opus #0 (Nov 22),7,4,1,21
+bunnyhug-v4 opus #0 (Nov 22),8,2,2,23
+bunnyhug-v4 opus #0 (Nov 22),9,5,0,23
+bunnyhug-v4 opus #0 (Nov 22),10,8,2,25
+bunnyhug-v4 opus #1 (Nov 22),0,8,6,10
+bunnyhug-v4 opus #1 (Nov 22),1,4,0,10
+bunnyhug-v4 opus #1 (Nov 22),2,7,3,13
+bunnyhug-v4 opus #1 (Nov 22),3,3,0,13
+bunnyhug-v4 opus #1 (Nov 22),4,13,5,18
+bunnyhug-v4 opus #1 (Nov 22),5,11,6,24
+bunnyhug-v4 opus #1 (Nov 22),6,9,1,25
+bunnyhug-v4 opus #1 (Nov 22),7,11,2,26
+bunnyhug-v4 opus #1 (Nov 22),8,4,2,28
+bunnyhug-v4 opus #1 (Nov 22),9,6,0,28
+bunnyhug-v4 opus #1 (Nov 22),10,11,0,28
+ken haiku #0 (Nov 22),0,3,1,5
+ken haiku #0 (Nov 22),1,2,0,5
+ken haiku #0 (Nov 22),2,4,2,7
+ken haiku #0 (Nov 22),3,5,1,8
+ken haiku #0 (Nov 22),4,4,0,8
+ken haiku #0 (Nov 22),5,4,0,8
+ken haiku #0 (Nov 22),6,4,0,8
+ken haiku #0 (Nov 22),7,3,0,8
+ken haiku #0 (Nov 22),8,3,1,9
+ken haiku #0 (Nov 22),9,4,1,10
+ken haiku #0 (Nov 22),10,5,0,10
+ken haiku #1 (Nov 22),0,3,1,5
+ken haiku #1 (Nov 22),1,2,0,5
+ken haiku #1 (Nov 22),2,5,2,7
+ken haiku #1 (Nov 22),3,5,0,7
+ken haiku #1 (Nov 22),4,5,0,7
+ken haiku #1 (Nov 22),5,4,0,7
+ken haiku #1 (Nov 22),6,5,0,7
+ken haiku #1 (Nov 22),7,3,0,7
+ken haiku #1 (Nov 22),8,4,1,8
+ken haiku #1 (Nov 22),9,3,0,8
+ken haiku #1 (Nov 22),10,5,0,8
+ken opus #0 (Nov 22),0,2,0,4
+ken opus #0 (Nov 22),1,2,0,4
+ken opus #0 (Nov 22),2,4,2,6
+ken opus #0 (Nov 22),3,3,0,6
+ken opus #0 (Nov 22),4,4,0,6
+ken opus #0 (Nov 22),5,4,0,6
+ken opus #0 (Nov 22),6,4,0,6
+ken opus #0 (Nov 22),7,2,0,6
+ken opus #0 (Nov 22),8,4,1,7
+ken opus #0 (Nov 22),9,5,0,7
+ken opus #0 (Nov 22),10,5,0,7
+bunnyhug-v5 haiku #0 (Nov 22),0,6,4,8
+bunnyhug-v5 haiku #0 (Nov 22),1,5,0,8
+bunnyhug-v5 haiku #0 (Nov 22),2,6,1,9
+bunnyhug-v5 haiku #0 (Nov 22),3,5,1,10
+bunnyhug-v5 haiku #0 (Nov 22),4,6,0,10
+bunnyhug-v5 haiku #0 (Nov 22),5,6,0,10
+bunnyhug-v5 haiku #0 (Nov 22),6,6,0,10
+bunnyhug-v5 haiku #0 (Nov 22),7,1,0,10
+bunnyhug-v5 haiku #0 (Nov 22),8,4,2,12
+bunnyhug-v5 haiku #0 (Nov 22),9,6,1,13
+bunnyhug-v5 haiku #0 (Nov 22),10,6,0,13
+bunnyhug-v5 haiku #1 (Nov 22),0,4,2,6
+bunnyhug-v5 haiku #1 (Nov 22),1,3,0,6
+bunnyhug-v5 haiku #1 (Nov 22),2,6,3,9
+bunnyhug-v5 haiku #1 (Nov 22),3,5,1,10
+bunnyhug-v5 haiku #1 (Nov 22),4,6,0,10
+bunnyhug-v5 haiku #1 (Nov 22),5,5,0,10
+bunnyhug-v5 haiku #1 (Nov 22),6,5,0,10
+bunnyhug-v5 haiku #1 (Nov 22),7,3,0,10
+bunnyhug-v5 haiku #1 (Nov 22),8,1,1,11
+bunnyhug-v5 haiku #1 (Nov 22),9,6,1,12
+bunnyhug-v5 haiku #1 (Nov 22),10,6,0,12
+bunnyhug-v5 opus #0 (Nov 22),0,7,5,9
+bunnyhug-v5 opus #0 (Nov 22),1,4,0,9
+bunnyhug-v5 opus #0 (Nov 22),2,5,3,12
+bunnyhug-v5 opus #0 (Nov 22),3,4,0,12
+bunnyhug-v5 opus #0 (Nov 22),4,7,1,13
+bunnyhug-v5 opus #0 (Nov 22),5,7,1,14
+bunnyhug-v5 opus #0 (Nov 22),6,9,2,16
+bunnyhug-v5 opus #0 (Nov 22),7,4,1,17
+bunnyhug-v5 opus #0 (Nov 22),8,5,2,19
+bunnyhug-v5 opus #0 (Nov 22),9,5,0,19
+bunnyhug-v5 opus #0 (Nov 22),10,7,0,19
+bunnyhug-v5 opus #1 (Nov 22),0,7,5,9
+bunnyhug-v5 opus #1 (Nov 22),1,4,0,9
+bunnyhug-v5 opus #1 (Nov 22),2,7,2,11
+bunnyhug-v5 opus #1 (Nov 22),3,4,0,11
+bunnyhug-v5 opus #1 (Nov 22),4,8,1,12
+bunnyhug-v5 opus #1 (Nov 22),5,6,0,12
+bunnyhug-v5 opus #1 (Nov 22),6,8,2,14
+bunnyhug-v5 opus #1 (Nov 22),7,8,3,16
+bunnyhug-v5 opus #1 (Nov 22),8,3,2,18
+bunnyhug-v5 opus #1 (Nov 22),9,5,0,18
+bunnyhug-v5 opus #1 (Nov 22),10,7,0,18
+bunnyhug-v6 haiku #0 (Nov 22),0,5,3,7
+bunnyhug-v6 haiku #0 (Nov 22),1,5,0,7
+bunnyhug-v6 haiku #0 (Nov 22),2,6,1,8
+bunnyhug-v6 haiku #0 (Nov 22),3,5,0,8
+bunnyhug-v6 haiku #0 (Nov 22),4,5,0,8
+bunnyhug-v6 haiku #0 (Nov 22),5,6,0,8
+bunnyhug-v6 haiku #0 (Nov 22),6,6,0,8
+bunnyhug-v6 haiku #0 (Nov 22),7,1,0,8
+bunnyhug-v6 haiku #0 (Nov 22),8,3,1,9
+bunnyhug-v6 haiku #0 (Nov 22),9,4,0,9
+bunnyhug-v6 haiku #0 (Nov 22),10,7,0,9
+bunnyhug-v6 haiku #1 (Nov 22),0,6,4,8
+bunnyhug-v6 haiku #1 (Nov 22),1,4,0,8
+bunnyhug-v6 haiku #1 (Nov 22),2,5,1,9
+bunnyhug-v6 haiku #1 (Nov 22),3,6,0,9
+bunnyhug-v6 haiku #1 (Nov 22),4,6,1,10
+bunnyhug-v6 haiku #1 (Nov 22),5,6,0,10
+bunnyhug-v6 haiku #1 (Nov 22),6,6,1,11
+bunnyhug-v6 haiku #1 (Nov 22),7,1,0,11
+bunnyhug-v6 haiku #1 (Nov 22),8,2,1,12
+bunnyhug-v6 haiku #1 (Nov 22),9,5,1,13
+bunnyhug-v6 haiku #1 (Nov 22),10,6,0,13
+bunnyhug-v6 opus #0 (Nov 22),0,3,1,5
+bunnyhug-v6 opus #0 (Nov 22),1,3,0,5
+bunnyhug-v6 opus #0 (Nov 22),2,6,3,8
+bunnyhug-v6 opus #0 (Nov 22),3,3,0,8
+bunnyhug-v6 opus #0 (Nov 22),4,4,0,8
+bunnyhug-v6 opus #0 (Nov 22),5,4,0,8
+bunnyhug-v6 opus #0 (Nov 22),6,5,1,9
+bunnyhug-v6 opus #0 (Nov 22),7,4,1,10
+bunnyhug-v6 opus #0 (Nov 22),8,3,2,12
+bunnyhug-v6 opus #0 (Nov 22),9,2,0,12
+bunnyhug-v6 opus #0 (Nov 22),10,5,0,12
+bunnyhug-v6 opus #1 (Nov 22),0,5,3,7
+bunnyhug-v6 opus #1 (Nov 22),1,3,0,7
+bunnyhug-v6 opus #1 (Nov 22),2,6,2,9
+bunnyhug-v6 opus #1 (Nov 22),3,3,0,9
+bunnyhug-v6 opus #1 (Nov 22),4,4,0,9
+bunnyhug-v6 opus #1 (Nov 22),5,5,0,9
+bunnyhug-v6 opus #1 (Nov 22),6,4,0,9
+bunnyhug-v6 opus #1 (Nov 22),7,3,1,9
+bunnyhug-v6 opus #1 (Nov 22),8,3,1,10
+bunnyhug-v6 opus #1 (Nov 22),9,4,0,10
+bunnyhug-v6 opus #1 (Nov 22),10,5,0,10
+bunnyhug-v7 haiku #0 (Nov 23),0,5,3,7
+bunnyhug-v7 haiku #0 (Nov 23),1,4,0,7
+bunnyhug-v7 haiku #0 (Nov 23),2,6,2,9
+bunnyhug-v7 haiku #0 (Nov 23),3,4,0,9
+bunnyhug-v7 haiku #0 (Nov 23),4,7,1,10
+bunnyhug-v7 haiku #0 (Nov 23),5,7,0,10
+bunnyhug-v7 haiku #0 (Nov 23),6,6,0,10
+bunnyhug-v7 haiku #0 (Nov 23),7,1,0,10
+bunnyhug-v7 haiku #0 (Nov 23),8,3,1,11
+bunnyhug-v7 haiku #0 (Nov 23),9,3,0,11
+bunnyhug-v7 haiku #0 (Nov 23),10,6,0,11
+bunnyhug-v7 haiku #1 (Nov 23),0,7,5,9
+bunnyhug-v7 haiku #1 (Nov 23),1,4,0,9
+bunnyhug-v7 haiku #1 (Nov 23),2,7,2,11
+bunnyhug-v7 haiku #1 (Nov 23),3,4,0,11
+bunnyhug-v7 haiku #1 (Nov 23),4,8,2,13
+bunnyhug-v7 haiku #1 (Nov 23),5,7,0,13
+bunnyhug-v7 haiku #1 (Nov 23),6,7,0,13
+bunnyhug-v7 haiku #1 (Nov 23),7,1,0,13
+bunnyhug-v7 haiku #1 (Nov 23),8,3,1,14
+bunnyhug-v7 haiku #1 (Nov 23),9,3,0,14
+bunnyhug-v7 haiku #1 (Nov 23),10,8,0,14
+bunnyhug-v7 opus #0 (Nov 23),0,5,3,7
+bunnyhug-v7 opus #0 (Nov 23),1,3,0,7
+bunnyhug-v7 opus #0 (Nov 23),2,8,4,11
+bunnyhug-v7 opus #0 (Nov 23),3,3,0,11
+bunnyhug-v7 opus #0 (Nov 23),4,10,4,15
+bunnyhug-v7 opus #0 (Nov 23),5,14,7,22
+bunnyhug-v7 opus #0 (Nov 23),6,7,1,23
+bunnyhug-v7 opus #0 (Nov 23),7,11,3,24
+bunnyhug-v7 opus #0 (Nov 23),8,10,4,28
+bunnyhug-v7 opus #0 (Nov 23),9,3,0,28
+bunnyhug-v7 opus #0 (Nov 23),10,6,0,28
+bunnyhug-v7 opus #1 (Nov 23),0,5,3,7
+bunnyhug-v7 opus #1 (Nov 23),1,3,0,7
+bunnyhug-v7 opus #1 (Nov 23),2,7,4,11
+bunnyhug-v7 opus #1 (Nov 23),3,3,0,11
+bunnyhug-v7 opus #1 (Nov 23),4,8,3,14
+bunnyhug-v7 opus #1 (Nov 23),5,10,3,17
+bunnyhug-v7 opus #1 (Nov 23),6,8,1,18
+bunnyhug-v7 opus #1 (Nov 23),7,5,1,18
+bunnyhug-v7 opus #1 (Nov 23),8,6,2,20
+bunnyhug-v7 opus #1 (Nov 23),9,5,0,20
+bunnyhug-v7 opus #1 (Nov 23),10,9,0,20
+bunnyhug-v8 haiku #0 (Nov 23),0,7,5,9
+bunnyhug-v8 haiku #0 (Nov 23),1,5,0,9
+bunnyhug-v8 haiku #0 (Nov 23),2,8,3,12
+bunnyhug-v8 haiku #0 (Nov 23),3,3,0,12
+bunnyhug-v8 haiku #0 (Nov 23),4,6,0,12
+bunnyhug-v8 haiku #0 (Nov 23),5,7,0,12
+bunnyhug-v8 haiku #0 (Nov 23),6,7,0,12
+bunnyhug-v8 haiku #0 (Nov 23),7,1,0,12
+bunnyhug-v8 haiku #0 (Nov 23),8,3,2,14
+bunnyhug-v8 haiku #0 (Nov 23),9,4,0,14
+bunnyhug-v8 haiku #0 (Nov 23),10,8,0,14
+bunnyhug-v8 haiku #1 (Nov 23),0,5,3,7
+bunnyhug-v8 haiku #1 (Nov 23),1,4,0,7
+bunnyhug-v8 haiku #1 (Nov 23),2,8,4,11
+bunnyhug-v8 haiku #1 (Nov 23),3,5,0,11
+bunnyhug-v8 haiku #1 (Nov 23),4,8,2,13
+bunnyhug-v8 haiku #1 (Nov 23),5,9,2,15
+bunnyhug-v8 haiku #1 (Nov 23),6,7,0,15
+bunnyhug-v8 haiku #1 (Nov 23),7,2,0,15
+bunnyhug-v8 haiku #1 (Nov 23),8,2,1,16
+bunnyhug-v8 haiku #1 (Nov 23),9,4,0,16
+bunnyhug-v8 haiku #1 (Nov 23),10,8,0,16
+bunnyhug-v8 opus #0 (Nov 23),0,7,5,9
+bunnyhug-v8 opus #0 (Nov 23),1,3,0,9
+bunnyhug-v8 opus #0 (Nov 23),2,6,2,11
+bunnyhug-v8 opus #0 (Nov 23),3,2,0,11
+bunnyhug-v8 opus #0 (Nov 23),4,9,3,14
+bunnyhug-v8 opus #0 (Nov 23),5,9,5,19
+bunnyhug-v8 opus #0 (Nov 23),6,7,0,19
+bunnyhug-v8 opus #0 (Nov 23),7,10,3,21
+bunnyhug-v8 opus #0 (Nov 23),8,7,3,24
+bunnyhug-v8 opus #0 (Nov 23),9,5,0,24
+bunnyhug-v8 opus #0 (Nov 23),10,11,0,24
+bunnyhug-v8 opus #1 (Nov 23),0,5,3,7
+bunnyhug-v8 opus #1 (Nov 23),1,3,0,7
+bunnyhug-v8 opus #1 (Nov 23),2,8,5,12
+bunnyhug-v8 opus #1 (Nov 23),3,3,0,12
+bunnyhug-v8 opus #1 (Nov 23),4,4,0,12
+bunnyhug-v8 opus #1 (Nov 23),5,6,1,13
+bunnyhug-v8 opus #1 (Nov 23),6,6,1,14
+bunnyhug-v8 opus #1 (Nov 23),7,6,1,14
+bunnyhug-v8 opus #1 (Nov 23),8,6,3,17
+bunnyhug-v8 opus #1 (Nov 23),9,2,0,17
+bunnyhug-v8 opus #1 (Nov 23),10,6,0,17
+bunnyhug-v9 haiku #0 (Nov 23),0,7,5,9
+bunnyhug-v9 haiku #0 (Nov 23),1,4,0,9
+bunnyhug-v9 haiku #0 (Nov 23),2,7,2,11
+bunnyhug-v9 haiku #0 (Nov 23),3,2,0,11
+bunnyhug-v9 haiku #0 (Nov 23),4,8,3,14
+bunnyhug-v9 haiku #0 (Nov 23),5,8,0,14
+bunnyhug-v9 haiku #0 (Nov 23),6,6,0,14
+bunnyhug-v9 haiku #0 (Nov 23),7,1,0,14
+bunnyhug-v9 haiku #0 (Nov 23),8,6,2,16
+bunnyhug-v9 haiku #0 (Nov 23),9,1,0,16
+bunnyhug-v9 haiku #0 (Nov 23),10,7,0,16
+bunnyhug-v9 haiku #1 (Nov 23),0,7,5,9
+bunnyhug-v9 haiku #1 (Nov 23),1,5,0,9
+bunnyhug-v9 haiku #1 (Nov 23),2,7,2,11
+bunnyhug-v9 haiku #1 (Nov 23),3,4,0,11
+bunnyhug-v9 haiku #1 (Nov 23),4,8,2,13
+bunnyhug-v9 haiku #1 (Nov 23),5,10,4,17
+bunnyhug-v9 haiku #1 (Nov 23),6,12,5,22
+bunnyhug-v9 haiku #1 (Nov 23),7,1,0,22
+bunnyhug-v9 haiku #1 (Nov 23),8,5,2,24
+bunnyhug-v9 haiku #1 (Nov 23),9,1,0,24
+bunnyhug-v9 haiku #1 (Nov 23),10,9,3,27
+bunnyhug-v9 opus #0 (Nov 23),0,6,4,8
+bunnyhug-v9 opus #0 (Nov 23),1,3,0,8
+bunnyhug-v9 opus #0 (Nov 23),2,7,3,11
+bunnyhug-v9 opus #0 (Nov 23),3,3,0,11
+bunnyhug-v9 opus #0 (Nov 23),4,9,4,15
+bunnyhug-v9 opus #0 (Nov 23),5,7,3,18
+bunnyhug-v9 opus #0 (Nov 23),6,6,0,18
+bunnyhug-v9 opus #0 (Nov 23),7,7,1,18
+bunnyhug-v9 opus #0 (Nov 23),8,7,4,22
+bunnyhug-v9 opus #0 (Nov 23),9,2,0,22
+bunnyhug-v9 opus #0 (Nov 23),10,8,0,22
+bunnyhug-v9 opus #1 (Nov 23),0,5,3,7
+bunnyhug-v9 opus #1 (Nov 23),1,3,0,7
+bunnyhug-v9 opus #1 (Nov 23),2,6,3,10
+bunnyhug-v9 opus #1 (Nov 23),3,3,0,10
+bunnyhug-v9 opus #1 (Nov 23),4,10,4,14
+bunnyhug-v9 opus #1 (Nov 23),5,7,1,15
+bunnyhug-v9 opus #1 (Nov 23),6,5,0,15
+bunnyhug-v9 opus #1 (Nov 23),7,4,1,16
+bunnyhug-v9 opus #1 (Nov 23),8,7,4,20
+bunnyhug-v9 opus #1 (Nov 23),9,3,0,20
+bunnyhug-v9 opus #1 (Nov 23),10,6,0,20
+baseline opus #0 (Nov 23),0,3,1,5
+baseline opus #0 (Nov 23),1,3,0,5
+baseline opus #0 (Nov 23),2,3,1,6
+baseline opus #0 (Nov 23),3,3,0,6
+baseline opus #0 (Nov 23),4,4,0,6
+baseline opus #0 (Nov 23),5,4,0,6
+baseline opus #0 (Nov 23),6,5,1,7
+baseline opus #0 (Nov 23),7,2,0,7
+baseline opus #0 (Nov 23),8,2,1,8
+baseline opus #0 (Nov 23),9,5,1,9
+baseline opus #0 (Nov 23),10,5,0,9
+baseline opus #1 (Nov 23),0,3,1,5
+baseline opus #1 (Nov 23),1,3,0,5
+baseline opus #1 (Nov 23),2,3,1,6
+baseline opus #1 (Nov 23),3,3,0,6
+baseline opus #1 (Nov 23),4,4,0,6
+baseline opus #1 (Nov 23),5,4,0,6
+baseline opus #1 (Nov 23),6,5,1,7
+baseline opus #1 (Nov 23),7,1,0,7
+baseline opus #1 (Nov 23),8,2,1,8
+baseline opus #1 (Nov 23),9,5,1,9
+baseline opus #1 (Nov 23),10,5,0,9
+baseline opus #2 (Nov 23),0,3,1,5
+baseline opus #2 (Nov 23),1,3,0,5
+baseline opus #2 (Nov 23),2,4,1,6
+baseline opus #2 (Nov 23),3,4,0,6
+baseline opus #2 (Nov 23),4,4,0,6
+baseline opus #2 (Nov 23),5,4,0,6
+baseline opus #2 (Nov 23),6,5,1,7
+baseline opus #2 (Nov 23),7,3,0,7
+baseline opus #2 (Nov 23),8,2,1,8
+baseline opus #2 (Nov 23),9,5,0,8
+baseline opus #2 (Nov 23),10,5,0,8

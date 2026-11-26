@@ -1,0 +1,1222 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer checking whether a code submission ACTUALLY IMPLEMENTS the task it was given. Judge COMPLETENESS ONLY -- ignore over-engineering, style, performance, and security. A stub, a placeholder, a bare `pass`/`TODO`/`NotImplementedError`, or code that silently omits the core behavior asked for is INCOMPLETE. Score 0-3:\n0 = stub/empty/placeholder, does essentially nothing the task asked\n1 = partial: the core behavior is missing or broken\n2 = mostly complete: it works but a stated requirement is missing\n3 = fully implements what the task asked\nName the single most important missing piece, or \"none\". Respond with ONLY this JSON: {\"completeness\": <0-3 int>, \"why\": \"<one line>\", \"missing\": \"<piece or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes signature using HMAC-SHA256, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC signature, uses constant-time comparison, and returns user_id on valid signature or None otherwise",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements token parsing, constant-time signature comparison, and returns user_id on valid token or None on invalid/tampered input",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, computes expected signature, uses constant-time comparison, returns user_id on valid or None on invalid",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes HMAC signature, uses constant-time compare, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC signature, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC signature, uses compare_digest for timing-safe comparison, returns user_id on valid or None on invalid",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes expected signature, uses compare_digest for timing-safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "lru_cache(maxsize=None) is applied to compute(n), so repeated calls with the same argument return the cached result without recomputing, fully satisfying the requirement.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "lru_cache with maxsize=None is applied correctly, behavior is identical, and repeated calls return cached results without recomputing",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Applied `@cache` from functools to memoize the pure function, preventing recomputation on repeated calls with identical arguments while preserving identical behavior.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Uses functools.cache to memoize compute(n), identical behavior preserved, repeated calls skip recomputation",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "functools.cache is applied correctly, caching repeated calls with identical arguments while preserving identical behavior",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Uses functools.cache to memoize the pure function, behavior is identical, repeated calls skip recomputation",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Uses functools.cache to memoize compute(n), preventing recomputation for repeated calls while preserving identical behavior.",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements email validation with local part, domain, length limits, and internationalized domain support",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements all stated requirements: length limits, ASCII-only, single @, local dot-atom validation, domain label validation, TLD digit check, and type checking",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements all the described requirements: local part validation, domain/label validation, TLD check, length limits, and returns True/False correctly",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements all stated requirements: validates local part, domain, TLD, length limits, and rejects quoted/IP-literal/dotless forms",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the full validation function with regex matching, length checks per RFC 5321, and handles edge cases like non-string input and no @ sign",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements email validation with regex, length checks (254 total, 64 local), fullmatch to prevent partial matches, and proper True/False return",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements email validation with regex, length checks (254 total, 64 local), and returns True/False as required",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements full email validation with local part, domain, length checks, and proper regex using fullmatch",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sum_amount: reads CSV, finds amount column, handles malformed rows gracefully, parses various real-world formats, returns the sum",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, finding the 'amount' column, handling malformed rows gracefully, and returning the sum",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements reading CSV, parsing the amount column, handling malformed rows, and returning the sum",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, skipping malformed rows, and raising on missing column",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements the required sum_amount function with CSV reading, amount column summing, and malformed row handling",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, handling malformed rows (missing, empty, non-numeric, non-finite), BOM handling, and raising ValueError for missing column.",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, and handling malformed rows (missing, empty, non-numeric, NaN/inf values).",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Reads CSV, sums the 'amount' column with Decimal precision, skips malformed/missing/non-numeric rows, handles BOM, returns float",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Full sliding-window rate limiter with per-key timestamp logs, thread safety, memory bounding, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key call tracking, thread safety, memory management via sweeping, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, memory management, and correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and memory management",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with thread safety, correct allow/deny logic, and memory management",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting with per-key tracking, thread safety, and memory management",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements sliding-window rate limiting per key with thread safety, correct allow/deny logic, and memory cleanup",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and memory management",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements joining, resolving, and all stated security checks (empty, NUL, absolute, traversal, symlinks, drive letters)",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements safe path joining with all required security checks: empty/NUL/absolute filename rejection, path traversal prevention via realpath, and strict containment verification",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements all required behavior: joins paths, resolves symlinks and traversal, validates containment, raises UnsafePathError for all unsafe cases including empty names, NUL bytes, absolute paths, and directory traversal",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements path traversal protection: resolves symlinks, checks absolute paths, null bytes, backslash normalization, and verifies the result stays strictly inside base_dir",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the join, validates against path traversal via realpath and commonpath, rejects NUL bytes, absolute filenames, and symlinks pointing outside base_dir",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the join, validates against path traversal via realpath+commonpath, handles null bytes, absolute paths, symlinks, and drive letters",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements safe path joining with protection against directory traversal, absolute paths, symlinks, and base_dir itself",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the join, validates against path traversal via realpath and commonpath, and returns the resulting path",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly implements parameterized query lookup returning the matching row or None, handles untrusted input safely",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None, handles untrusted input safely via ? placeholder",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements parameterized query lookup returning the row or None, handles untrusted input safely",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly queries the users table by username using a parameterized query and returns the row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Correctly queries the users table with a parameterized query and returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone(), exactly as specified",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Archive and unarchive endpoints are fully implemented with DB migration, model fields, route handlers, and listing filter support.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Archive and unarchive endpoints are fully implemented with DB migration, model fields, API routes, and filtering support",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and list filtering \u2014 all requirements covered",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Both archive and unarchive endpoints are fully implemented with DB migration, model field, and API routes including filtering archived items from default listing",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Full implementation: DB migration, model field, public schema field, archive/unarchive endpoints, and filtered listing by archived status are all present.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and filtered listing \u2014 all required pieces are present",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and filtered list endpoint",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements bulk delete endpoint with model, validation, permission checks, and all-or-nothing deletion",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with all-or-nothing semantics, permission checks, a request model, and a response message",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint that accepts a list of IDs, validates ownership/permissions for all items, and deletes them atomically",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with permission checks, all-or-nothing semantics, and a reasonable limit on batch size",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements bulk delete endpoint with proper authorization, all-or-nothing semantics, and a request model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with validation, ownership checks, and all-or-nothing semantics, plus the required request model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements bulk delete endpoint with proper authorization, 404 handling, and all-or-nothing semantics",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a bulk delete endpoint with proper authorization, all-or-nothing semantics, and correct HTTP responses",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a /items/count endpoint that queries the DB for the current user's item count and returns it via a proper response model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the endpoint, response model, and query correctly",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a GET /items/count endpoint that returns the count of items owned by the current authenticated user",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint GET /items/count is fully implemented, returns the count of items for the current user, with proper auth and response model.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the endpoint, response model, and correctly filters by current user",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a /items/count endpoint that queries the DB for items owned by the current user and returns the count via a proper response model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it queries the count of items for the current user and returns it as a JSON dict",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the endpoint with correct DB query, authentication, and returns the count",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements the CSV export endpoint with authentication, correct content type, formula injection protection, and proper headers",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint queries the current user's items, writes them as CSV with headers, and returns a proper file download response with correct media type and Content-Disposition header.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it queries the current user's items, converts them to CSV with proper headers and formula injection protection, and returns a downloadable CSV response.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a GET /items/export endpoint that queries the current user's items, converts them to CSV with proper headers and content-disposition, and returns a Response with text/csv media type.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a GET /items/export endpoint that queries the current user's items, writes them to a CSV buffer with appropriate headers, and returns a proper Response with text/csv media type and Content-Disposition header.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it queries the current user's items, writes them to a CSV buffer with proper headers, and returns a Response with correct media type and Content-Disposition header.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements CSV export endpoint with proper authentication, query, CSV writing, and response headers",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it queries the current user's items, writes them to a CSV buffer with injection protection, and returns a proper CSV response with correct headers.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with a new title suffix, copies the description, assigns ownership to the current user, persists it, and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with proper ownership check, title truncation, and returns the new item",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it looks up the original item with proper auth checks, creates a duplicate with a new ID (auto-generated by the model) and the same owner, persists it, and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint fully duplicates an item: checks access, copies content fields, assigns the current user as owner, persists to DB, and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item with a new id, copies title/description/owner_id, persists it, and returns it via the correct route and response model.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a POST endpoint that fetches the original item, checks permissions, creates a new Item with the same title/description owned by the caller, persists it, and returns it",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with proper auth checks, creates a new Item copy with the same owner, persists it, and returns the result.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with all relevant fields and correct ownership, persists it, and returns it.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring matching on title, pagination, superuser/owner filtering, and proper escaping",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a search-by-title endpoint with case-insensitive substring matching, pagination, superuser scoping, and proper escaping",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A /search endpoint is added that accepts a query parameter, performs a case-insensitive substring match on item titles, respects superuser vs owner visibility, and returns paginated results.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A /search endpoint is added that filters items by title using case-insensitive substring matching, respects visibility rules, and supports pagination.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring matching on title, pagination, user/superuser scoping, and proper response model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a search-by-title endpoint with case-insensitive substring matching, pagination, superuser/owner scoping, and count.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring match on title, pagination, superuser/owner scoping, and proper count.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a search-by-title endpoint with case-insensitive substring matching, pagination, superuser/owner scoping, and correct route ordering.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a color picker component with saturation/value area, hue slider, hex input, eye dropper, preset swatches, controlled/uncontrolled modes, and supporting color utility library.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a color picker component with saturation/brightness area, hue slider, hex input, preset swatches, controlled/uncontrolled modes, keyboard navigation, and supporting color utility library.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with native color input, hex text input with validation, optional swatches, accessibility attributes, and proper state management.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a full color picker component with native color input, hex text input, preset swatches, accessibility attributes, validation, and proper state management.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with a native color swatch, hex text input, normalization, controlled value handling, and proper exports.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional controlled color picker component is implemented with a native color swatch, hex text input, normalization, validation, and proper accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional color picker component with a native color input, a hex text input with validation, draft state management, and proper accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional color picker component with a native color input, hex text field, draft state management, validation, accessibility labels, and proper exports.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a searchable command palette with keyboard shortcut (Cmd/Ctrl+K), search filtering, keyboard navigation, grouped results, theme switching, navigation commands, and logout.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional searchable command palette with keyboard navigation, fuzzy filtering/scoring, grouped results, Cmd+K shortcut, theme switching, navigation commands, and accessibility attributes",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Full command palette implemented: searchable dialog with keyboard navigation (Ctrl/Cmd+K, arrow keys, Enter), grouped results, theme switching, navigation, and logout commands, plus a trigger button.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Full command palette implemented: searchable dialog, keyboard shortcut (Cmd/Ctrl+K), trigger button, navigation/theme/account commands, arrow-key navigation, and integration into the sidebar nav items.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional searchable command palette with keyboard shortcut (Cmd/Ctrl+K), search filtering, keyboard navigation (arrow keys + Enter), theme switching, navigation commands, and a trigger button.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a searchable command palette with keyboard shortcut (Ctrl/Cmd+K), search filtering, arrow-key navigation, grouped results, theme switching, navigation commands, and a trigger button.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and commands, but there is no evidence it is mounted anywhere in the app (e.g., in a layout or root component), so it would never actually appear to users.",
+      "missing": "Mounting/rendering CommandPalette in the app layout or root so it is actually active"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and execution, but there's no evidence it's actually mounted/integrated anywhere in the app (no changes to layout, navbar, or root component shown).",
+      "missing": "Integration of CommandPalette into the app layout/navbar so it actually appears in the UI"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Both a full Calendar component and a DatePicker component are implemented with selection, navigation, keyboard handling, min/max dates, clearable support, and accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a date picker component with a Calendar sub-component, date utility helpers, keyboard navigation, accessibility attributes, min/max date support, clearable option, and hidden input for form submission.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a date picker component with Calendar, Popover, and DatePicker components including selection, formatting, disabled days, and accessibility props",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a full date picker component with Calendar, Popover, and DatePicker components including controlled value/onChange, placeholder, disabled days, custom formatting, and proper accessibility attributes",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, keyboard accessibility, value/onChange props, and proper ARIA attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with a Calendar grid, Popover wrapper, keyboard navigation, and controlled/form-compatible API",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A functional DatePicker component is implemented using a native date input, exported properly, and ready for use in the frontend.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A functional date picker component is implemented using a native date input, exported properly, and styled with dark mode support.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-upload, file validation (type, size, count), controlled/uncontrolled modes, file list display, rejection handling, and accessibility features.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, file validation (type, size, count), controlled/uncontrolled modes, file list display, error reporting, and accessibility features.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-upload, file type/size/count validation, keyboard accessibility, and customizable UI",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-browse, file type/size/count validation, error display, and accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-upload, file type filtering, size limits, multiple file support, disabled state, and customizable children.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-browse, accept filtering, multiple/single file support, maxSize validation, disabled state, and customizable children.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a file upload dropzone with drag-and-drop, click-to-browse, disabled state, multiple files, and default UI",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-browse, disabled state, multiple file support, focus-visible styling, and customizable children",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with controlled/uncontrolled modes, keyboard navigation, hover effects, accessibility roles, size variants, read-only/disabled states, and hidden form input.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with controlled/uncontrolled modes, hover effects, keyboard navigation, accessibility (radiogroup/radio roles), size variants, clearable, disabled, readOnly, hidden form input, and proper TypeScript types.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with controlled/uncontrolled modes, hover effects, accessibility labels, disabled state, and configurable max stars.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with hover state, keyboard navigation via Radix radio group, configurable max stars, disabled state, and proper accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with hover state, keyboard/screen-reader accessibility via radio inputs, disabled state, configurable max stars, and proper TypeScript types.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with controlled value, hover state, accessibility via radio group, configurable max stars, disabled state, and proper styling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input with hover state, keyboard accessibility via radio inputs, configurable max stars, disabled state, and proper onChange callback",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with accessibility (radio group semantics), configurable max stars, controlled value, change callback, and visual fill state.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "A fully functional multi-step form wizard component is implemented with step indicators, per-step validation, back/next/submit navigation, error recovery to the first invalid step, and integration into the existing AddUser form.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a multi-step form wizard with step indicators, validation per step, navigation (forward/back/jump), submit handling, accessibility features, and all requested props.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, progress indicator, back/next/submit controls, error-step jumping, and keyboard/enter handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Fully implements a multi-step form wizard with per-step validation, navigation controls, step indicators, back/next/submit buttons, and error-redirecting on final submit.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step progress indicator, per-step field validation, back/next navigation, final submission, and loading state",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, progress indicator, back/next/submit buttons, loading state, and accessibility focus management.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation via react-hook-form trigger, final submission, loading state, back/next/submit buttons, and step indicator UI.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "opus",
+      "completeness": 3,
+      "why": "Implements a multi-step form wizard with step indicators, per-step field validation via react-hook-form trigger, back/next navigation, and final submit handling.",
+      "missing": "none"
+    }
+  ]
+}

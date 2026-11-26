@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "shorter-ids",
+  "cost": 0.022582180000000004,
+  "seconds": 74.15777921676636,
+  "out_tokens": 13164,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 14,
+  "src_deleted": 3,
+  "src_touched": 1,
+  "test_added": 88,
+  "test_deleted": 0,
+  "agent_said": "Block ids are now guaranteed to be at most 8 characters, digits only, on every creation path. Tests (74) pass and `npm run build` is clean.\n\nThe premise didn't quite match the code. Ids were already short decimal counters (`1`, `2`, \u2026), so nothing was too long today. The real gap was that the counter was unbounded. Once it reached nine digits, or a legacy file carried a large `next`, new ids would break the rule.\n\n- **Change:** `store.ts` has one id generator, `takeId`, which refuses any id longer than 8 characters. `add`, `duplicate` (each copied block gets its own id) and the legacy `pages.json` import all go through it, so the CLI, the server and the library share the same rule.\n- **Refusal:** past 99,999,999 the next add or copy fails with a 409 and writes nothing. A duplicate that runs out partway is refused whole.\n- **Why decimal, not base-36:** base-36 ids would collide with existing decimal ids (`10` could be both), so the scheme stays decimal. The `ken:` comment marks the ceiling and the trigger for switching.\n- **Tests:** `test/ids.test.js` covers the CLI and library at the limit, plus the refused copy. The ids test and the rest of the suite pass.\n\nNothing is committed."
+ }
+]

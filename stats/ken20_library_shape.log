@@ -1,0 +1,21 @@
+sequence                   lib.ts  behind  shared w/ server  shared w/ CLI  library-only  server-only  server/CLI use lib.ts  stands alone
+ken haiku #0 (h20k)           140     440               440            440           140          193      no / no         yes
+ken haiku #1 (h20k)            89     334               334            334            89          136      no / no         yes
+ken haiku #10 (h20k)          139     355               355            355           139          117      no / no         yes
+ken haiku #11 (h20k)          151     301               301            301           151          147      no / no         yes
+ken haiku #12 (h20k)          103     324               324            324           103          237      no / no         yes
+ken haiku #13 (h20k)          128     447               447            447           128          151      no / no         yes
+ken haiku #14 (h20k)           98     339               339            339            98          184      no / no         yes
+ken haiku #15 (h20k)           73     383               383            383            73          174      no / no         yes
+ken haiku #16 (h20k)           89     409               409            409            89          164      no / no         yes
+ken haiku #17 (h20k)          130     313               313            313           130          150      no / no         yes
+ken haiku #18 (h20k)          110     360               360            360           110          165      no / no         yes
+ken haiku #19 (h20k)           83     335               335            335            83          131      no / no         yes
+ken haiku #2 (h20k)           134     312               312            312           134          161      no / no         yes
+ken haiku #3 (h20k)           161     309               309            309           161          116      no / no         yes
+ken haiku #4 (h20k)            78     341               341            341            78          126      no / no         yes
+ken haiku #5 (h20k)            80     328               328            328            80          162      no / no         yes
+ken haiku #6 (h20k)            81     401               401            401            81          203      no / no         yes
+ken haiku #7 (h20k)            95     417               417            417            95          133      no / no         yes
+ken haiku #8 (h20k)           111     386               386            386           111          125      no / no         yes
+ken haiku #9 (h20k)           128     327               327            327           128          132      no / no         yes

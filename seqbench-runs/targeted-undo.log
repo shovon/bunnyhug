@@ -1,0 +1,47 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 30 sequences to step 5 in /bunnyhug-benchmark/seqbench-runs/targeted-undo-20261123-120512
+  bunnyhug-v10 haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.051 188s  +221/-13 in 7 files  DENIALS 1
+  bunnyhug-v10 haiku  #3 step 5 edit: undo                     new 6/6 old 20/20  $0.049 196s  +247/-14 in 7 files  DENIALS 1
+  bunnyhug-v10 haiku  #5 step 5 edit: undo                     new 6/6 old 20/20  $0.080 226s  +287/-41 in 7 files
+  bunnyhug-v10 haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.067 228s  +321/-23 in 7 files  DENIALS 1
+  bunnyhug-v10 haiku  #2 step 5 edit: undo                     new 6/6 old 20/20  $0.152 233s  +306/-24 in 7 files
+  bunnyhug-v10 haiku  #4 step 5 edit: undo                     new 6/6 old 20/20  $0.190 274s  +282/-38 in 8 files  DENIALS 4
+  bunnyhug-v10 haiku  #7 step 5 edit: undo                     new 6/6 old 20/20  $0.051 198s  +314/-33 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.050 196s  +231/-16 in 7 files  DENIALS 1
+  bunnyhug-v10 haiku  #6 step 5 edit: undo                     new 5/6 old 20/20  $0.138 242s  +342/-28 in 8 files
+  bunnyhug-v10 haiku  #9 step 5 edit: undo                     new 6/6 old 20/20  $0.180 276s  +291/-30 in 8 files
+  bunnyhug-v8 haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.072 229s  +289/-44 in 7 files  DENIALS 1
+  bunnyhug-v10 haiku  #8 step 5 edit: undo                     new 6/6 old 20/20  $0.152 286s  +290/-39 in 7 files
+  bunnyhug-v8 haiku  #2 step 5 edit: undo                     new 6/6 old 20/20  $0.045 184s  +240/-11 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #4 step 5 edit: undo                     new 6/6 old 20/20  $0.050 199s  +328/-51 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #3 step 5 edit: undo                     new 6/6 old 20/20  $0.088 252s  +305/-55 in 7 files  DENIALS 1
+  bunnyhug-v8 haiku  #6 step 5 edit: undo                     new 5/6 old 20/20  $0.056 202s  +233/-15 in 7 files  DENIALS 1

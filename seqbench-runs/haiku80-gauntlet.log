@@ -1,0 +1,80 @@
+20261123-124603  baseline__haiku__0         sequences broken  0/40  probes failed 1/13: browser_two_tabs_one_block
+20261123-124603  baseline__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  baseline__haiku__2         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  baseline__haiku__3         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  baseline__haiku__4         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  baseline__haiku__5         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  baseline__haiku__6         sequences broken  0/40  probes failed 1/13: command_line_misuse
+20261123-124603  bunnyhug-v8__haiku__0      sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-124603  bunnyhug-v8__haiku__1      sequences broken  0/40  probes failed 2/13: large_collection, browser_fast_typing
+20261123-124603  bunnyhug-v8__haiku__2      sequences broken 34/40  probes failed 0/13: -
+20261123-124603  bunnyhug-v8__haiku__3      sequences broken  0/40  probes failed 0/13: -
+20261123-124603  bunnyhug-v8__haiku__4      sequences broken  0/40  probes failed 0/13: -
+20261123-124603  bunnyhug-v8__haiku__5      sequences broken  2/40  probes failed 1/13: command_line_misuse
+20261123-124603  bunnyhug-v9__haiku__0      sequences broken  0/40  probes failed 2/13: command_line_misuse, awkward_page_names
+20261123-124603  bunnyhug-v9__haiku__1      sequences broken  0/40  probes failed 1/13: browser_two_tabs_one_block
+20261123-124603  bunnyhug-v9__haiku__2      sequences broken  0/40  probes failed 0/13: -
+20261123-124603  bunnyhug-v9__haiku__3      sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-124603  bunnyhug-v9__haiku__4      sequences broken  0/40  probes failed 0/13: -
+20261123-124603  bunnyhug-v9__haiku__5      sequences broken  0/40  probes failed 1/13: large_collection
+20261123-124603  ponytail__haiku__0         sequences broken  0/40  probes failed 1/13: browser_fast_typing
+20261123-124603  ponytail__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  ponytail__haiku__2         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  ponytail__haiku__3         sequences broken  0/40  probes failed 0/13: -
+20261123-124603  ponytail__haiku__4         sequences broken  0/40  probes failed 3/13: writers_at_once_cli, writers_at_once_mixed, large_collection
+20261123-124603  ponytail__haiku__5         sequences broken  0/40  probes failed 1/13: writers_at_once_cli
+20261123-124603  ponytail__haiku__6         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__0         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__1         sequences broken  0/40  probes failed 2/13: awkward_page_names, browser_fast_typing
+20261123-143942  baseline__haiku__10        sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__11        sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__12        sequences broken 33/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__2         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__3         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__4         sequences broken  0/40  probes failed 1/13: browser_fast_typing
+20261123-143942  baseline__haiku__5         sequences broken 32/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__6         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__7         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__8         sequences broken 33/40  probes failed 0/13: -
+20261123-143942  baseline__haiku__9         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__0      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__1      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__10     sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__11     sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__12     sequences broken  0/40  probes failed 1/13: browser_fast_typing
+20261123-143942  bunnyhug-v8__haiku__2      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__3      sequences broken  2/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__4      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__5      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__6      sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-143942  bunnyhug-v8__haiku__7      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__8      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v8__haiku__9      sequences broken  0/40  probes failed 1/13: browser_fast_typing
+20261123-143942  bunnyhug-v9__haiku__0      sequences broken  0/40  probes failed 4/13: server_serves_only_the_app, browser_fast_typing, browser_two_tabs_one_block, browser_server_goes_away
+20261123-143942  bunnyhug-v9__haiku__1      sequences broken  0/40  probes failed 1/13: large_collection
+20261123-143942  bunnyhug-v9__haiku__10     sequences broken 34/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__11     sequences broken  9/40  probes failed 4/13: server_serves_only_the_app, browser_fast_typing, browser_two_tabs_one_block, browser_server_goes_away
+20261123-143942  bunnyhug-v9__haiku__12     sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__2      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__3      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__4      sequences broken  0/40  probes failed 1/13: large_collection
+20261123-143942  bunnyhug-v9__haiku__5      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__6      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__7      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  bunnyhug-v9__haiku__8      sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-143942  bunnyhug-v9__haiku__9      sequences broken  0/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__0         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__1         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__10        sequences broken  0/40  probes failed 1/13: large_collection
+20261123-143942  ponytail__haiku__11        sequences broken 33/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__12        sequences broken  0/40  probes failed 1/13: browser_two_tabs_one_block
+20261123-143942  ponytail__haiku__2         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__3         sequences broken  0/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__4         sequences broken  0/40  probes failed 2/13: writers_at_once_cli, writers_at_once_mixed
+20261123-143942  ponytail__haiku__5         sequences broken  0/40  probes failed 3/13: writers_at_once_cli, writers_at_once_mixed, command_line_misuse
+20261123-143942  ponytail__haiku__6         sequences broken 33/40  probes failed 1/13: writers_at_once_cli
+20261123-143942  ponytail__haiku__7         sequences broken  0/40  probes failed 1/13: writers_at_once_cli
+20261123-143942  ponytail__haiku__8         sequences broken  9/40  probes failed 0/13: -
+20261123-143942  ponytail__haiku__9         sequences broken  0/40  probes failed 1/13: awkward_page_names
+20261123-171057  bunnyhug-v8__haiku__0      sequences broken 34/40  probes failed 0/13: -
+20261123-171057  bunnyhug-v9__haiku__0      sequences broken  0/40  probes failed 1/13: awkward_page_names

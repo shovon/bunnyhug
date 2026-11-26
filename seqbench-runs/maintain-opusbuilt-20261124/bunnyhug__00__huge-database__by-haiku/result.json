@@ -1,0 +1,28 @@
+{
+ "id": "ui-20261123-005527/bunnyhug-v8__opus__0",
+ "built_by": "bunnyhug",
+ "n": 0,
+ "ticket": "huge-database",
+ "maintainer": "haiku",
+ "cost": 0.12105091999999999,
+ "seconds": 384.80005621910095,
+ "out_tokens": 51089,
+ "denials": 3,
+ "session_error": false,
+ "turns": 52,
+ "tokens_read": 3940614,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  49,
+  49
+ ],
+ "detail": [],
+ "src_added": 72,
+ "src_deleted": 9,
+ "src_touched": 1,
+ "test_added": 77,
+ "test_deleted": 0
+}

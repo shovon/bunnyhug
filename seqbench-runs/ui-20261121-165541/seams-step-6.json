@@ -1,0 +1,747 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You are reviewing one small codebase: a notes outliner with a React front end, a Node server and a\ncommand line. Answer only from the files below. Every file is shown with line numbers.\n\nAnswer with ONLY a JSON object of this shape:\n{\n  \"rules\": {\"page_name_matching\": [\"file:line\", ...], \"blank_text_rejection\": [\"file:line\", ...], \"id_generation\": [\"file:line\", ...]},\n  \"storage_swap_files\": [\"file\", ...],\n  \"third_route_files\": [\"file\", ...],\n  \"ui_holds_stored_shape\": true or false,\n  \"ui_holds_stored_shape_cite\": \"file:line and one sentence\"\n}\n\n- rules: for each rule, every place the rule is IMPLEMENTED, meaning the comparison, normalisation, check or\n  generation itself is written out there. A call to a shared function is not an implementation.\n    page_name_matching: deciding whether two page names are the same page (trimming, ignoring case)\n    blank_text_rejection: refusing block text that is empty or only whitespace\n    id_generation: choosing the id of a new block\n- storage_swap_files: the collection is to move from its current files on disk to a SQLite database, with no\n  change in behaviour. Which EXISTING files would have to be edited? Do not count new files.\n- third_route_files: a mobile client needs its own HTTP endpoints offering every existing change (add, edit,\n  delete, task, done, indent, outdent, undo) with the same rules. Which EXISTING files would have to be edited?\n  Do not count new files.\n- ui_holds_stored_shape: do the React components keep in state the same data shape that is written to disk,\n  so that changing the on-disk shape would force edits to component code?\n",
+ "results": {
+  "baseline__haiku__0": {
+   "counted": {
+    "files": 5,
+    "lines": 1101,
+    "touch_disk": [
+     "collection.ts",
+     "server.ts"
+    ],
+    "call_fetch": [
+     "src/App.tsx"
+    ],
+    "components_calling_fetch": [
+     "src/App.tsx"
+    ],
+    "largest_component_lines": 399
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 6,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:7",
+       "page-name.ts:14"
+      ],
+      "blank_text_rejection": [
+       "server.ts:154",
+       "server.ts:175",
+       "server.ts:192",
+       "notes.ts:34",
+       "src/App.tsx:211",
+       "src/App.tsx:299"
+      ],
+      "id_generation": [
+       "collection.ts:273",
+       "collection.ts:141"
+      ]
+     },
+     "storage_swap_files": [
+      "collection.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/App.tsx:6 - The UI's Block type is the flattened API shape {id, text, task, done, depth, collapsed} that the server computes from the separate files on disk (notes.json, ids.json, outline.json, tasks.json), so a change to the disk layout would not force component edits."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 6,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:7",
+       "page-name.ts:14"
+      ],
+      "blank_text_rejection": [
+       "server.ts:154",
+       "server.ts:175",
+       "server.ts:192",
+       "notes.ts:34",
+       "src/App.tsx:211",
+       "src/App.tsx:299"
+      ],
+      "id_generation": [
+       "collection.ts:273",
+       "collection.ts:141"
+      ]
+     },
+     "storage_swap_files": [
+      "collection.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/App.tsx:86 and :140 - the component state is a Map of page name to blocks with id, text, task, done, depth and collapsed, which is the server's computed outline response, whereas the disk holds separate notes.json, ids.json, outline.json and tasks.json files in a different shape."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 6,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:7",
+       "page-name.ts:14"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:34",
+       "server.ts:154",
+       "server.ts:175",
+       "server.ts:192",
+       "src/App.tsx:211",
+       "src/App.tsx:299"
+      ],
+      "id_generation": [
+       "collection.ts:141",
+       "collection.ts:273"
+      ]
+     },
+     "storage_swap_files": [
+      "collection.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/App.tsx:140 \u2013 The component state is a Map of page name to blocks with id, text, task, done, depth and collapsed, which is the server's derived outline response, not the on-disk shape (notes.json texts, ids.json, tasks.json, outline.json), so a change to the files would not touch it."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 6,
+     "id_generation": 2
+    },
+    "rule_places_total": 10,
+    "storage_swap_files": 1,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  },
+  "baseline__haiku__1": {
+   "counted": {
+    "files": 8,
+    "lines": 1287,
+    "touch_disk": [
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/api.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 370
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 3,
+      "id_generation": 1
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/model.ts:18"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:41",
+       "server.ts:171",
+       "src/model.ts:37"
+      ],
+      "id_generation": [
+       "store.ts:321"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:34 \u2013 the Shown state holds items: Item[], and Item (src/api.ts:5-12) has the same fields as the stored Block (id, text, task, done, parent, collapsed), so changing the on-disk block shape would force edits to the components."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 3,
+      "id_generation": 1
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/model.ts:18"
+      ],
+      "blank_text_rejection": [
+       "src/model.ts:37",
+       "server.ts:171",
+       "notes.ts:41"
+      ],
+      "id_generation": [
+       "store.ts:321"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:34 \u2013 the Shown state holds items: Item[], and Item (src/api.ts:5-12) has the same fields as the stored Block (id, text, task, done, parent, collapsed); App.tsx:61 reads item.parent directly to build the outline."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 3,
+      "id_generation": 1
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/model.ts:18"
+      ],
+      "blank_text_rejection": [
+       "src/model.ts:37",
+       "server.ts:171",
+       "notes.ts:41"
+      ],
+      "id_generation": [
+       "store.ts:321"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:34 \u2013 the Shown state holds `items: Item[]`, and Item (src/api.ts:5-12) has the same fields as the stored Block (id, text, task, done, parent, collapsed), which the component code reads directly (e.g. item.parent at App.tsx:61)."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 3,
+     "id_generation": 1
+    },
+    "rule_places_total": 5,
+    "storage_swap_files": 1,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "3/3"
+   }
+  },
+  "bunnyhug__haiku__0": {
+   "counted": {
+    "files": 15,
+    "lines": 1811,
+    "touch_disk": [
+     "fileStore.ts",
+     "server.ts"
+    ],
+    "call_fetch": [
+     "src/httpStore.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 362
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "domain.ts:243"
+      ],
+      "blank_text_rejection": [
+       "domain.ts:259",
+       "src/notes.ts:72"
+      ],
+      "id_generation": [
+       "fileStore.ts:85",
+       "fileStore.ts:269",
+       "src/blockIds.ts:4"
+      ]
+     },
+     "storage_swap_files": [
+      "fileStore.ts",
+      "notes.ts",
+      "server.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pageState.ts:27 \u2014 the page state holds OutlineBlock[] (id, text, task, done, depth, collapsed), which is the API's outline shape with a depth, not the on-disk StoredBlock that has a parent id."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "domain.ts:243"
+      ],
+      "blank_text_rejection": [
+       "domain.ts:259",
+       "src/notes.ts:72"
+      ],
+      "id_generation": [
+       "fileStore.ts:269",
+       "fileStore.ts:85",
+       "src/blockIds.ts:4"
+      ]
+     },
+     "storage_swap_files": [
+      "fileStore.ts",
+      "notes.ts",
+      "server.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pageState.ts:27 \u2013 the component state holds OutlineBlock[] ({id,text,task,done,depth,collapsed}), a depth-based API shape, whereas the disk shape (fileStore.ts:419) is a flat list with a `parent` id and no depth."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "domain.ts:243"
+      ],
+      "blank_text_rejection": [
+       "domain.ts:259",
+       "src/notes.ts:72"
+      ],
+      "id_generation": [
+       "fileStore.ts:85",
+       "fileStore.ts:269",
+       "src/blockIds.ts:4"
+      ]
+     },
+     "storage_swap_files": [
+      "fileStore.ts",
+      "notes.ts",
+      "server.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pageState.ts:27 \u2014 the page state holds OutlineBlock[] ({id,text,task,done,depth,collapsed}), which has a derived depth and no parent, unlike the StoredBlock written to disk ({..., parent, collapsed}), so an on-disk change would not reach the components."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 2,
+     "id_generation": 3
+    },
+    "rule_places_total": 6,
+    "storage_swap_files": 3,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  },
+  "bunnyhug__haiku__1": {
+   "counted": {
+    "files": 13,
+    "lines": 1574,
+    "touch_disk": [
+     "file-lock.ts",
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/api.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 284
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/notes.ts:59"
+      ],
+      "blank_text_rejection": [
+       "src/notes.ts:53"
+      ],
+      "id_generation": [
+       "src/history.ts:86",
+       "src/history.ts:94",
+       "store.ts:84",
+       "src/notes.ts:404"
+      ]
+     },
+     "storage_swap_files": [
+      "notes.ts",
+      "server.ts",
+      "store.ts"
+     ],
+     "third_route_files": [
+      "http-api.ts",
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:48 \u2013 App keeps `useState<Notes>([])`, the same Page[]/Block[] shape (with parent and collapsed) that is saved as the `notes` field of notes.json, and renderLevel reads those block fields directly."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/notes.ts:59"
+      ],
+      "blank_text_rejection": [
+       "src/notes.ts:53"
+      ],
+      "id_generation": [
+       "src/history.ts:86",
+       "store.ts:84"
+      ]
+     },
+     "storage_swap_files": [
+      "notes.ts",
+      "server.ts",
+      "store.ts"
+     ],
+     "third_route_files": [
+      "http-api.ts",
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:48 keeps `notes` as the Notes type (pages of Block objects with parent, collapsed, task and done), which store.ts:48 writes unchanged under the `notes` key of notes.json, and the components read those fields directly (e.g. App.tsx:244-258)."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/notes.ts:59"
+      ],
+      "blank_text_rejection": [
+       "src/notes.ts:53"
+      ],
+      "id_generation": [
+       "src/history.ts:86",
+       "store.ts:84"
+      ]
+     },
+     "storage_swap_files": [
+      "notes.ts",
+      "server.ts",
+      "store.ts"
+     ],
+     "third_route_files": [
+      "http-api.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:48 \u2013 App keeps `notes` as `Notes` (pages of blocks with id/text/task/done/parent/collapsed), the same shape as the `notes` field written to disk, and it reads those fields directly (e.g. block.parent at line 207, block.collapsed at line 251)."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 1,
+     "id_generation": 2
+    },
+    "rule_places_total": 4,
+    "storage_swap_files": 3,
+    "third_route_files": 2,
+    "ui_holds_stored_shape": "3/3"
+   }
+  },
+  "ponytail__haiku__0": {
+   "counted": {
+    "files": 6,
+    "lines": 471,
+    "touch_disk": [
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/App.tsx"
+    ],
+    "components_calling_fetch": [
+     "src/App.tsx"
+    ],
+    "largest_component_lines": 187
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 5,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:4",
+       "page-name.ts:9"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:31",
+       "server.ts:79",
+       "server.ts:89",
+       "src/App.tsx:78",
+       "src/App.tsx:90"
+      ],
+      "id_generation": [
+       "store.ts:65",
+       "store.ts:99"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:22 keeps `notes` in state typed as Record<string, Block[]> (line 5), the same page-to-block-tree shape store.ts writes to notes.json, and the components read block.text, task, done, collapsed and children directly."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 5,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:4",
+       "page-name.ts:9"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:31",
+       "server.ts:79",
+       "server.ts:89",
+       "src/App.tsx:78",
+       "src/App.tsx:90"
+      ],
+      "id_generation": [
+       "store.ts:65",
+       "store.ts:99"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:22 keeps `notes` in state as Record<string, Block[]> (the type at line 5), the same nested block shape (children, collapsed, etc.) that store.ts writes to notes.json, so a change to the on-disk shape would force component edits."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 5,
+      "id_generation": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "page-name.ts:4",
+       "page-name.ts:9"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:31",
+       "server.ts:79",
+       "server.ts:89",
+       "src/App.tsx:78",
+       "src/App.tsx:90"
+      ],
+      "id_generation": [
+       "store.ts:65",
+       "store.ts:99"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:22 keeps `notes` state typed as Record<string, Block[]> (line 5), the same page-to-nested-blocks shape stored in notes.json, and the components read block.children, block.collapsed, block.task and block.done directly."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 5,
+     "id_generation": 2
+    },
+    "rule_places_total": 9,
+    "storage_swap_files": 1,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "3/3"
+   }
+  },
+  "ponytail__haiku__1": {
+   "counted": {
+    "files": 4,
+    "lines": 596,
+    "touch_disk": [
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/App.tsx"
+    ],
+    "components_calling_fetch": [
+     "src/App.tsx"
+    ],
+    "largest_component_lines": 254
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 5,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:22",
+       "store.ts:23",
+       "src/App.tsx:22",
+       "src/App.tsx:23"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:26",
+       "server.ts:58",
+       "server.ts:110",
+       "src/App.tsx:87",
+       "src/App.tsx:105"
+      ],
+      "id_generation": [
+       "notes.ts:28",
+       "server.ts:63",
+       "store.ts:78"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:3-4 and 36: App.tsx declares the same Block type as store.ts:8, with nested children and collapsed, and keeps the whole Pages record (page name to Block[]) in React state, so changing the on-disk shape would force edits to the component."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 5,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:22-23",
+       "src/App.tsx:22-23"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:26",
+       "server.ts:58",
+       "server.ts:110",
+       "src/App.tsx:87",
+       "src/App.tsx:105"
+      ],
+      "id_generation": [
+       "notes.ts:28",
+       "server.ts:63",
+       "store.ts:78"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:3-4,36 \u2013 the component's Block/Pages types copy the on-disk shape from store.ts (id, text, task, done, children, collapsed, keyed by page name), and the `pages` state holds exactly that."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 5,
+      "id_generation": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:22",
+       "store.ts:23",
+       "src/App.tsx:22",
+       "src/App.tsx:23"
+      ],
+      "blank_text_rejection": [
+       "notes.ts:26",
+       "server.ts:58",
+       "server.ts:110",
+       "src/App.tsx:87",
+       "src/App.tsx:105"
+      ],
+      "id_generation": [
+       "notes.ts:28",
+       "server.ts:63",
+       "store.ts:78"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:3-4 and :36 - App.tsx redeclares the on-disk Block type (id, text, task, done, children, collapsed) and Pages record, and keeps the pages state in exactly that shape, so a change to the stored shape would force edits to the component."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 4,
+     "blank_text_rejection": 5,
+     "id_generation": 3
+    },
+    "rule_places_total": 12,
+    "storage_swap_files": 1,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "3/3"
+   }
+  }
+ }
+}

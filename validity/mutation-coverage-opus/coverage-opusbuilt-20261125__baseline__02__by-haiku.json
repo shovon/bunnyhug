@@ -1,0 +1,340 @@
+{
+ "id": "coverage-opusbuilt-20261125/baseline__02__by-haiku",
+ "style": "baseline",
+ "baseline": [
+  "pass",
+  "pass"
+ ],
+ "baseline_seconds": 6.6,
+ "sites": {
+  "core": 455,
+  "browser": 129
+ },
+ "mutants": [
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 63,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 6.2
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 141,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 5.1
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 68,
+   "op": "false to true",
+   "result": "fail",
+   "seconds": 6.8
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 544,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 5.8
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 136,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 5.9
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 67,
+   "op": "|| to &&",
+   "result": "hang",
+   "seconds": 60.0
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 518,
+   "op": "> to >=",
+   "result": "pass",
+   "seconds": 6.3
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 90,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 5.8
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 547,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 5.3
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 319,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 4.4
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 95,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 6.5
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 207,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "seconds": 6.4
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 49,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "seconds": 6.4
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 462,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 5.2
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 153,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 6.1
+  },
+  {
+   "class": "core",
+   "file": "lib.ts",
+   "line": 45,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 6.1
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 39,
+   "op": ">= to >",
+   "result": "fail",
+   "seconds": 5.5
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 522,
+   "op": "true to false",
+   "result": "fail",
+   "seconds": 5.5
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 529,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 5.2
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 542,
+   "op": "=== to !==",
+   "result": "fail",
+   "seconds": 5.5
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 82,
+   "op": "&& to ||",
+   "result": "fail",
+   "seconds": 5.0
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 41,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 5.4
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 142,
+   "op": "!== to ===",
+   "result": "fail",
+   "seconds": 5.0
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 70,
+   "op": "a number one higher",
+   "result": "fail",
+   "seconds": 6.9
+  },
+  {
+   "class": "core",
+   "file": "store.ts",
+   "line": 537,
+   "op": "|| to &&",
+   "result": "fail",
+   "seconds": 5.9
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 355,
+   "op": "|| to &&",
+   "result": "pass",
+   "seconds": 6.6
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 255,
+   "op": "a throw that does not throw",
+   "result": "pass",
+   "seconds": 6.6
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 100,
+   "op": "false to true",
+   "result": "pass",
+   "seconds": 6.8
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 15,
+   "op": "a number one higher",
+   "result": "pass",
+   "seconds": 7.1
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 355,
+   "op": "|| to &&",
+   "result": "pass",
+   "seconds": 6.7
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 255,
+   "op": "drop a negation",
+   "result": "pass",
+   "seconds": 7.1
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 306,
+   "op": "true to false",
+   "result": "pass",
+   "seconds": 6.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 228,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 6.9
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 40,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 6.4
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 207,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 6.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 546,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 7.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 361,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 7.3
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 393,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 7.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 169,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 6.5
+  },
+  {
+   "class": "browser",
+   "file": "src/App.tsx",
+   "line": 306,
+   "op": "=== to !==",
+   "result": "pass",
+   "seconds": 6.3
+  }
+ ],
+ "baseline_after": "pass",
+ "core_caught": 22,
+ "core_mutants": 25,
+ "browser_caught": 0,
+ "browser_mutants": 15
+}

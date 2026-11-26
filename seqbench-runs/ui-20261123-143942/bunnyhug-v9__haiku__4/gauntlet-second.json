@@ -1,0 +1,14 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "large_collection": {
+   "pass": false,
+   "detail": "Command failed: node /bunnyhug-benchmark/seqbench/gauntlet.mjs lib /tmp/tmpxc_j1b0o/code /tmp/gauntlet-nHKLFA/large_collection/notes [[\"add\",\"Big\",\"block 0\"],[\"add\",\"Big\",\"block 1\"],[\"add\",\"Big\",\"blo"
+  }
+ }
+}

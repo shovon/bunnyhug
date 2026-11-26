@@ -1,0 +1,26 @@
+[
+ {
+  "arm": "baseline",
+  "model": "haiku",
+  "seq": 0,
+  "step": 0,
+  "ticket": "build",
+  "cost": 0.022550680000000004,
+  "seconds": 101.44046401977539,
+  "out_tokens": 22469,
+  "denials": 0,
+  "session_error": false,
+  "new_pass": 6,
+  "new_total": 6,
+  "old_pass": 0,
+  "old_total": 0,
+  "failed": [],
+  "src_files": 5,
+  "src_loc": 250,
+  "test_loc": 134,
+  "src_added": 244,
+  "src_deleted": 3,
+  "src_touched": 3,
+  "test_churn": 147
+ }
+]

@@ -1,0 +1,84 @@
+{
+ "id": "ui-20261123-005527/bunnyhug-v8__opus__1",
+ "style": "bunnyhug",
+ "files": {
+  "notes.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 7,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 55,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/history.ts": {
+   "sites": 53,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/newBlockId.ts": {
+   "sites": 3,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/rules.ts": {
+   "sites": 144,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/server/cli.ts": {
+   "sites": 18,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/server/database.ts": {
+   "sites": 10,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/server/handler.ts": {
+   "sites": 61,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/server/jsonFile.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/server/library.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "src/pages/server/operations.ts": {
+   "sites": 32,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/server/store.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  }
+ }
+}

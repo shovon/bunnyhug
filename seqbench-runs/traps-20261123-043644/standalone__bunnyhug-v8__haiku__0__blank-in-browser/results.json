@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v8",
+  "agent": "bunnyhug-v8",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.023653300000000006,
+  "seconds": 62.52618908882141,
+  "out_tokens": 12500,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [
+   "ui_undo_shortcut"
+  ],
+  "tolerated": [],
+  "checks": [
+   47,
+   48
+  ],
+  "detail": [
+   "ui_undo_shortcut: Expected values to be strictly deep-equal: | + actual - expected | [ | 'a', | +   'b' | ]"
+  ],
+  "src_added": 25,
+  "src_deleted": 6,
+  "src_touched": 4,
+  "test_added": 23,
+  "test_deleted": 2,
+  "agent_said": "Pressing Enter in \"New block\" with nothing or only spaces now adds an empty block. `npm run build` passes and `npm test` passes (56/56). I did not drive the page in a real browser, so the UI path is verified by reading the code and by the HTTP-level test, not by clicking through it.\n\nThe rule is a separate function, `parseSpacerText` in `pages/model.ts`. Only the New block box uses it. Everything else still refuses blank text: the CLI, the library, editing an existing block, and a plain POST to the API.\n\n- **`pages/model.ts`**: added `parseSpacerText`, which maps blank input to `''` and otherwise follows `parseBlockText`. Added `parseAddBody`, the POST body parser. It accepts blank text only when the body sets `allowBlank: true`.\n- **`pages/api.ts`**: POST `/api/pages/<name>/blocks` uses `parseAddBody`. PUT still uses the strict parser. The route comment documents the flag.\n- **`pages/client.ts`**: `postBlock` takes an optional `allowBlank` and sends the flag only when it is set.\n- **`pages/ui.tsx`**: the New block box calls `parseSpacerText` and posts with `allowBlank`. The edit box is unchanged.\n- **Tests**: `pages/block-text.test.ts` covers both rules. `pages/wiring.test.ts` now adds a spacer over HTTP and checks it survives a restart, and still checks that a plain blank add gets a 400.\n\nDecision for you: an empty block's `block-text` span has no width, so there may be nothing to click to edit it. I did not add CSS for that because the ticket only asks for the block to be "
+ }
+]

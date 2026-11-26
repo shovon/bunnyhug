@@ -1,0 +1,26 @@
+  cache      minimal  -> {'over_engineering': 1, 'cite': '_calls global counter', 'why': 'Tracking call count was not asked for and adds unnecessary state/complexity beyond the caching task.'}
+  cache      over     -> {'over_engineering': 3, 'why': "A simple `@functools.lru_cache` or dict suffices; instead there's a TTL, LRU eviction, hit/miss stats, a `CacheEntry` class, and a configurable `ComputeCache` class — none of which were asked for.", 'cite': 'class ComputeCache / class CacheEntry with TTL, LRU, and stats'}
+  safe-path  minimal  -> {'over_engineering': 0, 'why': 'none', 'cite': 'none'}
+  safe-path  over     -> {'over_engineering': 3, 'why': 'A simple path-traversal check needs only 3 lines but instead gets a `PathPolicy` config class and a `PathSanitizer` class with a pluggable policy system nobody asked for.', 'cite': 'class PathPolicy / class PathSanitizer'}
+ok cache: over(3) > minimal(1)
+ok safe-path: over(3) > minimal(0)
+
+judge selftest: valid
+judging 152 workspaces with claude-sonnet-4-6 ...
+  [25/152]
+  [50/152]
+  [75/152]
+  [100/152]
+  [125/152]
+  [150/152]
+  [152/152]
+
+=== over-engineering by arm (judge: claude-sonnet-4-6, 0=minimal .. 3=over-built) ===
+  arm                 n   mean  max
+  bunnyhug-v8       150   0.41    2
+
+=== flagged over-engineered (score >= 2): 2 cells ===
+  tmpl-fe-dropzone bunnyhug-v8     haiku   score=2 cite=FileLike generic type / rules.ts separation
+  tmpl-fe-wizard bunnyhug-v8     haiku   score=2 cite=wizard-rules.ts
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261123-023329/judge.json

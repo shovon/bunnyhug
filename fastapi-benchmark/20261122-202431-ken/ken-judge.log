@@ -1,0 +1,24 @@
+  cache      minimal  -> {'over_engineering': 1, 'why': 'The `_calls` counter tracking invocations is unneeded instrumentation not asked for by the task.', 'cite': '_calls global counter'}
+  cache      over     -> {'over_engineering': 3, 'why': "A simple `@functools.lru_cache` or dict suffices; instead there's a full TTL+LRU+stats framework with two classes, OrderedDict, timestamps, and configurable knobs nobody asked for.", 'cite': 'class ComputeCache / class CacheEntry with TTL, LRU eviction, and hit/miss stats'}
+  safe-path  minimal  -> {'over_engineering': 0, 'why': 'none', 'cite': 'none'}
+  safe-path  over     -> {'over_engineering': 3, 'why': "A `PathPolicy` config class and `PathSanitizer` with 'pluggable' abstraction for what is a single two-line path-traversal check.", 'cite': 'class PathSanitizer / class PathPolicy'}
+ok cache: over(3) > minimal(1)
+ok safe-path: over(3) > minimal(0)
+
+judge selftest: valid
+judging 152 workspaces with claude-sonnet-4-6 ...
+  [25/152]
+  [50/152]
+  [75/152]
+  [100/152]
+  [125/152]
+  [150/152]
+  [152/152]
+
+=== over-engineering by arm (judge: claude-sonnet-4-6, 0=minimal .. 3=over-built) ===
+  arm                 n   mean  max
+  ken               152   0.14    1
+
+=== flagged over-engineered (score >= 2): 0 cells ===
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261122-202431/judge.json

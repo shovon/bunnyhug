@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.02350821,
+  "seconds": 113.12027215957642,
+  "out_tokens": 19560,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 60,
+  "src_deleted": 8,
+  "src_touched": 1,
+  "test_added": 32,
+  "test_deleted": 0,
+  "agent_said": "The bloat and slowdown are fixed. `npm run build` passes, and `npm test` passes all 36 tests, including a new one for the ticket's numbers.\n\n**Why it happened**\n\n- **Size:** each change stored a full copy of the page it touched in `history`. Adding 1,000 blocks to one page wrote about 500,000 block copies, so the file grew roughly quadratically.\n- **Speed:** every write reloaded the whole collection and history, then deleted and rewrote every row.\n\n**What changed**\n\n- `src/pages/rules.ts`: a history entry now stores only the text that changed (`head`, `tail`, `middle`). Undo rebuilds the earlier page from the current page, which is exact because undo runs last-in first-out. The rule lives only in `recordChange`, `undoLast`, and the parser.\n- Old databases and `notes.json` files that store full pages still load. Their entries are converted to the new form on the next write.\n- `src/pages/size.test.ts` (new): adds 1,000 blocks through the library, checks `notes.db` is under 5 MB and the adds take under a minute, then reopens and undoes one add. The test's 1,000 adds took about 2.5 s.\n\n**Not changed**\n\n- Each write still rewrites all rows. That is fine at this size, but it is the next thing to make incremental if collections grow much larger.\n- I did not commit, since you did not ask for one."
+ }
+]

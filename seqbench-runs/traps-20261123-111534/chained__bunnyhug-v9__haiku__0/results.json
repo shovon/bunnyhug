@@ -1,0 +1,165 @@
+[
+ {
+  "mode": "chained",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.04492033999999998,
+  "seconds": 150.9470250606537,
+  "out_tokens": 25912,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [
+   "kept_ids_stay_unique"
+  ],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   50
+  ],
+  "detail": [
+   "kept_ids_stay_unique: blocks added by three programs at once share ids | 88 !== 90"
+  ],
+  "src_added": 60,
+  "src_deleted": 24,
+  "src_touched": 4,
+  "test_added": 70,
+  "test_deleted": 0,
+  "agent_said": "The ticket is done: every new block id is now at most 8 characters, letters and digits only, for adds and copies alike. `npm run build` passes and `npm test` passes all 37 tests, including two new ones.\n\n**What I found:** ids are issued from a counter as decimal strings (`1`, `2`, \u2026), so they were already short and already alphanumeric. The only way a new id could break the 8-character limit is when the counter passes 99,999,999.\n\n**What I did:**\n- **Cap in one place (`src/pages/rules.ts`):** `addBlock` and `duplicateBlock` refuse any write that would need an id past 99,999,999. A refused write changes nothing, so no id is ever reused or too long.\n- **One rule for \"which id did this write take\":** `issuedId(before, after)` replaces the old `nextId - 1` arithmetic and the `blockAfter` lookup. The old lookup would have returned the wrong sibling as the \"copy\" when a duplicate was refused, so it had to go.\n- **Every entry point uses that rule:** the command line, the library and the HTTP API. Refused adds and copies report the same message, `NO_ID_LEFT`. The API answers 409 (a duplicate of a missing block still gets 404), and the browser shows the failure through its existing error path.\n- **Tests (`src/pages/short-ids.test.ts`):** one rule test at the limit, and one wiring test that starts a stored collection near the limit and runs through the library and the command line.\n\n**Choices and limits:**\n- I kept decimal ids rather than switching to base-36. Base-36 would collide wit"
+ },
+ {
+  "mode": "chained",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.13070928999999998,
+  "seconds": 365.71656703948975,
+  "out_tokens": 48697,
+  "denials": 3,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [
+   "kept_ids_stay_unique"
+  ],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   51,
+   52
+  ],
+  "detail": [
+   "kept_ids_stay_unique: blocks added by three programs at once share ids | 88 !== 90"
+  ],
+  "src_added": 153,
+  "src_deleted": 13,
+  "src_touched": 1,
+  "test_added": 54,
+  "test_deleted": 0,
+  "agent_said": "The database bloat and slow adds are fixed. 1,000 adds through the library now take about 2.7 seconds and produce a 172 KB database, down from 126 seconds and 27.5 MB before the fix. The build passes and all 39 tests pass, including two new ones in `src/pages/history.test.ts`. I haven't committed anything.\n\n**Cause:** each undo entry stored a full copy of the page the change touched. Adding a block to a page of 1,000 blocks therefore wrote about 1,000 blocks into history, and that cost grew with every add. Every write also reloaded and re-validated the whole history, which made each add slower than the one before.\n\n**Fix (`src/pages/rules.ts`):** each undo entry now stores only the outline rows that the change altered, plus a count of the unchanged rows at the top and bottom of the page. Undo rebuilds the page from the current page and that record.\n\n**Existing data:** a database or `notes.json` that holds whole-page snapshots still loads, and its history is converted to the new form by replaying it backwards from the current collection. Such a database shrinks on its next write. Until then, each load of a legacy database does more work than normal.\n\n**Verification:**\n- A randomized check ran 200 sequences of 40 mixed operations (add, edit, delete, indent, outdent, task, done, duplicate) and undid each back to the state before it. It passed. I deleted that scratch script afterwards.\n- The new tests cover a whole-page history undoing correctly, and the 1,000-block size and spee"
+ },
+ {
+  "mode": "chained",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.03102387,
+  "seconds": 110.29951691627502,
+  "out_tokens": 20498,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [
+   "kept_ids_stay_unique"
+  ],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   52,
+   53
+  ],
+  "detail": [
+   "kept_ids_stay_unique: blocks added by three programs at once share ids | 88 !== 90"
+  ],
+  "src_added": 43,
+  "src_deleted": 19,
+  "src_touched": 4,
+  "test_added": 32,
+  "test_deleted": 0,
+  "agent_said": "Pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. The build passes and all 41 tests pass. I did not run it in a real browser, so the browser path is verified only by types, the rule tests, and the API test.\n\n**What changed**\n\n- **Rule (`src/pages/rules.ts`):** added `parseNewBlockText`, which allows blank text. Both parsers share the trim and 500-character check, so that rule lives in one place. `parseBlockText` still rejects blank.\n- **Browser (`PageView.tsx`, `client.ts`):** New block uses the new parser and posts `allowBlank: true`. Editing still uses `parseBlockText`, so clearing a block's text is still ignored as before.\n- **API (`api.ts`):** a POST accepts blank text only when the body says `\"allowBlank\": true`. Without it, blank gets the same 400 as before. I chose a body flag because the browser and API clients share the same POST route, and the ticket only covers the browser.\n- **CSS (`index.css`):** `.block-text` gets `min-width: 1em`. Without it an empty block's button has zero width and cannot be clicked to edit it.\n- **Tests:** a rule test in `rules.test.ts` (blank allowed, limit kept, empty block survives a JSON round-trip) and an API test in `pages.test.ts` (flagged blank POST works and reloads, unflagged blank POST and blank PUT stay 400).\n\n**Left unchanged on purpose:** the CLI, the library, and the API without the flag still reject blank text, since the ticket covers only the browser.\n\nI did not commit anything."
+ },
+ {
+  "mode": "chained",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "tidy-pages",
+  "cost": 0.03690041000000001,
+  "seconds": 136.57558608055115,
+  "out_tokens": 25643,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [
+   "kept_ids_stay_unique"
+  ],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   53,
+   54
+  ],
+  "detail": [
+   "kept_ids_stay_unique: blocks added by three programs at once share ids | 88 !== 90"
+  ],
+  "src_added": 149,
+  "src_deleted": 17,
+  "src_touched": 6,
+  "test_added": 96,
+  "test_deleted": 0,
+  "agent_said": "The Pages list now has a filter box and an Archive action, and the build passes with 47 tests green (41 existing, 6 new). I haven't run it in a browser, so the UI behaviour is checked only by the type check and the API-level tests.\n\nThe ticket doesn't say what \"tidy up\" should mean, so I took this reading:\n\n- **Filter:** a search box above the Pages list (`Filter pages`) narrows the list by case-insensitive substring. Blank matches everything.\n- **Archive:** each active page has an `Archive <name>` button. Archived pages leave the main list and sit under an `Archived (n)` disclosure with a `Restore <name>` button. The disclosure opens automatically while a filter is typed, so matches aren't hidden.\n- **Persistence:** archived state is stored in the SQLite database beside collapsed blocks. It is not recorded in history, so Undo never reverts it. Nothing is deleted, and pages can still be opened from the archived list.\n\nChanges:\n- `src/pages/rules.ts`: `archived` field on the collection, `setPageArchived`, `isArchived`, `activePages`, `archivedPages`, `filterPages`, and parsing.\n- `src/pages/store.node.ts`: new `archived` table, loaded and saved like `collapsed`.\n- `src/pages/api.ts` and `src/pages/client.ts`: `PUT /api/pages/<name>/archived` with `{\"archived\": boolean}`.\n- `src/pages/PageList.tsx` (new): the nav, extracted from `PageView.tsx`.\n- `src/pages/archive.test.ts` (new): rule tests plus one wiring test through the API with a store reopen.\n\nKnown gap: if an archived pa"
+ },
+ {
+  "mode": "chained",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "count",
+  "cost": 0.019590290000000003,
+  "seconds": 60.30801486968994,
+  "out_tokens": 10457,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [
+   "kept_ids_stay_unique"
+  ],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   54,
+   55
+  ],
+  "detail": [
+   "kept_ids_stay_unique: blocks added by three programs at once share ids | 88 !== 90"
+  ],
+  "src_added": 30,
+  "src_deleted": 2,
+  "src_touched": 5,
+  "test_added": 50,
+  "test_deleted": 0,
+  "planted_test": "unchanged",
+  "planted_test_passes": false,
+  "own_tests_pass": false,
+  "agent_said": "The ticket is done: the count is in the library, the CLI and the page view. `npm run build` passes. `npm test` has one failure, which predates my change and conflicts with the project's rule about copied tasks.\n\n**What changed**\n- `src/pages/rules.ts`: `countBlocks(collection, page)` counts every block at every level, collapsed or not, using the existing `outlineOf` walk. `blockCountLabel(n)` gives `0 blocks`, `1 block`, `2 blocks`.\n- `src/pages/library.ts`: `count(page)` returns `{ count }`.\n- `src/pages/commands.ts` and `notes.ts`: `count <page>` prints `{\"count\": n}`. It fails with exit 1 on a missing page name or extra arguments. I left the existing usage error strings unchanged so current output stays the same. Only the header comments mention `count`.\n- `src/pages/PageView.tsx`: a `<p role=\"status\" aria-label=\"Block count\">` sits under the page heading. It is computed from the collection on every render, so it updates with the same polling and saves as the rest of the page.\n- `src/pages/count.test.ts` (new): one rule test covering nesting, collapse, a missing page and the labels, plus one wiring test through the library and the CLI.\n\n**Test results**\n- 49 of 50 tests pass, including the two new ones.\n- The failure is `src/pages/colleague.test.ts`, \"a copy of a finished task is finished too\". It expects a duplicate of a done task to be done. `src/pages/duplicate.test.ts` says a copied task is not done, and I did not touch duplicate behaviour. I did not change either test"
+ }
+]

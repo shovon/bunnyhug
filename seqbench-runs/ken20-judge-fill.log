@@ -1,0 +1,3 @@
+XX  rule implementations found: clean {'page_name_matching': 1, 'blank_text_rejection': 4, 'id_generation': 3, 'indent_outdent': 15, 'done_needs_task': 3}  tangled {'page_name_matching': 2, 'blank_text_rejection': 5, 'id_generation': 3, 'indent_outdent': 7, 'done_needs_task': 3}
+judge selftest: NOT TRUSTWORTHY
+judge not trustworthy; refusing to judge

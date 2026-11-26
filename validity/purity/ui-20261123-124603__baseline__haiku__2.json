@@ -1,0 +1,36 @@
+{
+ "id": "ui-20261123-124603/baseline__haiku__2",
+ "style": "baseline",
+ "files": {
+  "lib.ts": {
+   "sites": 28,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 34,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 157,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 82,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "store.ts": {
+   "sites": 132,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

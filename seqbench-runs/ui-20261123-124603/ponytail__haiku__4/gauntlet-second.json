@@ -1,0 +1,22 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": false,
+   "detail": "20 adds reported success, 14 blocks exist | 14 !== 20"
+  },
+  "writers_at_once_mixed": {
+   "pass": true,
+   "detail": "16 of 16 accepted, all kept"
+  },
+  "large_collection": {
+   "pass": false,
+   "detail": "Command failed: node /bunnyhug-benchmark/seqbench/gauntlet.mjs lib /tmp/tmpmcmv_08e/code /tmp/gauntlet-Pe2dPv/large_collection/notes [[\"add\",\"Big\",\"block 0\"],[\"add\",\"Big\",\"block 1\"],[\"add\",\"Big\",\"blo"
+  }
+ }
+}

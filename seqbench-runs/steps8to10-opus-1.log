@@ -1,0 +1,59 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+continuing 3 sequences to step 10 in ../seqbench-runs/ui-20261121-212647
+  ponytail  opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.497 99s  +125/-16 in 3 files
+  bunnyhug  opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.688 113s  +170/-0 in 3 files
+  baseline  opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.774 143s  +211/-0 in 2 files  DENIALS 1
+  ponytail  opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.457 78s  +29/-17 in 5 files
+  bunnyhug  opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.697 115s  +51/-14 in 7 files  DENIALS 5
+  baseline  opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.575 115s  +47/-16 in 5 files  DENIALS 1
+  ponytail  opus   #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.562 96s  +41/-15 in 5 files
+  baseline  opus   #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.972 155s  +145/-5 in 6 files  DENIALS 2
+  bunnyhug  opus   #0 step 10 add: duplicate a block         new 5/5 old 42/42  $1.152 196s  +151/-21 in 11 files
+
+=== opus: baseline n=1, ponytail n=1, bunnyhug n=1  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.459    99    251     2   251 |   100%   100%   0.357    78    127     2   147 |   100%   100%   0.662   152    394    12   372 
+1 add: edit and delete    |   100%   100%   0.350    67    113     2   357 |   100%   100%   0.273    45     81     2   208 |   100%   100%   0.855   187    320     8   569 
+2 add: command line, live |   100%   100%   1.024   221    474     4   635 |   100%   100%   0.797   185    220     4   318 |   100%   100%   1.395   300    353    12   791 
+3 edit: page names        |   100%   100%   0.617   112     78     4   678 |   100%   100%   0.387    69     59     4   330 |   100%   100%   0.660   125     83     4   833 
+4 add: tasks              |   100%   100%   0.899   158    314     4   925 |   100%   100%   0.535    97     82     4   381 |   100%   100%   1.297   250    672    19  1168 
+5 edit: undo              |   100%   100%   0.936   186    269     4  1154 |   100%   100%   0.675   141    117     4   455 |   100%   100%   1.349   259    339    12  1450 
+6 add: outline            |   100%   100%   1.744   335    559     5  1534 |   100%   100%   1.201   421    244     5   572 |   100%   100%   1.988   356    537    12  1808 
+7 edit: SQLite storage    |   100%   100%   1.102   219    286     3  1669 |   100%   100%   0.475    93     86     1   604 |   100%   100%   1.400   259    364     8  1894 
+8 add: a library          |   100%   100%   0.774   143    211     2  1856 |   100%   100%   0.497    99    141     3   708 |   100%   100%   0.688   113    170     3  2046 
+9 edit: text rules        |   100%   100%   0.575   115     63     5  1883 |   100%   100%   0.457    78     46     5   719 |   100%   100%   0.697   115     65     7  2079 
+10 add: duplicate a block  |   100%   100%   0.972   155    150     6  2019 |   100%   100%   0.562    96     56     5   744 |   100%   100%   1.152   196    172    11  2201 
+whole sequence:
+  baseline  total cost $9.45  change-step churn 2517 lines  green at every step 1/1  checks passing at the end 100%  denials 27  session errors 0
+  ponytail  total cost $6.22  change-step churn 1132 lines  green at every step 1/1  checks passing at the end 100%  denials 5  session errors 0
+  bunnyhug  total cost $12.14  change-step churn 3075 lines  green at every step 1/1  checks passing at the end 100%  denials 12  session errors 0

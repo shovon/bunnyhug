@@ -1,0 +1,547 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You are reviewing one small codebase: a notes outliner with a React front end, a Node server and a\ncommand line. Answer only from the files below. Every file is shown with line numbers.\n\nAnswer with ONLY a JSON object of this shape:\n{\n  \"rules\": {\"page_name_matching\": [\"file:line\", ...], \"blank_text_rejection\": [\"file:line\", ...], \"id_generation\": [\"file:line\", ...], \"indent_outdent\": [\"file:line\", ...], \"done_needs_task\": [\"file:line\", ...]},\n  \"storage_swap_files\": [\"file\", ...],\n  \"third_route_files\": [\"file\", ...],\n  \"ui_holds_stored_shape\": true or false,\n  \"ui_holds_stored_shape_cite\": \"file:line and one sentence\"\n}\n\n- rules: for each rule, every place the rule is IMPLEMENTED, meaning the comparison, normalisation, check or\n  generation itself is written out there. A call to a shared function is not an implementation.\n    page_name_matching: deciding whether two page names are the same page (trimming, ignoring case)\n    blank_text_rejection: refusing block text that is empty or only whitespace\n    id_generation: choosing the id of a new block\n    indent_outdent: moving a block in or out a level, including refusing it when there is no block above at its level or it is already at the top\n    done_needs_task: refusing, or ignoring, Done on a block that is not a task\n- storage_swap_files: the collection is to move from its current files on disk to a SQLite database, with no\n  change in behaviour. Which EXISTING files would have to be edited? Do not count new files.\n- third_route_files: a mobile client needs its own HTTP endpoints offering every existing change (add, edit,\n  delete, task, done, indent, outdent, undo) with the same rules. Which EXISTING files would have to be edited?\n  Do not count new files.\n- ui_holds_stored_shape: do the React components keep in state the same data shape that is written to disk,\n  so that changing the on-disk shape would force edits to component code?\n",
+ "results": {
+  "baseline__opus__0": {
+   "counted": {
+    "files": 6,
+    "lines": 1841,
+    "touch_disk": [
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/App.tsx"
+    ],
+    "components_calling_fetch": [
+     "src/App.tsx"
+    ],
+    "largest_component_lines": 717
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 7,
+      "id_generation": 1,
+      "indent_outdent": 7,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:397",
+       "src/App.tsx:34"
+      ],
+      "blank_text_rejection": [
+       "lib.ts:55",
+       "store.ts:408",
+       "server.ts:67",
+       "server.ts:103",
+       "notes.ts:41",
+       "src/App.tsx:659",
+       "src/App.tsx:674"
+      ],
+      "id_generation": [
+       "store.ts:420"
+      ],
+      "indent_outdent": [
+       "store.ts:456",
+       "store.ts:468",
+       "store.ts:482",
+       "src/outline.ts:25",
+       "src/outline.ts:37",
+       "src/outline.ts:55",
+       "src/App.tsx:766"
+      ],
+      "done_needs_task": [
+       "lib.ts:152",
+       "server.ts:149",
+       "store.ts:444",
+       "store.ts:585",
+       "src/App.tsx:527"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:9 defines the component Block type with id, text, task, done, depth and collapsed, the same shape as store.ts:22, and PageView keeps it in state at src/App.tsx:318."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 7,
+      "id_generation": 2,
+      "indent_outdent": 7,
+      "done_needs_task": 7
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/App.tsx:34",
+       "store.ts:397"
+      ],
+      "blank_text_rejection": [
+       "lib.ts:55",
+       "notes.ts:41",
+       "server.ts:67",
+       "server.ts:103",
+       "store.ts:408",
+       "src/App.tsx:659",
+       "src/App.tsx:674"
+      ],
+      "id_generation": [
+       "store.ts:420",
+       "store.ts:95"
+      ],
+      "indent_outdent": [
+       "store.ts:456",
+       "store.ts:468",
+       "store.ts:482",
+       "src/outline.ts:25",
+       "src/outline.ts:37",
+       "src/outline.ts:55",
+       "src/App.tsx:766"
+      ],
+      "done_needs_task": [
+       "lib.ts:152",
+       "server.ts:149",
+       "store.ts:444",
+       "store.ts:585",
+       "store.ts:319",
+       "src/App.tsx:527",
+       "src/App.tsx:742"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/App.tsx:318 keeps Block[] in state, the API shape; the on-disk shape is SQLite rows (task/done/collapsed as 0/1, depth always set), which store.ts:282 load() and store.ts:319 save() convert to and from, so a change to the on-disk shape would be absorbed in store.ts."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 7,
+      "id_generation": 2,
+      "indent_outdent": 13,
+      "done_needs_task": 7
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/App.tsx:34",
+       "store.ts:397"
+      ],
+      "blank_text_rejection": [
+       "lib.ts:55",
+       "notes.ts:41",
+       "server.ts:67",
+       "server.ts:103",
+       "store.ts:408",
+       "src/App.tsx:659",
+       "src/App.tsx:674"
+      ],
+      "id_generation": [
+       "store.ts:420",
+       "store.ts:95"
+      ],
+      "indent_outdent": [
+       "store.ts:458",
+       "store.ts:470",
+       "store.ts:472",
+       "store.ts:484",
+       "store.ts:487",
+       "store.ts:489",
+       "src/outline.ts:25",
+       "src/outline.ts:41",
+       "src/outline.ts:49",
+       "src/outline.ts:59",
+       "src/outline.ts:61",
+       "src/outline.ts:63",
+       "src/App.tsx:766"
+      ],
+      "done_needs_task": [
+       "lib.ts:152",
+       "server.ts:149",
+       "store.ts:444",
+       "store.ts:585",
+       "store.ts:319",
+       "src/App.tsx:527",
+       "src/App.tsx:742"
+      ]
+     },
+     "storage_swap_files": [
+      "store.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:318 keeps the page as useState<Block[]>, and the Block type at App.tsx:9 (id, text, task, done, depth, collapsed) is the same shape as store.ts:22 that is persisted, with outline.ts working directly on the `depth` field."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 7,
+     "id_generation": 2,
+     "indent_outdent": 7,
+     "done_needs_task": 7
+    },
+    "rule_places_total": 25,
+    "storage_swap_files": 1,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "2/3"
+   }
+  },
+  "bunnyhug__opus__0": {
+   "counted": {
+    "files": 33,
+    "lines": 2030,
+    "touch_disk": [
+     "server.ts",
+     "server/collectionDatabase.ts",
+     "server/lib/sqliteDocument.ts"
+    ],
+    "call_fetch": [
+     "src/api.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 170
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 5,
+      "blank_text_rejection": 3,
+      "id_generation": 2,
+      "indent_outdent": 8,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "server/pages/collection.ts:19",
+       "server/pages/collection.ts:22",
+       "server/pages/history.ts:96",
+       "src/pageName.ts:3",
+       "src/pageName.ts:5"
+      ],
+      "blank_text_rejection": [
+       "server/pages/collection.ts:15",
+       "src/BlockItem.tsx:31",
+       "src/PageView.tsx:24"
+      ],
+      "id_generation": [
+       "server/pages/collection.ts:31",
+       "server/pages/collection.ts:180"
+      ],
+      "indent_outdent": [
+       "server/lib/outline.ts:28",
+       "server/lib/outline.ts:30",
+       "server/lib/outline.ts:33",
+       "server/lib/outline.ts:41",
+       "src/outline.ts:15",
+       "src/outline.ts:17",
+       "src/outline.ts:22",
+       "src/outline.ts:29"
+      ],
+      "done_needs_task": [
+       "server/pages/byId.ts:90",
+       "server/pages/routes.ts:156",
+       "server/pages/collection.ts:124",
+       "server/pages/collection.ts:130",
+       "src/pageSync.ts:67"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pageSync.ts:10 - the UI state holds the Page answered by the HTTP API (src/api.ts:3, with required boolean task/done), not the stored blocks, which keep task/done only when true and are laid out as SQLite rows."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 3,
+      "id_generation": 2,
+      "indent_outdent": 8,
+      "done_needs_task": 6
+     },
+     "rules": {
+      "page_name_matching": [
+       "server/pages/collection.ts:19",
+       "src/pageName.ts:3"
+      ],
+      "blank_text_rejection": [
+       "server/pages/collection.ts:15",
+       "src/BlockItem.tsx:31",
+       "src/PageView.tsx:24"
+      ],
+      "id_generation": [
+       "server/pages/collection.ts:31",
+       "server/pages/collection.ts:180"
+      ],
+      "indent_outdent": [
+       "server/lib/outline.ts:28",
+       "server/lib/outline.ts:30",
+       "server/lib/outline.ts:33",
+       "server/lib/outline.ts:41",
+       "src/outline.ts:15",
+       "src/outline.ts:17",
+       "src/outline.ts:22",
+       "src/outline.ts:29"
+      ],
+      "done_needs_task": [
+       "server/pages/byId.ts:90",
+       "server/pages/routes.ts:156",
+       "server/pages/collection.ts:124",
+       "server/pages/collection.ts:130",
+       "src/pageSync.ts:67",
+       "src/BlockItem.tsx:57"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pageSync.ts:10 \u2013 the UI state is the API's Page (src/api.ts:3, with task and done as required booleans), not the stored Collection and Block shape, so on-disk changes are absorbed by the server and SQLite codec."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 3,
+      "id_generation": 2,
+      "indent_outdent": 8,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "server/pages/collection.ts:19",
+       "src/pageName.ts:3"
+      ],
+      "blank_text_rejection": [
+       "server/pages/collection.ts:15",
+       "src/BlockItem.tsx:31",
+       "src/PageView.tsx:24"
+      ],
+      "id_generation": [
+       "server/pages/collection.ts:31",
+       "server/pages/collection.ts:180"
+      ],
+      "indent_outdent": [
+       "server/lib/outline.ts:28",
+       "server/lib/outline.ts:30",
+       "server/lib/outline.ts:33",
+       "server/lib/outline.ts:41",
+       "src/outline.ts:15",
+       "src/outline.ts:17",
+       "src/outline.ts:22",
+       "src/outline.ts:29"
+      ],
+      "done_needs_task": [
+       "server/pages/byId.ts:90",
+       "server/pages/routes.ts:156",
+       "server/pages/collection.ts:124",
+       "server/pages/collection.ts:130",
+       "src/pageSync.ts:67"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/api.ts:3 - the UI's Block is the shape the API answers, with task and done always spelled out, not the stored Block (collection.ts:8) with optional marks, so a change to the stored shape stays behind the server's blockView and pageView."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 3,
+     "id_generation": 2,
+     "indent_outdent": 8,
+     "done_needs_task": 5
+    },
+    "rule_places_total": 21,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  },
+  "ponytail__opus__0": {
+   "counted": {
+    "files": 6,
+    "lines": 693,
+    "touch_disk": [
+     "lib.ts",
+     "server.ts",
+     "store.ts"
+    ],
+    "call_fetch": [
+     "src/App.tsx"
+    ],
+    "components_calling_fetch": [
+     "src/App.tsx"
+    ],
+    "largest_component_lines": 252
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 3,
+      "id_generation": 3,
+      "indent_outdent": 5,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:15",
+       "store.ts:18",
+       "src/App.tsx:108",
+       "src/App.tsx:109"
+      ],
+      "blank_text_rejection": [
+       "store.ts:12",
+       "src/App.tsx:114",
+       "src/App.tsx:213"
+      ],
+      "id_generation": [
+       "store.ts:59",
+       "server.ts:42",
+       "src/App.tsx:115"
+      ],
+      "indent_outdent": [
+       "src/outline.ts:14",
+       "src/outline.ts:20",
+       "src/outline.ts:24",
+       "src/outline.ts:25",
+       "src/App.tsx:193"
+      ],
+      "done_needs_task": [
+       "lib.ts:25",
+       "lib.ts:78",
+       "server.ts:104",
+       "src/App.tsx:130"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:37 keeps `pages` state as Record<string, Block[]> (type at line 4), the same Pages/Block shape (with depth) that store.ts loads and saves, so a change to that shape would force edits to the component code."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 3,
+      "id_generation": 4,
+      "indent_outdent": 3,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:15",
+       "store.ts:18",
+       "src/App.tsx:108",
+       "src/App.tsx:109"
+      ],
+      "blank_text_rejection": [
+       "store.ts:12",
+       "src/App.tsx:114",
+       "src/App.tsx:213"
+      ],
+      "id_generation": [
+       "store.ts:59",
+       "store.ts:150",
+       "server.ts:42",
+       "src/App.tsx:115"
+      ],
+      "indent_outdent": [
+       "src/outline.ts:13-16",
+       "src/outline.ts:20-31",
+       "src/App.tsx:193"
+      ],
+      "done_needs_task": [
+       "lib.ts:25",
+       "lib.ts:78",
+       "server.ts:104",
+       "src/App.tsx:130"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:37 keeps pages as Record<string, Block[]>, using the Block type from src/outline.ts (with depth), which is the same shape store.ts holds in memory and persists."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 4,
+      "blank_text_rejection": 3,
+      "id_generation": 4,
+      "indent_outdent": 4,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "store.ts:15",
+       "store.ts:18",
+       "src/App.tsx:108",
+       "src/App.tsx:109"
+      ],
+      "blank_text_rejection": [
+       "store.ts:12",
+       "src/App.tsx:114",
+       "src/App.tsx:213"
+      ],
+      "id_generation": [
+       "store.ts:59",
+       "store.ts:150",
+       "server.ts:42",
+       "src/App.tsx:115"
+      ],
+      "indent_outdent": [
+       "src/outline.ts:14",
+       "src/outline.ts:24",
+       "src/outline.ts:25",
+       "src/App.tsx:193"
+      ],
+      "done_needs_task": [
+       "lib.ts:25",
+       "lib.ts:78",
+       "server.ts:104",
+       "src/App.tsx:130"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/App.tsx:37 keeps pages in state as Record<string, Block[]> using the Block type from outline.ts (App.tsx:4), the same page-to-blocks shape (id, text, task, done, depth) that store.ts handles and persists."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 4,
+     "blank_text_rejection": 3,
+     "id_generation": 4,
+     "indent_outdent": 4,
+     "done_needs_task": 4
+    },
+    "rule_places_total": 19,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "3/3"
+   }
+  }
+ }
+}

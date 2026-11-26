@@ -1,0 +1,51 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+2 sequences x 8 steps = 16 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261122-111636
+  bunnyhug-v2 opus   #0 step 0 build                          new 6/6 old 0/0  $0.755 187s  +398/-3 in 11 files
+  bunnyhug-v2 opus   #1 step 0 build                          new 6/6 old 0/0  $0.859 210s  +376/-6 in 14 files
+  bunnyhug-v2 opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.710 149s  +277/-73 in 8 files
+  bunnyhug-v2 opus   #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.753 181s  +202/-15 in 7 files  DENIALS 2
+  bunnyhug-v2 opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $1.110 254s  +261/-89 in 8 files
+  bunnyhug-v2 opus   #0 step 3 edit: page names               new 4/4 old 14/14  $0.579 110s  +51/-17 in 7 files
+  bunnyhug-v2 opus   #1 step 2 add: command line, live pages  new 6/6 old 9/9  $1.626 392s  +345/-67 in 12 files  DENIALS 2
+  bunnyhug-v2 opus   #1 step 3 edit: page names               new 4/4 old 14/14  $0.599 123s  +52/-15 in 4 files
+  bunnyhug-v2 opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $1.803 365s  +503/-56 in 23 files  DENIALS 2
+  bunnyhug-v2 opus   #1 step 4 add: tasks                     new 3/4 old 17/17  $1.017 202s  +372/-15 in 17 files
+  bunnyhug-v2 opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $1.050 223s  +241/-7 in 12 files
+  bunnyhug-v2 opus   #1 step 5 edit: undo                     new 6/6 old 19/20  $1.688 368s  +516/-45 in 18 files  DENIALS 3
+  bunnyhug-v2 opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.901 457s  +444/-108 in 12 files
+  bunnyhug-v2 opus   #1 step 6 add: outline                   new 5/7 old 24/25  $1.962 404s  +424/-91 in 11 files
+  bunnyhug-v2 opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.429 315s  +252/-13 in 8 files
+  bunnyhug-v2 opus   #1 step 7 edit: SQLite storage           new 3/3 old 28/31  $1.586 329s  +251/-197 in 9 files  DENIALS 1
+
+=== opus: bunnyhug-v2 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v2                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.807   199    392    12   374 
+1 add: edit and delete    |   100%   100%   0.731   165    284     8   552 
+2 add: command line, live |   100%   100%   1.368   323    381    10   755 
+3 edit: page names        |   100%   100%   0.589   116     68     6   786 
+4 add: tasks              |    50%   100%   1.410   283    473    20  1150 
+5 edit: undo              |   100%    50%   1.369   295    404    15  1460 
+6 add: outline            |    50%    50%   1.932   430    534    12  1766 
+7 edit: SQLite storage    |   100%    50%   1.507   322    356     8  1903 
+whole sequence:
+  bunnyhug-v2 total cost $9.71  change-step churn 2500 lines  green at every step 1/2  checks passing at the end 96%  denials 10  session errors 0

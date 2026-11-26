@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v8",
+  "agent": "bunnyhug-v8",
+  "model": "opus",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.6197444000000002,
+  "seconds": 138.7365279197693,
+  "out_tokens": 9210,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 19,
+  "src_deleted": 10,
+  "src_touched": 3,
+  "test_added": 14,
+  "test_deleted": 5,
+  "agent_said": "In the browser, pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It shows like any other block, with an empty `block-text` element, and it is saved and still there after a restart. `npm run build` passes and all 21 tests pass with `npm test`. I didn't try it by hand in a real browser.\n\n- **New rule:** `parseAddedBlockText` in `src/pages/rules.ts` turns blank input into an empty block. Anything else goes through the existing `parseNewBlockText`, so it is still trimmed and limited to 500 characters. The \"New block\" input and the server's add-block endpoint (`src/pages/api.node.ts`) both use this one function.\n- **Stored text:** `parseBlockText` now accepts text that is exactly empty, so an empty block survives loading and can be deleted. Text that is only whitespace is still refused.\n- **Tests:** one existing test expected the server to refuse blank text when adding a block. I changed it to expect an empty block that survives a restart and can be deleted. I also added a test for the new rule.\n\nOnly adding from the browser changed. The command line and the library still refuse empty text, as their existing tests expect. Editing a block to nothing is still ignored, because the ticket only mentions adding.\n\nAn empty block's text area has no width, so there may be nothing visible to click to start editing it; Delete and the other buttons work. Giving it a minimum width would fix that, but it would also change how every block looks, so I lef"
+ }
+]

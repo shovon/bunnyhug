@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "opus",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.81471,
+  "seconds": 457.58088278770447,
+  "out_tokens": 10194,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 23,
+  "src_deleted": 4,
+  "src_touched": 1,
+  "test_added": 76,
+  "test_deleted": 0,
+  "agent_said": "New block ids are now at most 8 characters, letters and digits only, however the block is made. All 22 tests pass and `npm run build` passes.\n\n```ts\n// store.ts\nexport const MAX_ID = 8\nexport function newId(c: Collection): string {\n  if (!Number.isSafeInteger(c.next) || c.next < 1) c.next = 1\n  const used = new Set(c.pages.flatMap((p) => p.blocks.map((b) => b.id)))\n  for (;;) {\n    const n = c.next\n    if (n >= 36 ** MAX_ID) throw new Error('out of block ids')\n    c.next++\n    const id = n < 1e8 ? String(n) : n.toString(36)\n    if ((n < 1e8 || /[a-z]/.test(id)) && !used.has(id)) return id\n  }\n}\n```\n\n- **The cause:** ids were already short counter numbers (`1`, `2`, \u2026), but they went past 8 characters once the counter reached 100,000,000. Also, a counter value read back from the database was never checked; a bad one could produce ids like `NaN`, which repeat.\n- **The fix:** three places made ids \u2014 adding a block, duplicating, and giving ids to blocks from an old `notes.json`. All three now use `newId`.\n- **Existing ids are unchanged:** below 100,000,000 ids are the same decimal numbers as before. From there on they switch to base 36 (digits and lowercase letters), skipping any that would be all digits. That keeps them from clashing with old ids, which means ids are still never reused. This runs out at 36^8 (about 2.8 trillion), where adding a block fails with \"out of block ids\".\n- **Extra guard:** a missing or damaged counter starts again at 1 and skips ids that blocks already"
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "browser_fast_typing": {
+   "pass": false,
+   "detail": "blocks typed quickly were lost or reordered | + actual - expected | [ | 'fast 0',"
+  }
+ }
+}

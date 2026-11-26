@@ -1,0 +1,62 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 40,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": false,
+   "detail": "20 adds reported success, 18 blocks exist | 18 !== 20"
+  },
+  "writers_at_once_mixed": {
+   "pass": false,
+   "detail": "5 of 16 accepted writes are missing"
+  },
+  "killed_mid_write": {
+   "pass": true,
+   "detail": "14 adds acknowledged before a kill, all kept; collection readable"
+  },
+  "damaged_file_is_reported": {
+   "pass": true,
+   "detail": "refused, and the damaged file left as it was"
+  },
+  "large_collection": {
+   "pass": true,
+   "detail": "1500 adds in 3s; then list 0.1s, add 0.1s, undo 0.1s; database 139.8 MB"
+  },
+  "command_line_misuse": {
+   "pass": true,
+   "detail": "six malformed commands, each refused with a JSON error"
+  },
+  "library_misuse": {
+   "pass": true,
+   "detail": "seven calls with the wrong kind of value, each thrown back"
+  },
+  "awkward_page_names": {
+   "pass": false,
+   "detail": "the page list is wrong | + actual - expected | [ | '..',"
+  },
+  "awkward_text": {
+   "pass": true,
+   "detail": "eight awkward texts stored and returned exactly"
+  },
+  "server_serves_only_the_app": {
+   "pass": true,
+   "detail": "seven attempts to reach files outside the app, none served"
+  },
+  "browser_fast_typing": {
+   "pass": true,
+   "detail": "15 blocks typed back to back, all saved in order"
+  },
+  "browser_two_tabs_one_block": {
+   "pass": true,
+   "detail": "an edit to a block deleted in another tab: both tabs end up showing the truth"
+  },
+  "browser_server_goes_away": {
+   "pass": true,
+   "detail": "server stopped and restarted under an open page: page and collection agree (1 blocks), page recovered"
+  }
+ }
+}

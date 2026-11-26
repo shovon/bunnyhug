@@ -1,0 +1,3 @@
+/bunnyhug-benchmark/fastapi-benchmark/opus_oneoff.sh: line 17: 97534 Terminated: 15          ( while sleep 60; do
+    d=$(ls -d $R/2026*/ 2>/dev/null | tail -1); [ -n "$d" ] && [ -e $d/results.json ] || continue; over=$(python3 -c "import json,sys; print(int(sum((r.get('cost') or 0) for r in json.load(open('$d/results.json'))['results'])>80))"); [ "$over" = 1 ] && { echo "over \$80: stopping" >> $R/opus-full.log; pkill -f "run.py --task tmpl-fe-datepicker,tmpl-fe-colorpicker.* --models opus --runs 2"; break; };
+done )

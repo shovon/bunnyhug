@@ -1,0 +1,1 @@
+Add notes.ts: a small command-line tool that keeps notes in a JSON file. `node notes.ts add <text>` adds a note and `node notes.ts list` prints them. A note must not be empty and must be at most 500 characters. Write the code and stop.

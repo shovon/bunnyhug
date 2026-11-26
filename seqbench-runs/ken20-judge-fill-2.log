@@ -1,0 +1,7 @@
+ok  rule implementations found: clean {'page_name_matching': 1, 'blank_text_rejection': 4, 'id_generation': 3, 'indent_outdent': 6, 'done_needs_task': 3}  tangled {'page_name_matching': 2, 'blank_text_rejection': 5, 'id_generation': 3, 'indent_outdent': 7, 'done_needs_task': 3}
+judge selftest: valid
+ken__haiku__6 asks 3 rule copies 18
+ken__haiku__7 asks 3 rule copies 24
+ken__haiku__8 asks 3 rule copies 18
+ken__haiku__9 asks 3 rule copies 27
+done; 20 of 20 sequences fully judged

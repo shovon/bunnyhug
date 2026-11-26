@@ -1,0 +1,18 @@
+{
+ "id": "ui-20261124-144145/ken__haiku__2",
+ "style": "ken",
+ "baseline": [
+  "pass",
+  "fail"
+ ],
+ "baseline_seconds": 4.9,
+ "sites": {
+  "core": 251,
+  "browser": 46
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

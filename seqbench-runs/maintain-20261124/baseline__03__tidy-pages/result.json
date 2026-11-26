@@ -1,0 +1,27 @@
+{
+ "id": "ui-20261123-124603/baseline__haiku__3",
+ "built_by": "baseline",
+ "n": 3,
+ "ticket": "tidy-pages",
+ "cost": 0.01045183,
+ "seconds": 30.15139389038086,
+ "out_tokens": 4336,
+ "denials": 0,
+ "session_error": false,
+ "turns": 9,
+ "tokens_read": 261488,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 9,
+ "src_deleted": 1,
+ "src_touched": 1,
+ "test_added": 0,
+ "test_deleted": 0
+}

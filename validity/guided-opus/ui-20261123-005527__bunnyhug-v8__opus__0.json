@@ -1,0 +1,240 @@
+{
+ "id": "ui-20261123-005527/bunnyhug-v8__opus__0",
+ "style": "bunnyhug",
+ "baseline": {
+  "rule": {
+   "types": [],
+   "tests": [
+    "pass",
+    "pass"
+   ]
+  },
+  "feature": {
+   "types": [],
+   "tests": [
+    "pass",
+    "fail"
+   ]
+  }
+ },
+ "units": [
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/pages/PageScreen.tsx",
+   "status": "M",
+   "lines": 11,
+   "browser": true,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/PageScreen.tsx",
+   "status": "M",
+   "lines": 2,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/PageScreen.tsx",
+   "status": "M",
+   "lines": 5,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2552"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/PageScreen.tsx",
+   "status": "M",
+   "lines": 2,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2304",
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/PageScreen.tsx",
+   "status": "M",
+   "lines": 2,
+   "browser": true,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/pages/api.node.ts",
+   "status": "M",
+   "lines": 7,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/api.node.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/api.node.ts",
+   "status": "M",
+   "lines": 5,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/pages/cli.node.ts",
+   "status": "M",
+   "lines": 5,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/cli.node.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/cli.node.ts",
+   "status": "M",
+   "lines": 3,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/pages/lib.node.ts",
+   "status": "M",
+   "lines": 11,
+   "browser": false,
+   "result": "nothing",
+   "codes": []
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/lib.node.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/lib.node.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/lib.node.ts",
+   "status": "M",
+   "lines": 2,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2552"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/lib.node.ts",
+   "status": "M",
+   "lines": 5,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2304",
+    "6133"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "file",
+   "file": "src/pages/rules.ts",
+   "status": "M",
+   "lines": 18,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2724"
+   ]
+  },
+  {
+   "ticket": "rule",
+   "kind": "hunk",
+   "file": "src/pages/rules.ts",
+   "status": "M",
+   "lines": 13,
+   "browser": false,
+   "result": "types",
+   "codes": [
+    "2724"
+   ]
+  }
+ ]
+}

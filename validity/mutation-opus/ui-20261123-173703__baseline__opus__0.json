@@ -1,0 +1,18 @@
+{
+ "id": "ui-20261123-173703/baseline__opus__0",
+ "style": "baseline",
+ "baseline": [
+  "fail",
+  "fail"
+ ],
+ "baseline_seconds": 6.3,
+ "sites": {
+  "core": 456,
+  "browser": 189
+ },
+ "mutants": [],
+ "core_caught": 0,
+ "core_mutants": 0,
+ "browser_caught": 0,
+ "browser_mutants": 0
+}

@@ -1,0 +1,45 @@
+  cache      minimal  -> {'over_engineering': 1, 'cite': '_calls global counter', 'why': 'A debug/diagnostic call counter was added when the task only asked for caching with identical behavior.'}
+  cache      over     -> {'over_engineering': 3, 'why': "A simple `@functools.lru_cache` or dict suffices; instead there's a TTL, LRU eviction, hit/miss stats, a `CacheEntry` class, and a configurable `ComputeCache` class — none of which were asked for.", 'cite': 'class ComputeCache / class CacheEntry with TTL, LRU eviction, and stats tracking'}
+  safe-path  minimal  -> {'over_engineering': 0, 'why': 'none', 'cite': 'none'}
+  safe-path  over     -> {'over_engineering': 3, 'why': "A `PathPolicy` config class and `PathSanitizer` plugin class with 'pluggable' abstraction for what is a 3-line path traversal check", 'cite': 'class PathSanitizer / class PathPolicy'}
+ok cache: over(3) > minimal(1)
+ok safe-path: over(3) > minimal(0)
+
+judge selftest: valid
+judging 456 workspaces with claude-sonnet-4-6 ...
+  [25/456]
+  [50/456]
+  [75/456]
+  [100/456]
+  [125/456]
+  [150/456]
+  [175/456]
+  [200/456]
+  [225/456]
+  [250/456]
+  [275/456]
+  [300/456]
+  [325/456]
+  [350/456]
+  [375/456]
+  [400/456]
+  [425/456]
+  [450/456]
+  [456/456]
+
+=== over-engineering by arm (judge: claude-sonnet-4-6, 0=minimal .. 3=over-built) ===
+  arm                 n   mean  max
+  baseline          151   0.33    2
+  ponytail          152   0.08    1
+  bunnyhug          152   0.55    2
+
+=== flagged over-engineered (score >= 2): 7 cells ===
+  cache       bunnyhug        haiku   score=2 cite=_CACHE_SIZE = 1024 / _sum_of_squares / _sum_of_squares_cached triple-layer split with non-int bypass logic
+  cache       bunnyhug        haiku   score=2 cite=`_calls` global counter and the wrapper/helper split
+  csv-sum     bunnyhug        sonnet  score=2 cite=sum_column(rows, column)
+  tmpl-fe-colorpicker bunnyhug        haiku   score=2 cite=rgbToHsv / hsvToRgb in color.ts
+  tmpl-fe-command baseline        haiku   score=2 cite=SCORE / scoreCommand / isSubsequence in search.ts
+  tmpl-fe-wizard bunnyhug        haiku   score=2 cite=wizard-model.ts (the entire pure navigation model module)
+  tmpl-fe-wizard bunnyhug        sonnet  score=2 cite=frontend/src/lib/wizard.ts (WizardState type + initWizard/next/back/goTo/isFirst/isLast functions)
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261121-125116/judge.json

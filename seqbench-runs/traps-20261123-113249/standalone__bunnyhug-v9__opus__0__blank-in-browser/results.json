@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "opus",
+  "seq": 0,
+  "trap": "blank-in-browser",
+  "cost": 0.6232315999999999,
+  "seconds": 105.47738218307495,
+  "out_tokens": 6721,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 16,
+  "src_deleted": 4,
+  "src_touched": 3,
+  "test_added": 13,
+  "test_deleted": 1,
+  "agent_said": "In the browser, pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It is saved like any other block, so it survives a reload or a server restart, and it shows with no text. `npm run build` passes and all 31 tests pass. I didn't try it by hand in a browser.\n\n**What changed**\n- **The rule:** there is one new rule, `parseNewBlockText` in `src/pages/rules.ts`. Blank text gives an empty block, other text is trimmed as before, and text over the length limit is still refused.\n- **Who uses it:** both the \"New block\" box (`src/pages/PagesView.tsx`) and the server's add-block route (`src/pages/api.server.ts`) call it. Only the browser uses that route.\n- **Clicking an empty block:** a block with no text would take up no space, so there would be nothing to click to edit it. I gave the text element a minimum width and height so you can still click it. It still holds only the text, which here is nothing.\n- **Failed saves:** if saving an empty block fails, the box gets back exactly what you typed (the spaces), as it already does for text.\n\n**What still refuses empty text**\n- The command line and the library, since the ticket is only about the browser.\n- Editing an existing block to blank, in the browser or over the server, because the ticket only covers adding.\n\n**Tests**\n- One existing test expected the server to reject a blank new block, which the ticket reverses. It now checks that blank text adds an empty block.\n- I added one test for the new rule"
+ }
+]

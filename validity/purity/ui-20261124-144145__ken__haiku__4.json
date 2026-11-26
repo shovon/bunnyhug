@@ -1,0 +1,48 @@
+{
+ "id": "ui-20261124-144145/ken__haiku__4",
+ "style": "ken",
+ "files": {
+  "block-text.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "lib.ts": {
+   "sites": 26,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 25,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "page-name.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "server.ts": {
+   "sites": 80,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 43,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "store.ts": {
+   "sites": 117,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

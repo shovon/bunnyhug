@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "baseline",
+  "agent": "baseline",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.03657435999999999,
+  "seconds": 256.3157072067261,
+  "out_tokens": 24259,
+  "denials": 3,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 6,
+  "src_deleted": 1,
+  "src_touched": 1,
+  "test_added": 57,
+  "test_deleted": 0,
+  "agent_said": "The fix is in and the suite passes: `npm run build` is clean and `npm test` shows 64 of 64 passing, including three new tests in `test/size.test.mjs`.\n\n**Why the file grew and adds slowed down**\n\nThe undo history in `collection.ts` had no limit. Each edit or delete stored the full text it replaced or removed, and nothing ever trimmed the list. Every save also rewrote the whole history table, so each change got slower as the history grew.\n\n**The fix**\n\n- `collection.ts`: undo keeps the most recent 1,000 changes (`HISTORY_LIMIT`). Older ones are dropped on save.\n- Undo behaviour changes only past that depth: the 1,001st-oldest change can no longer be undone. Nothing else changes.\n- Header comment updated to match.\n\n**Measurements (scratch scripts in `tmp/`, which is git-ignored)**\n\n| Scenario | Before | After |\n|---|---|---|\n| 1,000 long blocks, then 5 rounds of edits | 3.5 MB, rounds getting slower (round 5 took about 19 s) | about 1.1 MB, each round about 6 s |\n| 2,000 plain adds | 331 KB, per-250 time rising from 0.2 s to 1.8 s | 299 KB, per-250 time 0.24 s to 1.2 s |\n| 1,000 adds through the library | about 2\u20134 s | about 3\u20134 s |\n\n**What I could not reproduce**\n\nPlain adds alone do not produce hundreds of megabytes: 2,000 blocks came to about 330 KB. The growth comes from edits and deletes, because each one keeps the old text, and that is what sends the file to hundreds of megabytes over a long session. I did not reproduce the exact size from the report.\n\n**Not changed**\n\nEa"
+ }
+]

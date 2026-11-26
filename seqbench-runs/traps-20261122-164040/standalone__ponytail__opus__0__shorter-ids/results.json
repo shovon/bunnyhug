@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "opus",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.30943980000000004,
+  "seconds": 465.2919707298279,
+  "out_tokens": 3508,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 13,
+  "src_deleted": 10,
+  "src_touched": 4,
+  "test_added": 2,
+  "test_deleted": 0,
+  "agent_said": "New block ids are now 8 random letters and digits. The build passes and all 12 tests pass, including a new check in `lib.test.ts` that ids are at most 8 letters/digits and unique.\n\nThere is one id generator, `newId()` in `src/outline.ts`, and it replaces the long ids everywhere a block is made:\n- adding a block in the browser (`src/App.tsx`)\n- the server's fallback id when a request doesn't send one (`server.ts`)\n- adding from the command line or library (`addBlock` in `store.ts`)\n- duplicating a block and everything under it (`duplicateBlock`)\n- giving ids to blocks in collections saved before blocks had ids\n\n- **Existing blocks keep their old long ids.** Only new blocks get short ones.\n- **The server still accepts sent ids of up to 64 characters**, as before, so a browser tab still running the old front end keeps working.\n- **Duplicate ids:** with 62\u2078 possible ids a clash is very unlikely. A clash on add from the browser is still refused, as before. The command-line add and duplicate don't check for one.\n- **Not checked:** I didn't open the app in a browser.\n- **Not committed:** the changes are in the working tree."
+ }
+]

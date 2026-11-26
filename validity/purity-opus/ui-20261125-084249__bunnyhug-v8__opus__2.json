@@ -1,0 +1,108 @@
+{
+ "id": "ui-20261125-084249/bunnyhug-v8__opus__2",
+ "style": "bunnyhug",
+ "files": {
+  "lib.ts": {
+   "sites": 4,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 1,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 13,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/lib/fileLock.node.ts": {
+   "sites": 13,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/lib/sendQueue.ts": {
+   "sites": 1,
+   "class": "browser",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/lib/sqlite.node.ts": {
+   "sites": 9,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/library/library.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/PagesApp.tsx": {
+   "sites": 45,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/api.ts": {
+   "sites": 139,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/cli.ts": {
+   "sites": 41,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages/fileStore.node.ts": {
+   "sites": 2,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/pages/rules.ts": {
+   "sites": 172,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/TasksView.tsx": {
+   "sites": 25,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/tasks/api.ts": {
+   "sites": 16,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/tasks/rules.ts": {
+   "sites": 3,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/undo/UndoButton.tsx": {
+   "sites": 23,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/undo/api.ts": {
+   "sites": 8,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  }
+ }
+}

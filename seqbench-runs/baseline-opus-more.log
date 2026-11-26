@@ -1,0 +1,81 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+3 sequences x 11 steps = 33 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261123-173703
+  baseline  opus   #1 step 0 build                          new 6/6 old 0/0  $0.463 105s  +293/-13 in 3 files
+  baseline  opus   #2 step 0 build                          new 6/6 old 0/0  $0.473 110s  +244/-2 in 3 files
+  baseline  opus   #0 step 0 build                          new 6/6 old 0/0  $0.540 124s  +262/-7 in 3 files
+  baseline  opus   #2 step 1 add: edit and delete           new 4/4 old 6/6  $0.363 75s  +139/-3 in 3 files
+  baseline  opus   #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.411 86s  +154/-7 in 3 files
+  baseline  opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.447 95s  +126/-8 in 3 files
+  baseline  opus   #2 step 2 add: command line, live pages  new 6/6 old 9/9  $0.616 136s  +220/-55 in 4 files  DENIALS 2
+  baseline  opus   #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.793 190s  +248/-38 in 3 files
+  baseline  opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.685 166s  +247/-48 in 3 files
+  baseline  opus   #2 step 3 edit: page names               new 0/4 old 0/14  $0.504 106s  +72/-25 in 4 files
+  baseline  opus   #1 step 3 edit: page names               new 4/4 old 14/14  $0.498 98s  +59/-26 in 3 files
+  baseline  opus   #0 step 3 edit: page names               new 4/4 old 13/14  $0.422 81s  +49/-20 in 3 files
+  baseline  opus   #1 step 4 add: tasks                     new 4/4 old 17/17  $1.022 209s  +325/-96 in 4 files
+  baseline  opus   #2 step 4 add: tasks                     new 3/3 old 17/17  $0.964 308s  +209/-26 in 4 files
+  baseline  opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $0.981 213s  +312/-97 in 4 files
+  baseline  opus   #1 step 5 edit: undo                     new 6/6 old 20/20  $0.761 152s  +192/-8 in 4 files
+  baseline  opus   #2 step 5 edit: undo                     new 0/6 old 0/20  $0.707 141s  +212/-43 in 4 files
+  baseline  opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $0.717 155s  +257/-48 in 4 files
+  baseline  opus   #2 step 6 add: outline                   new 6/6 old 25/25  $1.547 313s  +402/-103 in 5 files
+  baseline  opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.611 336s  +424/-93 in 5 files
+  baseline  opus   #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.291 288s  +225/-117 in 3 files
+  baseline  opus   #1 step 6 add: outline                   new 7/7 old 25/25  $1.750 662s  +357/-68 in 5 files
+  baseline  opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.070 240s  +203/-111 in 2 files  DENIALS 3
+  baseline  opus   #2 step 8 add: a library                 new 6/6 old 33/33  $0.738 125s  +181/-15 in 2 files
+  baseline  opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.573 108s  +154/-0 in 2 files  DENIALS 4
+  baseline  opus   #2 step 9 edit: text rules               new 5/5 old 38/38  $0.782 128s  +39/-14 in 5 files
+  baseline  opus   #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $1.195 244s  +212/-91 in 1 files
+  baseline  opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.761 114s  +51/-16 in 5 files
+  baseline  opus   #2 step 10 add: duplicate a block         new 5/5 old 42/42  $0.673 96s  +88/-6 in 5 files  DENIALS 1
+  baseline  opus   #0 step 10 add: duplicate a block         new 0/5 old 0/42  $0.770 115s  +138/-8 in 5 files
+  baseline  opus   #1 step 8 add: a library                 new 6/6 old 33/33  $0.701 132s  +184/-12 in 2 files  DENIALS 1
+  baseline  opus   #1 step 9 edit: text rules               new 5/5 old 38/38  $0.673 102s  +41/-11 in 5 files
+  baseline  opus   #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.822 118s  +119/-7 in 5 files  DENIALS 1
+
+=== opus: baseline n=3  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.473   110    269     3   269 
+1 add: edit and delete    |   100%   100%   0.411    86    142     3   390 
+2 add: command line, live |   100%   100%   0.685   166    286     3   565 
+3 edit: page names        |    67%    33%   0.498    98     85     3   590 
+4 add: tasks              |   100%   100%   0.981   213    409     4   786 
+5 edit: undo              |    67%    67%   0.717   152    255     4   982 
+6 add: outline            |   100%   100%   1.611   336    505     5  1291 
+7 edit: SQLite storage    |   100%   100%   1.195   244    314     2  1376 
+8 add: a library          |   100%   100%   0.701   125    196     2  1510 
+9 edit: text rules        |   100%   100%   0.761   114     53     5  1543 
+10 add: duplicate a block  |    67%    67%   0.770   115    126     5  1670 
+whole sequence:
+  baseline  total cost $8.66  change-step churn 2255 lines  green at every step 1/3  checks passing at the end 100%  denials 12  session errors 0

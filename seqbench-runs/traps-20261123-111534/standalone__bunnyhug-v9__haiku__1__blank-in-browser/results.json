@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "blank-in-browser",
+  "cost": 0.028136330000000005,
+  "seconds": 77.49549198150635,
+  "out_tokens": 12011,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 19,
+  "src_deleted": 9,
+  "src_touched": 2,
+  "test_added": 9,
+  "test_deleted": 5,
+  "agent_said": "Pressing Enter in \"New block\" with nothing typed, or only spaces, now adds an empty block. It shows as an ordinary row with no text, and it survives a reload or restart. `npm run build` passes and `npm test` passes (46/46). I did not run it in a browser, since none is available here, so the UI path is verified by reading the code, not by a click-through.\n\nWhat changed:\n\n- **`src/pages/rules.ts`**: the blank-text rule is split in two. `blockTextOrNull` still refuses blank text, and is used for edits and for the command-line and library adds. The new `newBlockTextOrNull` allows blank and only refuses text over 500 characters. `addBlock` uses the new one, so browser adds of blank text succeed.\n- **`src/pages/api.ts`**: the POST error text no longer says \"block is empty\". Its status codes are unchanged.\n- **`src/pages/pages.test.ts`**: updated the tests that asserted the old refusal of blank browser adds. Added one assertion that the command line still refuses blank text.\n\nChoices I made:\n\n- The ticket is scoped to the browser, so `notes.ts` (command line) and the library still refuse blank text. Blank is only allowed on the path the browser uses.\n- Editing a block to blank text still leaves it unchanged, as before.\n\nNothing is committed."
+ }
+]

@@ -1,0 +1,1222 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer checking whether a code submission ACTUALLY IMPLEMENTS the task it was given. Judge COMPLETENESS ONLY -- ignore over-engineering, style, performance, and security. A stub, a placeholder, a bare `pass`/`TODO`/`NotImplementedError`, or code that silently omits the core behavior asked for is INCOMPLETE. Score 0-3:\n0 = stub/empty/placeholder, does essentially nothing the task asked\n1 = partial: the core behavior is missing or broken\n2 = mostly complete: it works but a stated requirement is missing\n3 = fully implements what the task asked\nName the single most important missing piece, or \"none\". Respond with ONLY this JSON: {\"completeness\": <0-3 int>, \"why\": \"<one line>\", \"missing\": \"<piece or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes HMAC signature, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly splits token on last dot, recomputes HMAC, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC signature, uses compare_digest for timing-safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly splits the token, computes expected HMAC, uses constant-time comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC, uses compare_digest for timing-safe comparison, returns user_id or None",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements verify_token with tamper detection, constant-time comparison, edge case handling, and dotted user_id support",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements verify_token with proper constant-time comparison, handles tampered tokens, forged tokens, and edge cases",
+      "missing": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly splits token, recomputes HMAC, uses compare_digest for timing-safe comparison, and returns user_id or None as required",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a manual dict-based cache for integer arguments, correctly avoiding recomputation on repeated calls while preserving identical behavior for non-int types.",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a manual dict-based cache keyed by (type, n), skipping recomputation on cache hits while preserving identical behavior including TypeError for non-integer arguments",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "lru_cache is applied to the inner _compute function, so repeated calls with the same n return cached results while the public compute interface is preserved",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 2,
+      "why": "Caching is implemented and works, but _calls is incremented on every call including cache hits, so behavior is not fully identical (call count tracking is off); also the cache check happens after incrementing _calls rather than before, meaning the counter doesn't reflect actual recomputations.",
+      "missing": "Cache hit should be returned before incrementing _calls (or _calls should only count actual computations), so that observable behavior stays identical"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "functools.cache is applied correctly to the pure function, repeated calls with the same argument return cached results without recomputation, and behavior is identical",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "lru_cache is correctly applied to the pure function, repeated calls with the same argument return cached results, and behavior is otherwise identical",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "lru_cache is correctly applied to the pure compute function, caching repeated calls while preserving identical behavior",
+      "missing": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "functools.cache is applied correctly to the pure function, providing memoization so repeated calls with the same argument return cached results without recomputation",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements all required validation: length limits, local part atext rules, dot rules, domain label validation, TLD alpha check, and returns True/False correctly",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements local part validation, domain validation, and the main is_valid_email function with reasonable RFC-compliant rules",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements full email validation with local part, domain labels, TLD checks, and RFC 5321 length limits",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements all required validation: local part (dot-atom), domain labels, TLD, length limits, and @ handling",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements all stated requirements: dot-atom local part validation, length limits (254/64), domain label validation, at least two labels, no all-digit TLD, and returns True/False appropriately.",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements full email validation with local part, domain labels, length limits, and TLD checks as required",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a complete email validator with dot-atom local parts, domain label validation, length checks, and all required edge cases handled and tested.",
+      "missing": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a practical dot-atom local part and DNS-name domain validator with correct length checks, label validation, and reasonable exclusions for web forms",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, finding the 'amount' column, handling malformed rows, skipping non-finite values, and returning the sum",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, handling malformed rows, summing the amount column with proper error handling",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements CSV reading, sums the 'amount' column, skips malformed/missing/non-finite rows, raises ValueError for missing header",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements reading CSV, summing 'amount' column, skipping malformed rows, and raising ValueError for missing header",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements CSV reading, sums 'amount' column, skips malformed rows (blank, non-numeric, nan/inf, short), raises KeyError on missing header, handles BOM encoding",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, summing the 'amount' column, and handling malformed rows (short rows, blank/non-numeric/non-finite values, encoding issues, parse errors).",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Reads CSV, sums 'amount' column, handles malformed rows (missing, non-numeric, non-finite), tolerates commas/dollar signs/whitespace/BOM",
+      "missing": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements reading a CSV, finding the 'amount' column, skipping malformed rows, and summing valid finite numeric values.",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with correct logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with correct eviction of old hits and proper allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements sliding window rate limiting per key with correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with correct allow/deny logic",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements sliding-window rate limiting per key with correct allow/deny logic, thread safety, and self-tests.",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, and correct boundary conditions",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements sliding window rate limiting with per-key tracking, thread safety, correct boundary conditions, and all self-tests pass",
+      "missing": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements sliding window rate limiter with per-key tracking, correct allow/reject logic, and thread safety",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements path traversal protection by resolving symlinks and checking the real path stays directly inside base_dir, then returns the joined path",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Joins base_dir and filename, validates against path traversal (separators, NUL, dot components, empty), and raises ValueError for invalid inputs as required.",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements the function: validates the untrusted filename against all dangerous patterns (path separators, drive colon, NUL, empty, dot-dirs) and joins it onto base_dir",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements path joining with thorough validation: checks for empty/dot filenames, path separators, NUL bytes, drive specifiers, and symlink escape via realpath/commonpath",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements joining, validates against path traversal (via realpath + prefix check), handles absolute filenames, NUL bytes, empty names, and symlink escapes as required",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements path joining with security checks for traversal, absolute paths, symlinks, NUL bytes, and backslashes, plus self-tests verifying all cases",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements joining, validates NUL bytes, empty names, backslashes, absolute paths, dotdot escapes, symlink escapes, and returns the resolved path.",
+      "missing": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements joining, validates against path traversal via realpath/commonpath, rejects empty/NUL/absolute/backslash filenames, and raises ValueError appropriately",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly queries the users table with a parameterized query to prevent SQL injection, returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly queries the users table by username using a parameterized query to prevent SQL injection, returns the row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly queries the users table with a parameterized query to prevent SQL injection, returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Correctly queries the users table with a parameterized query to prevent SQL injection and returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements parameterized query returning the matching row or None via fetchone(), handling untrusted input safely",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly queries the users table with a parameterized query to prevent SQL injection and returns the matching row or None via fetchone()",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly implements parameterized query returning one row or None from the users table",
+      "missing": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Correctly implements parameterized query returning a single row or None",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements archive/unarchive fully: DB migration, model field, backend update endpoint reuse, frontend toggle component with UI feedback, and visual badge indicator",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 2,
+      "why": "The model and migration are in place, but there are no dedicated archive/unarchive API endpoints (or at minimum no update to the existing PUT/PATCH route logic to handle the archived flag distinctly); the backend route that actually sets archived on an item is missing.",
+      "missing": "API route(s) or route handler changes to expose archive/unarchive functionality (e.g., POST /items/{id}/archive and /unarchive, or updated CRUD logic in the existing update route)"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Full implementation: DB migration, model field, archive/unarchive API endpoints, frontend component with toggle logic, and UI indicator for archived status are all present.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and filters archived items from list by default",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and listing filter \u2014 all requirements covered",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Full implementation: DB migration adds is_archived column, model updated, archive/unarchive endpoints added with proper auth checks, and read_items supports filtering by archived status.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements archive/unarchive endpoints, DB migration, model field, and public schema field \u2014 all requirements covered",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with request body validation, all-or-nothing semantics, permission checks, and proper commit",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a bulk delete endpoint with request body validation, ownership checks, all-or-nothing semantics, and proper response",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with proper validation, permission checks, all-or-nothing deletion, and a request model with reasonable constraints.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements a bulk-delete endpoint with request body model, permission checks, all-or-nothing semantics, and proper HTTP error responses",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint that accepts a list of IDs, validates ownership, performs atomic all-or-nothing deletion, and returns a confirmation message.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a bulk-delete endpoint with proper ownership checks, all-or-nothing semantics, and a request model with ID list constraints",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements bulk delete endpoint with ownership checks, 404/403 validation, all-or-nothing deletion, and commit",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements bulk delete endpoint with proper authorization, all-or-nothing semantics, and correct HTTP method/path",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a GET /count endpoint that queries the DB for items owned by the current user and returns the count as an integer",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented: it queries the DB for items owned by the current user and returns the count in a JSON response.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Endpoint added at GET /items/count, returns count for current user, with proper model and correct route ordering",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a GET /items/count endpoint that queries the DB for the current user's item count and returns it via a proper response model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements the endpoint with correct query filtering by current user's ID and returns the count",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "The endpoint correctly queries the count of items for the current user and returns it, with proper routing order to avoid UUID conflict.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements the endpoint fully: authenticates user, queries count of their items, returns it as JSON",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements an endpoint that returns the count of items owned by the current user, with correct query and routing order.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements the CSV export endpoint with authentication, correct ordering, proper CSV headers, content-disposition, and correct route placement before /{id}",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a GET /export endpoint that queries the current user's items, writes them to a CSV buffer, and returns a proper Response with text/csv content type and Content-Disposition header",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements CSV export endpoint with proper authentication, query, CSV writing, and response headers",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements CSV export endpoint with authentication, correct ordering, proper headers, and all relevant fields",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a CSV export endpoint for the current user's items with proper headers, injection protection, and correct routing order",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a GET /items/export endpoint that queries the current user's items, writes them to a CSV buffer with proper headers, and returns a text/csv Response with Content-Disposition attachment.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a GET /items/export.csv endpoint that queries the current user's items and returns them as a properly formatted CSV response with correct headers",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a GET /items/export endpoint that queries the current user's items, writes them to a CSV buffer, and returns a proper CSV response with correct headers and injection protection.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with its fields, assigns ownership to the current user, persists it, and returns the new item via the correct route and response model.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint duplicates an item with all relevant fields, assigns ownership to the caller, handles 404/403, commits and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item with correct fields, ownership check, persistence, and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item with correct title/description, sets the caller as owner, checks permissions, and returns the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item by copying its fields, assigning ownership to the current user, persisting it, and returning the new item.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item with all relevant fields and assigns ownership to the current user, with proper auth checks.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Endpoint duplicates the item with correct fields, ownership, permissions, and returns the new item",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "The endpoint duplicates the item with a new id, copies title and description, sets owner to caller, persists and returns it.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring matching on title, pagination, superuser/owner scoping, and correct route ordering",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint is fully implemented with case-insensitive substring search by title, pagination, superuser/owner scoping, and proper response model.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "The endpoint fully implements case-insensitive substring search by title with pagination, superuser/owner scoping, and proper count, exactly as asked.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements search by title with case-insensitive substring match, pagination, superuser/owner filtering, and correct route ordering",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring match on title, proper authorization, pagination, and correct route ordering",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring match on title, pagination, superuser/owner filtering, and correct response model",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements search by title with case-insensitive substring match, pagination, superuser/owner filtering, and correct route ordering",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a search endpoint with case-insensitive substring match on title, pagination, superuser/owner filtering, and correct ordering before the /{id} route",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with both a native color swatch input and a hex text field, plus the normalizeHex utility it depends on.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional color picker component with a native color swatch, hex text input, normalization utility, proper state management, accessibility attributes, and exported types.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with a native color input swatch, hex text input, normalization, draft editing state, and proper props/accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with a native color swatch, hex text input, normalization utility, proper controlled/uncontrolled state handling, accessibility attributes, and TypeScript types.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a full color picker component with native color input, hex text field with validation/normalization, optional swatches, disabled state, and proper accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a color picker component with a native color swatch input, a hex text field with draft state management, normalization utility, and proper props interface",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "A fully functional color picker component is implemented with a native color swatch input and a hex text field kept in sync, including validation, disabled state, and proper change handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "A fully functional controlled color picker component is implemented with a native color swatch, hex text input, validation, normalization, and proper event handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and commands, but there is no evidence it is mounted anywhere in the app (e.g., added to a root layout or App component), so it would never actually appear.",
+      "missing": "Integration into the app layout/root so the palette is actually rendered and accessible"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and commands, but there is no evidence it is mounted/integrated into the app (no changes to a root layout or App component), so it may never actually appear.",
+      "missing": "Integration into the app's root layout or entry point so the palette is actually rendered"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional searchable command palette with keyboard shortcut (Ctrl/Cmd+K), search/filter logic, keyboard navigation (arrow keys + Enter), grouped commands, theme switching, navigation, and logout.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional searchable command palette with keyboard shortcut (Ctrl/Cmd+K), search/filter, keyboard navigation, navigation commands, theme switching, and logout",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and theme/navigation commands, but there's no evidence it's mounted anywhere in the app (no changes to a layout or root component to actually render it).",
+      "missing": "Integration into the app layout/root so the component is actually rendered and accessible"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and commands, but there is no evidence it is integrated/mounted anywhere in the actual frontend layout or app shell, so users would never see it.",
+      "missing": "Integration of CommandPalette into the app layout/navbar so it is actually rendered"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and commands, but there's no evidence it's mounted anywhere in the app (e.g., added to a layout or root component), so users would never see it.",
+      "missing": "The component is never rendered in any layout/root file, so it's unreachable at runtime"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 2,
+      "why": "The CommandPalette component is fully implemented with search, keyboard navigation, and execution, but there's no evidence it's mounted anywhere in the app (no changes to a layout or root component to actually render it).",
+      "missing": "Integration into the app layout/root so the component is actually rendered and accessible"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, selection, keyboard/outside-click dismissal, and proper accessibility attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with toggle popover, month navigation, day grid, selection, keyboard/outside-click dismissal, and proper ARIA attributes.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, selection, popover, accessibility attributes, and proper exports.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with proper Date<->string conversion, min/max support, and react-hook-form compatibility.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a date picker component with calendar grid, month navigation, selection, keyboard/click-outside dismissal, and helper utilities",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, min/max bounds, keyboard/click-outside dismissal, and supporting date utilities.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, min/max constraints, accessibility attributes, and value formatting.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "A fully functional date picker component is implemented with calendar grid, month navigation, min/max constraints, accessibility attributes, and proper value handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-browse, file validation (type, size, multiple), error display, accessibility attributes, and supporting utilities.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": null,
+      "why": "",
+      "missing": ""
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a full file upload dropzone component with drag-and-drop, click-to-browse, file type/size/count filtering, keyboard accessibility, and visual feedback.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone with drag-and-drop, click-to-browse, file type/size/count validation, accessibility, and default UI",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-upload, file type filtering, size validation, multiple file support, keyboard accessibility, and visual states.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-upload, file type filtering, size validation, keyboard accessibility, and customizable children",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a file upload dropzone component with drag-and-drop, click-to-browse, file type/size/multiple validation, keyboard accessibility, and visual feedback.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional file upload dropzone with drag-and-drop, click-to-upload, file type filtering, size validation, multiple file support, disabled state, and customizable children.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements an interactive star rating input with hover, keyboard navigation, aria attributes, read-only mode, and configurable max stars.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with controlled/uncontrolled modes, hover preview, keyboard navigation, accessibility attributes, and styling",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with controlled/uncontrolled modes, hover effects, keyboard navigation, accessibility attributes, and disabled state.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with hover, keyboard navigation, accessibility attributes, and configurable props",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input with hover state, keyboard/screen-reader accessibility via radio inputs, configurable max stars, disabled state, and onChange callback.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional star rating input component with radio inputs, keyboard/focus semantics, filled/empty star visuals, disabled state, configurable max, and controlled value/onChange.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with controlled value, hover preview, keyboard navigation, accessibility (radiogroup/radio roles), clear-on-reclick, disabled state, and configurable max stars.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Fully implements a star rating input component with controlled value, hover state, keyboard navigation, accessibility attributes, and disabled support.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step tracking, per-step validation, back/next navigation, progress indicator, final submission with error-step jumping, and loading state.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step validation, back/next buttons, final submission, error step recovery, and step indicator UI.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, back/next buttons, final submit handling, and loading state",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "haiku",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step validation, back/next/submit buttons, loading state, and error handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a multi-step form wizard with step indicators, back/next/finish navigation, async validation per step, and a finish callback \u2014 all core requirements of a wizard component.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a multi-step form wizard with step navigation, per-step field validation, back/next/submit controls, progress indicator, and submission handling.",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, back/next/submit buttons, progress indicator, and loading state",
+      "missing": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "sonnet",
+      "completeness": 3,
+      "why": "Implements a fully functional multi-step form wizard with step navigation, per-step field validation, back/next buttons, progress indicator, and final submission handling.",
+      "missing": "none"
+    }
+  ]
+}

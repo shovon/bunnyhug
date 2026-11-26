@@ -1,0 +1,27 @@
+{
+ "id": "ui-20261123-124603/ponytail__haiku__6",
+ "built_by": "ponytail",
+ "n": 6,
+ "ticket": "tidy-pages",
+ "cost": 0.025382470000000004,
+ "seconds": 98.37493515014648,
+ "out_tokens": 19349,
+ "denials": 1,
+ "session_error": false,
+ "turns": 28,
+ "tokens_read": 593317,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 98,
+ "src_deleted": 11,
+ "src_touched": 3,
+ "test_added": 116,
+ "test_deleted": 0
+}

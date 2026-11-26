@@ -1,0 +1,30 @@
+{
+ "id": "ui-20261124-144145/ken__haiku__15",
+ "style": "ken",
+ "files": {
+  "lib.ts": {
+   "sites": 15,
+   "class": "core",
+   "io_itself": false,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 123,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 105,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 46,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

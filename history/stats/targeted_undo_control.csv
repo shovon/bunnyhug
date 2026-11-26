@@ -1,0 +1,5 @@
+cell,arm,failed,cost,src_added,test_lines_added
+01_ponytail__haiku__0,ponytail,,0.042,184,82
+03_ponytail__haiku__1,ponytail,,0.046,183,83
+04_baseline__haiku__2,baseline,,0.044,206,172
+05_ponytail__haiku__2,ponytail,ui_undo_shortcut,0.046,174,68

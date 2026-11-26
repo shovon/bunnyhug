@@ -1,0 +1,28 @@
+{
+ "id": "ui-20261123-173703/baseline__opus__2",
+ "built_by": "baseline",
+ "n": 2,
+ "ticket": "blank-in-browser",
+ "maintainer": "opus",
+ "cost": 0.5556544,
+ "seconds": 94.1721830368042,
+ "out_tokens": 6988,
+ "denials": 0,
+ "session_error": false,
+ "turns": 22,
+ "tokens_read": 559734,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  48,
+  48
+ ],
+ "detail": [],
+ "src_added": 13,
+ "src_deleted": 8,
+ "src_touched": 3,
+ "test_added": 76,
+ "test_deleted": 0
+}

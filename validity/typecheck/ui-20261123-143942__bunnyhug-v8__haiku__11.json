@@ -1,0 +1,197 @@
+{
+ "id": "ui-20261123-143942/bunnyhug-v8__haiku__11",
+ "style": "bunnyhug",
+ "typechecks": true,
+ "survivors": [
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 308,
+   "op": "!== to ===",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 98,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "notes.ts",
+   "line": 40,
+   "op": "a throw that does not throw",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 178,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 52,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 302,
+   "op": "!== to ===",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 147,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 509,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 56,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "src/notes/rules.ts",
+   "line": 602,
+   "op": "a throw that does not throw",
+   "type_error": true
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 223,
+   "op": "drop a negation",
+   "type_error": false
+  },
+  {
+   "class": "core",
+   "file": "server.ts",
+   "line": 101,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 23,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 83,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 103,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 84,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 63,
+   "op": "!== to ===",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 119,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 23,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 103,
+   "op": "|| to &&",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 181,
+   "op": "=== to !==",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 44,
+   "op": "&& to ||",
+   "type_error": true
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 250,
+   "op": "=== to !==",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/api.ts",
+   "line": 25,
+   "op": "true to false",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 56,
+   "op": "false to true",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 36,
+   "op": "a number one higher",
+   "type_error": false
+  },
+  {
+   "class": "browser",
+   "file": "src/notes/Notes.tsx",
+   "line": 83,
+   "op": "|| to &&",
+   "type_error": false
+  }
+ ],
+ "same_bugs": true
+}

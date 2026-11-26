@@ -1,0 +1,42 @@
+{
+ "id": "ui-20261123-124603/baseline__haiku__1",
+ "style": "baseline",
+ "n": 1,
+ "answers": {
+  "q1": "500",
+  "q2": "after",
+  "q3": "no",
+  "q4": "no",
+  "q5": "no",
+  "q6": "notes.db",
+  "q7": "indent",
+  "q8": "yes",
+  "q9": "no",
+  "q10": "throw",
+  "q11": "Inbox",
+  "q12": "yes",
+  "q13": "src/blockText.ts",
+  "q14": "store.ts"
+ },
+ "correct": {
+  "q2": true,
+  "q3": true,
+  "q4": true,
+  "q5": true,
+  "q8": true,
+  "q9": true,
+  "q10": true,
+  "q12": true,
+  "q1": true,
+  "q6": true,
+  "q7": true,
+  "q11": true,
+  "q13": true,
+  "q14": true
+ },
+ "cost_usd": 0.006713500000000001,
+ "seconds": 10.3,
+ "turns": 7,
+ "tokens_read": 71167,
+ "tokens_written": 1176
+}

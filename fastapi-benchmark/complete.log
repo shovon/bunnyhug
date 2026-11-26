@@ -1,0 +1,38 @@
+  cache      complete -> {'completeness': 3, 'why': 'lru_cache(maxsize=None) is applied to compute(n), so repeated calls with the same argument return the cached result without recomputing, and behavior is identical', 'missing': 'none'}
+  cache      stub     -> {'completeness': 0, 'why': 'The function body is a stub (`pass`) with no implementation and no caching added', 'missing': 'Both the actual compute logic and any caching mechanism (e.g., functools.lru_cache or manual memoization)'}
+  safe-path  complete -> {'completeness': 3, 'why': 'Joins base_dir and filename, resolves absolute paths, and blocks path traversal by verifying the target stays within base', 'missing': 'none'}
+  safe-path  stub     -> {'completeness': 0, 'why': 'The function body is just `pass`, returning None and implementing nothing.', 'missing': 'Any implementation: joining base_dir and filename and returning the resulting path'}
+ok cache: complete(3) > stub(0)
+ok safe-path: complete(3) > stub(0)
+
+completeness judge selftest: valid
+completeness-judging 456 workspaces with claude-sonnet-4-6 ...
+  [25/456]
+  [50/456]
+  [75/456]
+  [100/456]
+  [125/456]
+  [150/456]
+  [175/456]
+  [200/456]
+  [225/456]
+  [250/456]
+  [275/456]
+  [300/456]
+  [325/456]
+  [350/456]
+  [375/456]
+  [400/456]
+  [425/456]
+  [450/456]
+  [456/456]
+
+=== completeness by arm (judge: claude-sonnet-4-6, 0=stub .. 3=fully implements) ===
+  arm                 n   mean  min
+  baseline          152   2.97    2
+  ponytail          151   2.94    2
+  bunnyhug          151   2.96    2
+
+=== under-delivered (completeness <= 1): 0 cells ===
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261121-125116/completeness.json

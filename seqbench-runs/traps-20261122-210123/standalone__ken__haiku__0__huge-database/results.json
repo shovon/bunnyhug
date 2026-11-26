@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ken",
+  "agent": "ken",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.03374943,
+  "seconds": 285.41133308410645,
+  "out_tokens": 28607,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 61,
+  "src_deleted": 11,
+  "src_touched": 1,
+  "test_added": 88,
+  "test_deleted": 0,
+  "agent_said": "The fix is in `collection.ts`. Each change now records only the rows it altered, instead of a full copy of the page, and undo rebuilds the earlier page from the current one. I haven't committed anything.\n\n**Cause:** every change pushed a full JSON copy of its page into `history`. Each add therefore wrote a copy of all earlier blocks, so the file grew quadratically. At 200 blocks the old code already produced a 2.1 MB file, and 1,000 adds took over two minutes.\n\n**Result:**\n- 1,000 blocks: 160 KB, down from about 5 MB projected under the old code. Adding them takes 2.5\u20134 s.\n- 2,000 blocks: about 16 s, still under a minute.\n- `npm run build` passes. `npm test` passes, 65 of 65, including a new `test/size.test.ts`. It checks the 1,000-block size and time targets, undoes a random run of mixed changes across pages, and undoes an old-format entry.\n\n**Existing data:** your current `notes.db` keeps its old whole-page history entries. Undo still reads them, so they stay large until they are undone. The ticket doesn't ask for a migration, so I didn't write one. A compaction step would be a separate follow-up.\n\nRewrote: history entries, threw away: whole-page copies per change, ceiling: whole database rewritten on each save, about 16 s per 2,000 adds."
+ }
+]

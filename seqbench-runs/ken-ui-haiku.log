@@ -1,0 +1,86 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+2 sequences x 11 steps = 22 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261122-202815
+  ken       haiku  #1 step 0 build                          new 6/6 old 0/0  $0.024 102s  +164/-7 in 3 files  DENIALS 1
+  ken       haiku  #0 step 0 build                          new 6/6 old 0/0  $0.024 108s  +194/-16 in 3 files  DENIALS 1
+  ken       haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 57s  +109/-20 in 2 files  DENIALS 1
+  ken       haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.015 58s  +98/-1 in 2 files
+  ken       haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.037 155s  +182/-98 in 4 files  DENIALS 1
+  ken       haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.038 167s  +177/-72 in 5 files
+  ken       haiku  #0 step 3 edit: page names               new 4/4 old 14/14  $0.024 79s  +58/-18 in 5 files  DENIALS 2
+  ken       haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.040 134s  +72/-30 in 5 files
+  ken       haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.033 119s  +167/-62 in 4 files
+  ken       haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.029 98s  +142/-51 in 5 files  DENIALS 1
+  ken       haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.032 117s  +123/-15 in 4 files
+  ken       haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.043 155s  +133/-16 in 4 files  DENIALS 1
+  ken       haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.165 302s  +252/-73 in 5 files  DENIALS 3
+  ken       haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.044 155s  +126/-18 in 3 files  DENIALS 2
+  ken       haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.217 559s  +298/-111 in 4 files  DENIALS 2
+  ken       haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.034 124s  +159/-61 in 4 files
+  ken       haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.021 59s  +29/-11 in 3 files
+  ken       haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.097 220s  +155/-52 in 3 files  DENIALS 1
+  ken       haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.032 103s  +73/-23 in 5 files  DENIALS 1
+  ken       haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.044 160s  +158/-23 in 3 files  DENIALS 1
+  ken       haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.023 58s  +31/-12 in 4 files  DENIALS 1
+  ken       haiku  #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 87s  +82/-11 in 5 files  DENIALS 1
+
+=== haiku: ken n=2  (medians; pass = share of sequences with every check green)
+step                      |                     ken                      
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.024   105    190     3   190 
+1 add: edit and delete    |   100%   100%   0.016    58    114     2   276 
+2 add: command line, live |   100%   100%   0.038   161    264     4   363 
+3 edit: page names        |   100%   100%   0.032   106     89     5   400 
+4 add: tasks              |   100%   100%   0.031   108    211     4   492 
+5 edit: undo              |   100%   100%   0.037   136    144     4   597 
+6 add: outline            |   100%   100%   0.191   430    367     4   768 
+7 edit: SQLite storage    |   100%   100%   0.070   188    176     3   866 
+8 add: a library          |   100%   100%   0.039   142    200     4   975 
+9 edit: text rules        |   100%   100%   0.022    58     42     4   991 
+10 add: duplicate a block  |   100%   100%   0.031    95     94     5  1048 
+whole sequence:
+  ken       total cost $0.53  change-step churn 1701 lines  green at every step 2/2  checks passing at the end 100%  denials 20  session errors 0
+
+=== opus: ken n=1  (medians; pass = share of sequences with every check green)
+step                      |                     ken                      
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.390    91    185     2   197 
+1 add: edit and delete    |   100%   100%   0.356    82    105     2   286 
+2 add: command line, live |   100%   100%   0.770   214    251     4   380 
+3 edit: page names        |   100%   100%   0.399    80     48     3   402 
+4 add: tasks              |   100%   100%   0.874   163    220     4   496 
+5 edit: undo              |   100%   100%   0.713   150    121     4   579 
+6 add: outline            |   100%   100%   1.259   257    294     4   757 
+7 edit: SQLite storage    |   100%   100%   0.722   138    134     2   797 
+8 add: a library          |   100%   100%   0.680   419    166     4   914 
+9 edit: text rules        |   100%   100%   0.576    88     51     5   939 
+whole sequence:
+  ken       total cost $6.74  change-step churn 1390 lines  green at every step 1/1  checks passing at the end 100%  denials 2  session errors 0

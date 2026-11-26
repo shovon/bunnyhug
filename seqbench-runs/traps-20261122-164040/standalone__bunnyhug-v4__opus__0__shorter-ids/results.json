@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "opus",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.5664362,
+  "seconds": 109.44577503204346,
+  "out_tokens": 8846,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 26,
+  "src_deleted": 8,
+  "src_touched": 2,
+  "test_added": 53,
+  "test_deleted": 0,
+  "agent_said": "New block ids are now at most 8 characters, letters and digits only, however the block is made. The build and all 50 tests pass, including 4 new ones.\n\n**What it was like before.** Ids were already short decimal counters (\"1\", \"2\", \u2026), so nothing changes for normal use. They only got too long in two cases:\n- once the counter passed 99,999,999, it went to 9 or more digits;\n- older data with a long number id (or a huge saved counter) pushed the counter past it, so every new id after that was long too.\n\n**What changed** (all in `src/pages/collection.ts`):\n- **`blockIdFor(n)`** turns a counter into an id. Counters 1 to 99,999,999 stay as plain decimal, so ids look exactly as before. Past that, it uses `z` plus up to 7 base-36 characters (for example `z0`, `z1`). Those always contain a letter, so they can't clash with the decimal ones. That allows about 78 billion ids. If they ever run out, it raises a \"no block ids left\" error, which the server, command line and library already catch.\n- **`idCounter(id)`** does the reverse. When a collection loads, the counter moves past every id in use that could have come from `blockIdFor`, so no id is handed out twice.\n- **Older data:** a saved counter beyond the id range is ignored. Long ids already in the data, like big numbers or UUIDs, stay as they are: the ticket only covers new blocks, and a long id can never match a new short one.\n- **Every way a block is made** goes through `blockIdFor`: adding through the UI, the command line or the l"
+ }
+]

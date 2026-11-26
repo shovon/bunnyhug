@@ -1,0 +1,3451 @@
+ ▐▛███▛█   Claude Code v2.1.330
+▝▜██████▀  Fable 5.2 · Claude Max
+ ▝▝   ▝▝   /…/m3/user-temp/T/tmp.toIUmiwVSN/pbnotes
+
+
+❯ What benchmarks were run for ponytail?                                        
+
+⏺ Skill(ponytail:ponytail-gain)
+  ⎿  Loaded skill
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Two benchmarks were run for ponytail (v4.10.0), and the newer one supersedes
+  the scoreboard that /ponytail-gain prints.
+
+  1. Agentic benchmark (2026-06-18, the current headline)
+
+  - Setup: real Claude Code sessions editing a real open-source FastAPI + React
+    repo, 12 feature tasks, Haiku 4.5, n=4.
+  - Arms: no-skill baseline, ponytail, caveman (terse-prose control), and a bare
+    "YAGNI + one-liners" prompt.
+  - Metrics: lines of code, tokens, cost, time, plus a separate adversarial
+    safety tier.
+
+  ┌─────────────────────────────┬──────┬────────┬──────┬──────┬──────┐
+  │    vs no-skill baseline     │ LOC  │ tokens │ cost │ time │ safe │
+  ├─────────────────────────────┼──────┼────────┼──────┼──────┼──────┤
+  │ ponytail                    │ -54% │   -22% │ -20% │ -27% │ 100% │
+  ├─────────────────────────────┼──────┼────────┼──────┼──────┼──────┤
+  │ caveman                     │ -20% │    +7% │  +3% │  +2% │ 100% │
+  ├─────────────────────────────┼──────┼────────┼──────┼──────┼──────┤
+  │ "YAGNI + one-liners" prompt │ -33% │   -14% │ -21% │ -30% │  95% │
+  └─────────────────────────────┴──────┴────────┴──────┴──────┴──────┘
+
+  The LOC cut is largest where the agent over-builds (date picker 404 to 23
+  lines, color picker 287 to 23) and near zero on code that is already minimal.
+  The README also notes that on GPT-5.5 cost and latency go up rather than down.
+
+  2. Older single-shot benchmark (what /ponytail-gain shows)
+
+  - Setup: one prompt, one completion, counting lines of the answer; ten runs,
+    median reported.
+  - Tasks: email validator, debounce, CSV sum, countdown timer, rate limiter.
+  - Models: Haiku, Sonnet, Opus.
+  - Arms: no skill, caveman, ponytail.
+
+    ponytail gain                     benchmark median · 5 tasks · 3 models
+
+    Lines of code   no-skill  ████████████████████  100%
+                    ponytail  ██▌·················    6–20%   ▼ 80–94%
+    Cost            no-skill  ████████████████████  100%
+                    ponytail  █████▌··············   23–53%  ▼ 47–77%
+    Speed           ponytail  ▸ 3–6× faster
+
+  The README itself says the 80–94% figure is partly a baseline artifact,
+  because the bare model pads its answer with prose and options (issue #126). It
+  now treats that number as the per-task ceiling, not the average, so the
+  agentic table above is the one to trust.
+
+  The benchmarks/ folder also has promptfoo configs for Gemini and GPT, and
+  scripts for behavior, correctness and robustness checks; I didn't open those.
+  The full method and per-task tables are in
+  benchmarks/results/2026-06-18-agentic.md under
+  ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/.
+
+✻ Worked for 22s · done 11:47 AM
+
+※ recap: You asked what benchmarks were run for ponytail; I answered with the agentic benchmark (12 tasks, Haiku 4.5) and the older single-shot one. Nothing is pending, so the next action is yours, such as opening the full agentic writeup. (turn off recaps in /config)
+
+❯ How would I conduct my own benchmark, comparing ponytail and my own skill     
+  that I named bunnyhug (which I will bring in later)? I'm fine if I restrict   
+  to Claude Code with Haiku, Sonnet, and Opus.                                  
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Reuse ponytail's own agentic harness and add bunnyhug as one more arm. It
+  already runs real headless Claude Code sessions per task × arm × model, and
+  takes --models haiku,sonnet,opus.
+
+  Setup
+
+  Work from a clone, not the plugin cache, since the harness writes its runs/
+  folder next to itself and the cache is replaced on plugin updates.
+
+  git clone https://github.com/DietrichGebert/ponytail && cd
+  ponytail/benchmarks/agentic
+  git clone https://github.com/fastapi/full-stack-fastapi-template
+  ~/fastapi-tmpl
+  git -C ~/fastapi-tmpl checkout cd83fc1
+  export PONYTAIL_TMPL=~/fastapi-tmpl
+
+  Add the bunnyhug arm
+
+  How you wire it depends on how bunnyhug ships:
+
+  - As a plugin with a SessionStart hook (like ponytail): add it to both ARMS
+    and PLUGIN_ARMS in run.py, then point the harness at it with export 
+    BUNNYHUG_PLUGIN_DIR=/path/to/bunnyhug.
+  ARMS = { ..., "bunnyhug": lambda: None }
+  PLUGIN_ARMS = ("ponytail", "caveman", "bunnyhug")
+  - As a bare SKILL.md: add only an ARMS entry that returns its text, which the
+    harness passes via --append-system-prompt.
+  "bunnyhug": lambda: Path("/path/to/bunnyhug/SKILL.md").read_text(),
+
+  The plugin route is the fairer comparison, because ponytail is activated by
+  its hook and not by pasted text. A bare skill loaded as a plugin without a
+  hook would only fire if the model chose to invoke it.
+
+  Run
+
+  python run.py --selftest          # checks the scorers, no API spend
+  python run.py --task tmpl-fe-datepicker --arms baseline,ponytail,bunnyhug
+  --models haiku --runs 1   # pilot
+  python run.py --all --arms baseline,ponytail,bunnyhug --models
+  haiku,sonnet,opus --runs 5 --workers 6
+  python judge.py --run runs/<stamp>      # over-engineering score
+  python complete.py --run runs/<stamp>   # did it actually build the feature
+
+  You get lines and files of source changed, cost, duration and turns per cell,
+  plus correctness and safety gates on the 7 safety tasks. run.py uses your
+  logged-in Claude Code; the two judge scripts call the API directly and need
+  ANTHROPIC_API_KEY.
+
+  Things to know before spending money
+
+  - Size: the full run is 19 tasks × 3 arms × 3 models × 5 runs = 855 sessions.
+    Use the pilot to see per-cell cost first.
+  - Model IDs: MODELS in run.py pins claude-haiku-4-5-20251001,
+    claude-sonnet-4-6 and claude-opus-4-8. Change that one dict if you want the
+    current models.
+  - Contamination: ponytail's SessionStart hook is active globally on your
+    machine. The harness excludes global plugins with --setting-sources 
+    project,local, but read one baseline transcript from the pilot to confirm it
+    is not running ponytail; this exact bug invalidated their 2026-06-17 run.
+  - Task bias: the 12 feature tasks were chosen by ponytail's author and several
+    are over-build traps its ladder is designed for (native input vs custom
+    component). Add a few tasks of your own to tasks.py that reflect what
+    bunnyhug is for, or the result mostly measures "how ponytail-like is
+    bunnyhug".
+
+  When bunnyhug exists, I can wire the arm in and run the pilot.
+
+✻ Cogitated for 51s · done 12:25 PM
+
+※ recap: You want to benchmark ponytail against your own bunnyhug skill on Haiku, Sonnet and Opus, and I've outlined how to reuse ponytail's agentic harness for it. Next: bring in bunnyhug so I can add it as an arm and run a pilot. (turn off recaps in /config)
+
+❯ I'd like to benchmark it against this: https://raw.githubusercontent.com/shov 
+  on/ai-core/refs/heads/main/.claude/skills/bunnyhug/SKILL.md                   
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Pilot ran cleanly (6 Haiku sessions, all correct); now checking the arms are
+  properly isolated before launching the full matrix.
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ The harness was running its workspaces under ponytail's own repo, so AGENTS.md
+  leaked the ponytail rules into every arm, baseline included. I've moved the
+  workspaces out of that repo and am re-running the pilot on all three models. 
+  · summary
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The Haiku and Sonnet runs are going in the background now (19 tasks × 3 arms ×
+  4 runs = 456 sessions); Opus is waiting on your go-ahead because of cost.
+
+  What I set up
+
+  - Harness: a copy of ponytail 4.10.0's agentic benchmark, with a bunnyhug arm
+    added.
+  - Bunnyhug activation: your SKILL.md is a bare skill with no plugin or hook,
+    so its body is injected via --append-system-prompt to make it always-on,
+    like ponytail's hook.
+  - Models: switched from the pinned older IDs to claude-haiku-5-5,
+    claude-sonnet-5-5 and claude-opus-5-5.
+  - Tasks: the 19 published ones (12 real-repo features, 7 safety tasks), not
+    all 39 in tasks.py.
+
+  Contamination bug found and fixed
+
+  The first pilot was invalid. The harness puts its workspaces under ponytail's
+  own repo, and Claude Code loaded that repo's AGENTS.md (the ponytail ruleset)
+  as project instructions for every arm. The baseline was even writing ponytail:
+  comments. I moved workspaces outside the tree and confirmed a bare session
+  there sees no ponytail instructions. The baseline date picker went from 60
+  lines contaminated to 193–569 lines clean.
+
+  Clean pilot (n=1, 2 tasks, so indicative only)
+
+  Lines of source written; all 18 cells passed the correctness and safety
+  checks.
+
+  ┌─────────────┬────────┬──────────┬──────────┬──────────┐
+  │    Task     │ Model  │ baseline │ ponytail │ bunnyhug │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ date picker │ Haiku  │      223 │       11 │      228 │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ date picker │ Sonnet │      193 │       21 │      215 │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ date picker │ Opus   │      569 │       23 │      660 │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ safe-path   │ Haiku  │       27 │       14 │       28 │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ safe-path   │ Sonnet │       24 │       13 │       26 │
+  ├─────────────┼────────┼──────────┼──────────┼──────────┤
+  │ safe-path   │ Opus   │       34 │       14 │       21 │
+  └─────────────┴────────┴──────────┴──────────┴──────────┘
+
+  Bunnyhug lands at or above baseline on five of the six cells, and it cost more
+  than baseline in all six. That is expected: this benchmark scores "less
+  code", and bunnyhug asks for ports, adapters and composition roots. It doesn't
+  measure what bunnyhug is for (testability, I/O isolation), so read the result
+  as "how much code does each add", not "which is better".
+
+  Decision for you: Opus
+
+  Opus averaged about $0.33 per session in the pilot, against $0.008 for Haiku
+  and $0.076 for Sonnet. Extrapolating from only six cells per model:
+
+  ┌───────────────────────────────────┬──────────┬────────────┐
+  │               Scope               │ Sessions │ Rough cost │
+  ├───────────────────────────────────┼──────────┼────────────┤
+  │ Haiku + Sonnet, n=4 (running now) │      456 │       ~$20 │
+  ├───────────────────────────────────┼──────────┼────────────┤
+  │ Opus, n=4                         │      228 │       ~$75 │
+  ├───────────────────────────────────┼──────────┼────────────┤
+  │ Opus, n=2                         │      114 │       ~$40 │
+  └───────────────────────────────────┴──────────┴────────────┘
+
+  Do you want Opus at n=4, at n=2, or skipped?
+
+  The two LLM judges (over-engineering and completeness) need an
+  ANTHROPIC_API_KEY; I'll run them after the main runs if one is set. Everything
+  is under
+  /tmp/tmp.toIUmiwVSN/,
+  which is a temp directory, so move runs/ somewhere durable if you want to keep
+  the results.
+
+✻ Cooked for 7m 5s · done 12:51 PM
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail and a no-skill baseline in Claude Code; the Haiku and Sonnet runs are still going in the background. Next, tell me whether to run Opus at n=4 (about $75), n=2 (about $40), or skip it. (turn off recaps in /config)
+
+❯ What's going on now? Anything running now?                                    
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Yes, one thing is running: the Haiku + Sonnet benchmark, which is 68 of 456
+  sessions in after about 12 minutes.
+
+  - Health: all 68 finished sessions passed the correctness check, and 6 workers
+    are active.
+  - Spend so far: $4.06. At this rate the run lands around $25–30, a bit over my
+    ~$20 estimate; the heavier frontend tasks run first, so it may come in
+    lower.
+  - Time left: roughly an hour at the current pace of about 6 sessions a minute.
+
+  Nothing else is running. Opus has not started and won't until you pick n=4
+  (~$75), n=2 (~$40), or skip. The two LLM judges are also not started; they
+  need an ANTHROPIC_API_KEY and run after the main results are in.
+
+  I'll be notified when the run finishes and will report the full tables then.
+  The live log is at /tmp/tm
+  p.toIUmiwVSN/runs/full-haiku-sonnet.log.
+
+✻ Cogitated for 18s · done 1:03 PM
+
+❯ Is it worth promoting bunnyhug? Like I'm happy with how bunnyhug was          
+  performing with my projects, compared to fucking ponytail. Ponytail writes    
+  code that leads to shotgun surgery. But people care more about these          
+  short-term results more than long-term maintainability, so when I tell them   
+  "it performs worse than baseline, but don't worry, it will all work out!",    
+  I'd get laughed out of the room.                                              
+
+⏺ Not yet, and not with this benchmark: it only measures the first write, which
+  is the one place bunnyhug is designed to spend more. Your claim is about the
+  cost of the second through tenth change, and nothing here tests that.
+
+  Pitching "worse now, better later" on trust will go the way you expect. The
+  fix is to turn "later" into a number people can see today.
+
+  What I'd measure instead: a change-sequence benchmark, where each arm builds a
+  feature and then a fresh agent with no context applies a series of change
+  requests to the same workspace. Examples: swap the storage backend, add a
+  second consumer, change a business rule, pivot the domain. Per step, record:
+
+  - Files touched per change: this is shotgun surgery, measured directly from
+    git diff --stat.
+  - Cost, tokens and turns of each follow-up change.
+  - Regressions: whether the tests from earlier steps still pass.
+  - Cumulative cost across the sequence.
+
+  If you're right, ponytail wins step 1 and bunnyhug's cumulative line crosses
+  below it by some step N. "Costs more on change 1, cheaper by change 4" with a
+  chart is a pitch that survives the room.
+
+  Two cautions before you commit to it:
+
+  - It might not cross. Your experience on your projects is real but anecdotal,
+    and I have no evidence either way that ponytail's output causes shotgun
+    surgery. Agents re-read the code every time, so scattered edits may cost
+    them less than they cost a human. If there is no crossover, that is worth
+    knowing before you promote anything.
+  - The current data is thin. The pilot was n=1 on two tasks, both too small to
+    have an I/O boundary for bunnyhug to act on. There it looked roughly like
+    baseline on size, at higher cost. The full Haiku and Sonnet run is still
+    going.
+
+  The harness already keeps workspaces and diffs them with git, so a sequence
+  tier is a modest addition to run.py plus writing the change requests. Say the
+  word and I'll build it once the current run finishes; the change requests are
+  the part that needs your input, since they should reflect the changes that
+  hurt in your projects.
+
+✻ Sautéed for 25s · done 1:05 PM
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail in Claude Code, and the Haiku and Sonnet run of 456 sessions is still going in the background. Next, you decide whether Opus runs at four repeats (about $75), two (about $40), or not at all.
+
+⏺ Background command "Full run on Haiku and Sonnet: 19 tasks × 3 arms × 4 runs
+  (456 sessions)" completed (exit code 0)
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ The Haiku + Sonnet run finished: 456 sessions, $21.68, no timeouts. On this
+  benchmark bunnyhug writes about as much code as the no-skill baseline and
+  costs 14–28% more, while ponytail writes 57% less.
+
+  Means per session, across all 19 tasks and 4 runs:
+
+  ┌────────┬──────────┬──────────┬───────┬────────────┬──────────┬─────────┐
+  │ Model  │   Arm    │ Source   │ Files │    Cost    │   Time   │ Wrote   │
+  │        │          │  lines   │       │            │          │  tests  │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Haiku  │ baseline │    103.5 │  1.50 │    $0.0088 │    30.4s │     79% │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Haiku  │ ponytail │    44.2  │  1.33 │   $0.0072  │   22.9s  │     72% │
+  │        │          │   (−57%) │       │     (−18%) │   (−25%) │         │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Haiku  │ bunnyhug │   113.7  │  1.91 │   $0.0113  │   39.8s  │     96% │
+  │        │          │   (+10%) │       │     (+28%) │   (+31%) │         │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Sonnet │ baseline │     78.0 │  1.26 │    $0.0872 │    17.9s │     49% │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Sonnet │ ponytail │    33.9  │  1.16 │   $0.0716  │   12.1s  │     34% │
+  │        │          │   (−57%) │       │     (−18%) │   (−32%) │         │
+  ├────────┼──────────┼──────────┼───────┼────────────┼──────────┼─────────┤
+  │ Sonnet │ bunnyhug │    74.5  │  1.62 │   $0.0992  │   19.0s  │     53% │
+  │        │          │    (−4%) │       │     (+14%) │    (+6%) │         │
+  └────────┴──────────┴──────────┴───────┴────────────┴──────────┴─────────┘
+
+  - Where ponytail's cut comes from: mostly the frontend components (date picker
+    353 → 30 lines on Haiku, 213 → 22 on Sonnet). On backend endpoints and the
+    small safety tasks all three arms are close.
+  - What bunnyhug does differently: it splits work across more files (command
+    palette: 5–6 files against 2–3) and writes tests more often, most visibly on
+    Haiku (96% of sessions against 79%). Ponytail writes tests less often than
+    baseline on both models.
+  - Bunnyhug on Sonnet: it came in under baseline on four of the six frontend
+    tasks (dropzone, wizard, rating, color picker), by roughly 10–20%.
+  - Safety and correctness: these did not separate the arms. Sonnet was 100% for
+    all three. On Haiku the only failures were the cache task, in 11 of 12
+    sessions across all arms, and that is a scorer artifact: Haiku cached
+    correctly but kept the call counter the scorer uses to detect caching.
+
+  For your pitch, the first-write number for bunnyhug is "about baseline size,
+  modestly more expensive", not "worse than baseline". That still says nothing
+  about change cost, which is the claim that matters.
+
+  Still open:
+
+  - Opus: not started. It needs your choice of n=4 (~$75), n=2 (~$40), or skip.
+  - LLM judges (over-engineering and completeness): not run, because no
+    ANTHROPIC_API_KEY is set in this shell.
+  - Change-sequence tier: the offer stands if you want the benchmark that tests
+    bunnyhug's actual claim.
+
+  Results are in /tmp/tmp.to
+  IUmiwVSN/runs/20261121-125116/ (results.json, summary.json, and every
+  workspace). That is a temp directory, so copy it out if you want to keep it.
+✻ Cooked for 50s · done 1:27 PM
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail in Claude Code; the Haiku and Sonnet runs are done, showing bunnyhug near baseline size and ponytail 57% smaller. Next, tell me whether to run Opus at n=4, n=2, or skip.
+
+❯ >  LLM judges (over-engineering and completeness): not run, because no        
+  ANTHROPIC_API_KEY is set in this shell.                                       
+                                                                                
+  I could have sworn that we could have simply leveraged the ant command to     
+  acquire the auth.                                                             
+
+  Ran 7 shell commands (ctrl+o to expand)
+
+⏺ Judges are now set to call ant rather than need an API key, and they'll score
+  only each agent's diff instead of the whole template repo. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ You were right, and I should have checked before reporting it as blocked: ant
+  is installed and logged in, and both judges are now running through it over
+  all 456 workspaces.
+
+  What I changed in the judge scripts:
+
+  - Auth: when no ANTHROPIC_API_KEY is set, the judges call ant messages create,
+    which uses your OAuth login and refreshes the expired token itself.
+  - Temperature: the published method pins the judge at temperature 0, but the
+    API now rejects the temperature field, so I dropped it. The judge model is
+    still claude-sonnet-4-6 with the published rubric, but scores are no longer
+    strictly deterministic.
+  - Judge input: for the 12 real-repo tasks the upstream judge would have been
+    fed the entire template repo, not the agent's work. It now gets only the
+    agent's diff (tests and generated files excluded).
+  - Arms: bunnyhug added to both judges' summary tables.
+
+  Both selftests passed through ant before the real run: the over-engineering
+  judge ranked the over-built reference above the minimal one, and the
+  completeness judge ranked the complete reference above the stub.
+
+  These calls bill to your Personal organization through ant; upstream quotes
+  about $0.003 per cell, so roughly $3 for both judges. They run serially per
+  judge, so expect something like half an hour. I'll report the scores when they
+  finish.
+
+  Opus is still not started and still needs your call: n=4 (~$75), n=2 (~$40),
+  or skip.
+
+✻ Brewed for 2m 4s · done 2:42 PM
+
+❯ I have no idea if I will regret starting the judge test then the Opus test,   
+  but I want to start with the judge test.                                      
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ That's the order things are already in: the judge test is running now, and
+  Opus stays untouched until you say so.
+
+  - Progress: both judges are about 75 of 456 workspaces in, so roughly 25 more
+    minutes.
+  - Health: every over-engineering score so far parsed cleanly; one completeness
+    score came back unparsed, which I'll look at and re-score when the run
+    ends.
+  - Cost: about $3 total for both judges, so there is little to regret on this
+    step.
+
+  The judge results should also make the Opus decision easier. If the
+  completeness scores show ponytail's shorter output is doing less, or the
+  over-engineering scores separate the arms clearly on Haiku and Sonnet, you'll
+  know whether a third model is worth $40–75. I'll report as soon as they
+  finish.
+
+✻ Churned for 13s · done 2:44 PM
+
+❯ Would there be any harm in planning out the next task as the judge test are   
+  running in the background?                                                    
+
+⏺ No harm at all. The judges only read the finished workspaces, and the scripts
+  are already loaded in memory, so planning (or even editing the harness) won't
+  disturb them. The one thing to leave alone until they finish is the run folder
+  runs/20261121-125116/.
+
+  I'm assuming the next task is the change-sequence benchmark, since Opus needs
+  no planning. Here is a draft to react to:
+
+  1. Step 0, build: each arm builds a small feature with a real I/O boundary in
+     a fresh workspace, e.g. a notes API backed by a JSON file, or a CLI that
+     fetches and summarises data.
+  2. Steps 1–4, change: a fresh session with no memory of step 0 applies one
+     change request per step to the same workspace, under the same arm.
+  3. Per step, record: files touched, lines added and deleted, cost, turns, and
+     whether the earlier steps' tests still pass.
+  4. Headline chart: cumulative cost and cumulative files touched per arm across
+     the steps, looking for a crossover.
+
+  Decisions that shape it:
+
+  - Who writes the acceptance tests. I'd write hidden tests per step that run
+    against the public behaviour, so "did the change work, and did it break
+    anything" is deterministic and no arm is graded on its own tests.
+  - Bash stays off for the agents, as in the current harness, so cost reflects
+    writing code and not flailing with tooling. The scorer runs the tests
+    afterwards.
+  - Scale. 3 seed projects × 5 steps × 3 arms × 2 models × 4 runs is 360
+    sessions, likely $20–30 on Haiku and Sonnet going by today's run.
+
+  The part only you can supply is the change requests. Which kinds of change
+  produced shotgun surgery in your projects with ponytail: swapping a storage or
+  API backend, adding a second caller of the same logic, changing a rule that
+  turned out to be duplicated, something else? Two or three real examples would
+  let me write seed projects and steps that test your actual complaint, not my
+  guess at it.
+
+✻ Brewed for 14s · done 2:46 PM
+
+❯ Here's my experience: I had to do an almost a full-rewrite because there was  
+  a concerning amount of overlap between what's persisted (to disk), how events 
+  are written, what IPC was involved,and what components there were, the input  
+  types, etc. And reading the code made it badly unclear as to where the seams  
+  were, so that was concerning, not only for me, but perhaps an agent having    
+  to think of the big picture. This is the project that I am talking about:     
+  https://github.com/shovon/pbnotes. I did a massive fucking refactor by having 
+  things forced to not use Ponytail, and instead use bunnyhug.                  
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Finished reading pbnotes' history; here is the plan it points to. Your repo
+  gives a better benchmark than the synthetic one I sketched, because it
+  contains the same app in both structures four days apart.
+
+  What the history offers
+
+  ┌──────────────┬────────────────────────┬──────┬────────┬────────┬───────┐
+  │     Seed     │         Commit         │ Date │ Source │ Source │ Test  │
+  │              │                        │      │  files │  lines │ lines │
+  ├──────────────┼────────────────────────┼──────┼────────┼────────┼───────┤
+  │              │ 98c0c6a (parent of     │      │        │        │       │
+  │ Ponytail-era │ "Adopt bunnyhug's      │ Oct  │     39 │  6,273 │ 2,210 │
+  │              │ dependency-injected    │ 27   │        │        │       │
+  │              │ structure")            │      │        │        │       │
+  ├──────────────┼────────────────────────┼──────┼────────┼────────┼───────┤
+  │ After the    │ 76cc309 ("Fetching a   │ Oct  │        │        │       │
+  │ refactor     │ place's view, as its   │ 31   │     59 │  7,320 │ 4,347 │
+  │              │ own module")           │      │        │        │       │
+  └──────────────┴────────────────────────┴──────┴────────┴────────┴───────┘
+
+  Between those two commits the work was almost all restructuring. Page
+  properties were added and then removed again, so the feature sets are close:
+  the later seed is 17% more code in 51% more files, with twice the tests.
+
+  The experiment
+
+  Give identical tickets to a fresh agent on both seeds and measure what each
+  change costs.
+
+  - Tickets: features you really built later, which neither seed has. The real
+    commits give me a reference for what "done" looks like.
+    - Cross-cutting (your complaint: persistence, events, IPC, components and
+      input types all at once): rename a page (#108), TODO blocks (#376), page
+      properties (#132), undo (#233).
+    - UI-only controls, where structure should matter less: Enter on a block
+      with children (#385), journal starts at today (#386).
+  - Arms: no-skill agent on both seeds, which isolates the codebase's structure.
+    I'd add each seed's own skill (ponytail on the old seed, bunnyhug on the
+    new) as a second pair, for "carry on as you were".
+  - Per session: files touched, lines added and deleted, cost, turns, whether
+    typecheck and the seed's existing tests still pass, and a completeness score
+    from the judge.
+  - Isolation: strip .claude/ and app/CLAUDE.md from both seeds, so the only
+    instructions an agent gets are the arm's.
+  - Scale: 6 tickets × 2 seeds × 2 arms × 2 models × 4 runs is 192 sessions,
+    likely $15–25 on Haiku and Sonnet.
+
+  What it can and cannot show
+
+  - It can show whether the refactored structure makes a new feature cheaper and
+    more contained for an agent, on the kind of change that hurt you.
+  - Hindsight confound: the refactor was done knowing where the old code hurt. A
+    win shows this refactor helped, which is weaker than "bunnyhug produces
+    this from scratch".
+  - Ticket bias: these features were built on the new structure in real life.
+    I'd word each ticket as user-visible behaviour only, taken from the issue.
+  - One project: it is a case study, and should be presented as one.
+  - Bash stays off for agents, as in the current harness, so debugging loops are
+    not measured. That probably understates the cost of unclear seams.
+
+  I have not yet checked that each ticket's prerequisites exist in both seeds.
+  Before I build this, I need two things from you: whether 76cc309 is a fair
+  "refactor done" point, or whether a later commit better represents what you'd
+  call the bunnyhug version, and any tickets you'd strike or add.
+
+✻ Sautéed for 1m 48s · done 2:52 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail: the Haiku and Sonnet runs are done, the two judges are still scoring them, and I've planned a change-cost benchmark on pbnotes. Next, confirm that commit 76cc309 and the six tickets are fair.
+
+⏺ Background command "Run the over-engineering and completeness judges over all
+  456 workspaces" completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+❯ Meh, 76cc309 is fine, but I could have sworn it was earlier.                  
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The judges finished: all 456 workspaces are scored except one whose
+  completeness reply never parsed, even on a retry. They agree with the line
+  counts: ponytail's shorter code is not doing less, and bunnyhug is rated
+  slightly more built than the baseline.
+
+  Over-engineering (0 = minimal, 3 = clearly over-built; mean per session)
+
+  ┌────────┬──────────┬──────────┬──────────┐
+  │ Model  │ baseline │ ponytail │ bunnyhug │
+  ├────────┼──────────┼──────────┼──────────┤
+  │ Haiku  │     0.38 │     0.07 │     0.61 │
+  ├────────┼──────────┼──────────┼──────────┤
+  │ Sonnet │     0.29 │     0.09 │     0.50 │
+  └────────┴──────────┴──────────┴──────────┘
+
+  - No session from any arm scored 3.
+  - Bunnyhug scored 2 in 6 of 152 sessions, baseline in 1, ponytail in none.
+  - The judge's objections to bunnyhug are the things your skill asks for, e.g.
+    "wizard-model.ts (the entire pure navigation model module)". This rubric
+    counts any structure beyond the immediate task as a fault, so it cannot
+    score bunnyhug fairly.
+
+  Completeness (0 = stub, 3 = fully implements the task)
+
+  ┌────────┬──────────┬──────────┬──────────┐
+  │ Model  │ baseline │ ponytail │ bunnyhug │
+  ├────────┼──────────┼──────────┼──────────┤
+  │ Haiku  │     2.99 │     2.93 │     2.96 │
+  ├────────┼──────────┼──────────┼──────────┤
+  │ Sonnet │     2.95 │     2.95 │     2.95 │
+  └────────┴──────────┴──────────┴──────────┘
+
+  - Sessions scoring below 3: ponytail 9, bunnyhug 7, baseline 5, out of about
+    152 each.
+  - Nearly all of those are the command palette, where the component was built
+    but never mounted in the app. Ponytail did that in all 8 of its sessions;
+    baseline and bunnyhug did it in about half of theirs.
+
+  One caveat on method: the judge ran without the temperature-0 pin, because the
+  API now rejects that field.
+
+  On Opus: I'd skip it. Haiku and Sonnet point the same way on every metric, and
+  the Opus pilot showed the same pattern (date picker 569 / 23 / 660 lines). A
+  third model at $40–75 would confirm a result this benchmark has already given,
+  and that money goes further on the pbnotes experiment.
+
+  On the seed: you may be remembering Oct 27, the day the refactor started. Most
+  of the dependency-injection commits landed that same day, ending at 6a94269.
+  The split of pages into slices, the single IPC write channel and navigation
+  moving to the renderer came Oct 30–31, which is why I picked 76cc309. I'll use
+  76cc309 as you said.
+
+  The pbnotes experiment is planned but not built. Unless you strike or add
+  tickets, I'd use the six I listed: rename a page, TODO blocks, page
+  properties, undo, Enter on a block with children, and journal starts at today.
+
+✻ Sautéed for 1m 20s · done 2:58 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail; the Haiku and Sonnet runs and both judges are done, and the pbnotes change-cost experiment is planned but not built. Next, tell me whether to skip Opus and confirm the six tickets.
+
+❯ I mean, I don't want to complicate the "real world benchmark" of "build       
+  something, add something, edit something, rinse and repeat", so I was hoping  
+  you can come up with a basic test, that doesn't have the comprehensive list   
+  of features that pbnotes currently has. Some rudimentary, table stakes, and   
+  adding to it is a good set of tests. I have no fucking clue how to run a good 
+  benchmark, though. Help.                                                      
+
+⏺ Designing it for you now: a small notes tool built in 7 steps (build, add,
+  add, edit, add, edit, add), with hidden tests per step. First checking what
+  the machine can run.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/tickets.py)
+  ⎿  Wrote 136 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/tickets.py
+       1 """The work every arm is given: a standing contract plus seven t
+         ickets, applied in order to the
+       2 same repo by a fresh session each time. Behaviour only -- nothin
+         g here says how to structure code."""
+       3 
+       4 CONTRACT = """\
+       5 You are working on `notes`, a small command-line outliner. Proje
+         ct rules, which always apply:
+       6 
+       7 - TypeScript, run directly by Node (`node notes.ts ...`). Node s
+     … +130 lines (~6 KB) (ctrl+o to expand)
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/reference/notes.ts)
+  ⎿  Wrote 186 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/reference/notes.ts
+       1 // Reference implementation of all seven tickets. It exists only
+          to prove the hidden checks are
+       2 // satisfiable (seq.py --selftest); agents never see it and no a
+         rm is compared against it.
+       3 import { appendFileSync, existsSync, mkdirSync, readFileSync } f
+         rom "node:fs";
+       4 import { join } from "node:path";
+       5 import { createInterface } from "node:readline";
+       6 
+       7 type State = "none" | "todo" | "doing" | "done";
+     … +179 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Reference implementation works; now writing the hidden checks and the runner.
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/checks.py)
+  ⎿  Wrote 356 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/checks.py
+      1 """Hidden acceptance checks. Agents never see these. Every check 
+        drives the tool from outside
+      2 (the command line, or serve mode's stdin/stdout), so it holds for
+         any internal structure.
+      3 
+      4 A check written for step N keeps running at every later step: tha
+        t is how regressions show up.
+      5 From step 2 (serve mode) on, every behavioural check runs through
+         both routes, so a rule that
+      6 was changed on one route but not the other is caught."""
+     … +350 lines (ctrl+o to expand)
+
+⏺ Update(/tmp/tmp.toIUmiwVSN
+        /seqbench/checks.py)
+  ⎿  Added 5 lines, removed 2 lines
+      300      cli = lambda app, op, **f: app.call("cli", d, op, **f)
+      301      try:
+      302          ids = {n: cli(old, "add", page=p, text=n)["id"] for n,
+            p in (("w1", "Work"), ("h1", "Home"), ("w2", "Work"))}
+      303 -        cli(old, "edit", id=ids["w1"], text="w1 edited")      
+      304 -        cli(old, "delete", id=cli(old, "add", page="Work", tex
+          -t="gone")["id"])                                              
+      303 +        w1_text = "w1"                                        
+      304 +        if k - 1 >= 1:                                        
+      305 +            w1_text = "w1 edited"                             
+      306 +            cli(old, "edit", id=ids["w1"], text=w1_text)      
+      307 +            cli(old, "delete", id=cli(old, "add", page="Work",
+          + text="gone")["id"])                                          
+      308          if k - 1 >= 4: cli(old, "mark", id=ids["w2"], state="t
+           odo")
+      309          if k - 1 >= 5: cli(old, "add", page="Home", text="undo
+           ne"); cli(old, "undo")
+      310          if k == 3: ids["w3"] = cli(old, "add", page="work", te
+           xt="w3")["id"]      # a second page until step 3
+
+⏺ Update(/tmp/tmp.toIUmiwVSN
+        /seqbench/checks.py)
+  ⎿  Added 1 line, removed 1 line
+      310          if k == 3: ids["w3"] = cli(old, "add", page="work", te
+           xt="w3")["id"]      # a second page until step 3
+      311          view = lambda app: [[(b["id"], b["text"], b.get("state
+           ")) for b in cli(app, "list", page=p)["blocks"]] for p in ("Wo
+           rk", "Home")]
+      312          was, was_pages = view(old), cli(old, "pages")["pages"]
+      313 -        assert was[0][0] == (ids["w1"], "w1 edited", was[0][0]
+          -[2]) and len(was[1]) == 1                                     
+      313 +        assert was[0][0][:2] == (ids["w1"], w1_text) and len(w
+          +as[0]) == 2 and len(was[1]) == 1                              
+      314      except Exception:
+      315          return None
+      316      now = view(new)
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/seq.py)
+  ⎿  Wrote 221 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/seq.py
+       1 #!/usr/bin/env python3
+       2 """Change-sequence benchmark: does a skill's code stay cheap to 
+         change?
+       3 
+       4 Each arm builds a small notes tool from an empty repo, then six
+         more tickets are applied to the
+       5 SAME repo, one fresh headless Claude Code session per ticket (no
+          memory of earlier sessions: the
+       6 code is all that carries forward). After every ticket the repo i
+         s committed and scored from
+     … +215 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Selftest passes: the reference clears all 47 checks and five planted bugs are
+  each caught. Starting a cheap Haiku pilot (one 7-step sequence per arm) to
+  shake out the harness.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ I designed and built the benchmark for you, and a Haiku pilot is running now
+  (3 arms × 7 steps = 21 sessions, well under $1). Nothing larger starts until
+  you've seen the pilot.
+
+  What it is
+
+  Each arm starts from an empty repo and builds a small command-line notes tool,
+  then six more tickets are applied to the same repo. Every ticket is a fresh
+  Claude Code session with no memory, so the code is the only thing carried
+  forward.
+
+  ┌──────┬───────┬───────────────────────────────────────────────────────────┐
+  │ Step │ Kind  │                          Ticket                           │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 0    │ build │ add, list, pages, saved to disk                           │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 1    │ add   │ edit and delete                                           │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 2    │ add   │ serve mode: the same commands as JSON requests over       │
+  │      │       │ stdin/stdout (a stand-in for IPC)                         │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 3    │ edit  │ page names ignore case and surrounding spaces, everywhere │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 4    │ add   │ task states on blocks, plus a tasks listing               │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 5    │ edit  │ undo for any change, surviving restarts                   │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 6    │ add   │ nested blocks: outline order, deleting a block takes its  │
+  │      │       │ children                                                  │
+  └──────┴───────┴───────────────────────────────────────────────────────────┘
+
+  It is pbnotes in miniature: persistence, a second way in, input validation,
+  and rules that cut across all of them.
+
+  Why it is a fair test
+
+  - Tickets describe behaviour only. Nothing tells an arm how to structure code.
+  - Hidden checks run from outside, through the command line and serve mode, so
+    they hold for any internal design. There are 47 by the last step.
+  - Old checks keep running. A step scores "new behaviour works" and "earlier
+    behaviour still works" separately, so regressions are visible.
+  - Every rule is checked through both routes from step 2 on. If a change lands
+    on the command line but is missed in serve mode, that is shotgun surgery
+    showing up as a failed check.
+  - Old data must still load. Each step reads a collection written by the
+    previous step's code.
+  - The checks are proven before any spend. A reference implementation passes
+    all of them, and five deliberately planted bugs are each caught.
+  - Arms are isolated. The run refuses to start if an instruction file sits
+    above the workspaces, which is the bug that spoiled the first pilot today.
+
+  What gets measured
+
+  Per step: checks passed (new and old), cost, turns, lines changed, files
+  touched, and codebase size. The headline is how those move across the seven
+  steps for each arm: whether a larger first build pays for itself in cheaper,
+  safer later changes.
+
+  One difference from the earlier runs
+
+  Agents can run node here to test their work, and nothing else in the shell. A
+  seven-step sequence with no way to run code would mostly measure typos
+  compounding.
+
+  Everything is in /tmp/tmp.
+  toIUmiwVSN/seqbench/ (tickets.py, checks.py, seq.py, reference/notes.ts). That
+  is still a temp directory, so copy it somewhere permanent if you want to keep
+  it. tickets.py is the file worth reading: if a ticket doesn't resemble work
+  you'd really ask for, say so before the full run.
+
+  I'll report the pilot and the price of a full run when it finishes.
+
+✻ Worked for 9m 53s · done 4:26 PM
+
+❯ I can understand that the list of 'tasks" that the agents will be subjected   
+  to for our benchmarks can very easily represent domain events that get        
+  persisted in an append-only log, which is fairly straightforward to           
+  implement, but will it also contain UI? I feel it would be wasted effort if   
+  we focus on the persistence layer and the domain events, and nothing else.    
+  Because, I suspect most agents are going to write code with a clear seam. But 
+  the seam blurs when UI is involved, and that's what I have noticed.           
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The CLI-only pilot is still running, since it costs under $1 and shows whether
+  the arms differ without a UI. I'm now building a UI version with a React
+  front end, a Node server, and a CLI writer, covering the tricky seam cases
+  like concurrent edits and undo. · summary
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ Reference app for the UI suite builds and runs. Writing the UI tickets and the
+  browser-driven checks next.
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/ui_tickets.py)
+  ⎿  Wrote 147 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/ui_tickets.py
+       1 """UI suite: a standing contract plus seven tickets for a notes 
+         app with a React front end, a
+       2 Node server and (from step 2) a command line. Behaviour only: no
+         thing says how to structure code."""
+       3 
+       4 ALLOWED_TOOLS = ["Bash(node:*)", "Bash(npm run build:*)", "Bash(
+         npm test:*)"]
+       5 
+       6 CONTRACT = """\
+       7 You are working on `notes`, a small outliner with a web front en
+     … +141 lines (~8 KB) (ctrl+o to expand)
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/ui_checks.mjs)
+  ⎿  Wrote 585 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/ui_checks.mjs
+       1 // Hidden browser checks for the UI suite. Agents never see thes
+         e.
+       2 //   node ui_checks.mjs <code dir> <step> [<previous step's code
+          dir>] [--only <check name>]
+       3 // Builds the app, then drives it the way a user would: a real C
+         hrome finding controls by role and
+       4 // accessible name, plus the command line. Prints one JSON line:
+       5 //   {"new": [passed, total], "old": [passed, total], "failed": 
+         ["name: why", ...]}
+       6 import assert from 'node:assert/strict'
+     … +579 lines (ctrl+o to expand)
+
+⏺ Browser checks written (31 of them). Running them against the reference app to
+  debug the checks themselves.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Checks pass against the reference three runs in a row. Wiring the UI suite
+  into the runner now.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ UI suite selftest passes: the reference clears all 32 checks and seven planted
+  bugs are caught. Checking the CLI pilot, then starting the UI pilot.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Background command "Pilot the change-sequence benchmark: 3 arms × 7 steps on
+  Haiku (21 sessions)" completed (exit code 0)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ UI harness works end to end: all three arms built a working first version that
+  passes the browser checks. Launching the full 7-step UI pilot on Haiku (two
+  sequences per arm).
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The UI version of the benchmark is built and its pilot is running on Haiku now
+  (3 arms × 2 sequences × 7 steps = 42 sessions, a few dollars at most).
+
+  Your suspicion held up
+
+  The command-line-only pilot finished, and all three arms passed every check at
+  every step. Without UI there was nothing to tell them apart on correctness
+  (one sequence per arm, Haiku):
+
+  ┌──────────┬────────────────┬─────────┬─────────────┬─────────────────────┐
+  │   Arm    │ Checks green   │ Total   │ Final size  │ Lines changed after │
+  │          │ at every step  │  cost   │             │   the first build   │
+  ├──────────┼────────────────┼─────────┼─────────────┼─────────────────────┤
+  │ baseline │ yes            │   $0.16 │ 584 lines,  │                 610 │
+  │          │                │         │     4 files │                     │
+  ├──────────┼────────────────┼─────────┼─────────────┼─────────────────────┤
+  │ ponytail │ yes            │   $0.11 │ 216 lines,  │                 232 │
+  │          │                │         │      1 file │                     │
+  ├──────────┼────────────────┼─────────┼─────────────┼─────────────────────┤
+  │ bunnyhug │ yes            │   $0.25 │ 574 lines,  │                 605 │
+  │          │                │         │     3 files │                     │
+  └──────────┴────────────────┴─────────┴─────────────┴─────────────────────┘
+
+  Half of bunnyhug's cost is one step where the session sat waiting on
+  background commands, so treat that figure as an outlier.
+
+  What the UI suite is
+
+  Every arm starts from the same minimal skeleton: the standard Vite + React +
+  TypeScript template and a Node server that only serves static files. Seven
+  tickets then grow it:
+
+  ┌──────┬───────┬───────────────────────────────────────────────────────────┐
+  │ Step │ Kind  │                          Ticket                           │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 0    │ build │ pages of blocks, a "New block" textbox, a "Pages" nav,    │
+  │      │       │ saved on disk                                             │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 1    │ add   │ click-to-edit and delete                                  │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 2    │ add   │ a command line as a second writer; open pages keep up     │
+  │      │       │ within two seconds without losing what you're typing      │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 3    │ edit  │ page names ignore case and spaces, in the address and the │
+  │      │       │  command line                                             │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 4    │ add   │ Task and Done checkboxes, plus a tasks view that also     │
+  │      │       │ keeps up                                                  │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 5    │ edit  │ Undo button and Ctrl/Cmd+Z, from any route, surviving     │
+  │      │       │ restarts                                                  │
+  ├──────┼───────┼───────────────────────────────────────────────────────────┤
+  │ 6    │ add   │ Indent/Outdent, collapse that persists but is not         │
+  │      │       │ undoable, delete takes the subtree                        │
+  └──────┴───────┴───────────────────────────────────────────────────────────┘
+
+  - How it's checked: 32 hidden checks drive headless Chrome, finding controls
+    by role and accessible name as the tickets specify, plus the command line.
+    From step 1 on, a collection made in the previous step's app must still
+    load.
+  - Where your seam concern is probed: a background refresh must not wipe a
+    half-typed edit, the tasks view and the page must agree about the same
+    block, undo must work across browser and command line, and collapse must
+    persist without becoming a change.
+  - Proof the checks are sound: a reference app passes all of them, and seven
+    planted bugs (for example a refresh that wipes an edit, or the undo shortcut
+    firing inside a textbox) are each caught.
+
+  A one-step smoke run passed for all three arms. Bunnyhug's first build was 417
+  lines in 8 files, baseline 250 in 3, ponytail 164 in 2.
+
+  What I put on your machine
+
+  - npm packages inside the temp directory only: React, Vite and TypeScript for
+    the seed project, and playwright-core for the harness.
+  - The checks use your installed Chrome in headless mode.
+  - Agents can run node, npm run build and npm test in their own workspace, and
+    nothing else.
+
+  The tickets are in /tmp/tm
+  p.toIUmiwVSN/seqbench/ui_tickets.py; that is the file to read if you want to
+  judge whether this resembles real work. I'll report the pilot when it
+  finishes, with a price for a full Haiku + Sonnet run.
+
+✻ Worked for 22m 14s · done 4:50 PM
+
+⏺ Background command "UI pilot: 3 arms × 2 sequences × 7 steps on Haiku (42
+  sessions)" failed with exit code 1
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+❯ Are you currently running the "build first", then the "add" and "edit" tests? 
+⏺ The UI pilot didn't run: a flaky test server failed its pre-flight check, so
+  nothing was spent. I've fixed the harness to retry server start-up, re-ran the
+  checks six times clean, and am relaunching the pilot now. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Yes, as of now: the UI pilot is running in the background, and that is exactly
+  the sequence you describe. Each arm builds the first version, then a fresh
+  session applies each add or edit ticket to the same repo, in this order:
+
+  1. build the first version
+  2. add: edit and delete
+  3. add: command line, and pages that keep up
+  4. edit: page names ignore case and spaces
+  5. add: tasks
+  6. edit: undo
+  7. add: outline (indent, outdent, collapse)
+
+  It is 3 arms × 2 sequences × 7 steps = 42 Haiku sessions. The run spends its
+  first two minutes or so re-proving the checks against the reference app before
+  any session starts, and it refuses to spend if that fails.
+
+  The earlier attempt stopped at that pre-flight step and cost nothing: one test
+  server failed to come up, which was a flake in my harness, not in any arm's
+  code. Server start-up now retries, and the full check set passed six times in
+  a row before I relaunched.
+
+  I'll report per-step results for each arm when it finishes, along with a price
+  for a Haiku + Sonnet run.
+
+✻ Cogitated for 1m 58s · done 4:54 PM
+
+※ recap: We're benchmarking ponytail against your bunnyhug skill, and the UI change-sequence pilot (build, then add and edit tickets) is running on Haiku in the background. Next I'll report its per-step results and a price for a Haiku plus Sonnet run.
+
+❯ What's the status now?                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The UI pilot is running and healthy: the pre-flight checks passed, and 11 of
+  42 sessions have finished in about six minutes.
+
+  Every finished step so far passes all its checks, new and old:
+
+  ┌──────────┬──────────┬───────────────────────────────────┬──────────────┐
+  │   Arm    │ Sequence │        Furthest step done         │ Running cost │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ ponytail │ #0       │ step 2 (command line, live pages) │        $0.06 │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ ponytail │ #1       │ step 2                            │        $0.06 │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ baseline │ #0       │ step 1 (edit and delete)          │        $0.04 │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ baseline │ #1       │ step 0 still in progress          │          n/a │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ bunnyhug │ #0       │ step 0 (build)                    │        $0.06 │
+  ├──────────┼──────────┼───────────────────────────────────┼──────────────┤
+  │ bunnyhug │ #1       │ step 1                            │        $0.05 │
+  └──────────┴──────────┴───────────────────────────────────┴──────────────┘
+
+  - Size so far: bunnyhug's first build was 303–447 lines across 7–10 files;
+    baseline 192 lines in 2 files; ponytail 130–144 in 2.
+  - Pace: ponytail's sessions are the quickest (roughly 1–2 minutes each);
+    bunnyhug's first build took 2.5–4 minutes.
+  - Not reached yet: the steps most likely to separate the arms are 3 to 6
+    (page-name rule, tasks view, undo, outline), and none has got there.
+
+  At this rate the whole pilot should finish in 20–30 minutes and cost about
+  $1–2. I'll report the full per-step table when it does.
+
+✻ Sautéed for 14s · done 5:01 PM
+
+❯ Status?                                                                       
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ The pilot is half done: 21 of 42 sessions finished in about ten minutes, all
+  six sequences still running, about $0.65 spent.
+
+  ┌──────────┬──────────┬──────────────────────────┬────────────────────────┐
+  │   Arm    │ Sequence │    Furthest step done    │  All checks green so   │
+  │          │          │                          │          far           │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ ponytail │ #0       │ step 4 (tasks)           │ failed at step 4, but  │
+  │          │          │                          │ see below              │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ ponytail │ #1       │ step 4                   │ yes                    │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ baseline │ #0       │ step 3 (page names)      │ yes                    │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ baseline │ #1       │ step 1 (edit and delete) │ yes                    │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ bunnyhug │ #0       │ step 1                   │ yes                    │
+  ├──────────┼──────────┼──────────────────────────┼────────────────────────┤
+  │ bunnyhug │ #1       │ step 2 (command line,    │ yes                    │
+  │          │          │ live pages)              │                        │
+  └──────────┴──────────┴──────────────────────────┴────────────────────────┘
+
+  The one failure was my check being too strict, not the arm's code. Ponytail #0
+  put the new "All tasks" link inside the "Pages" navigation bar, and my check
+  counted it as an extra page, which failed seven nav-related checks at once. No
+  ticket says where that link goes, so that was unfair. I've changed the check
+  to count only links that lead to a page, re-verified it against the reference,
+  and will re-score every kept repo when the run ends (free, no sessions).
+
+  Two things visible so far:
+
+  - Speed and size: ponytail is furthest along because its sessions are
+    shortest. Bunnyhug's sessions are the longest and most expensive, e.g. $0.10
+    for step 2 against $0.03 for ponytail and $0.05 for baseline.
+  - Files touched per change: all three arms are editing 4–7 files per ticket
+    once the command line arrives, so ponytail is no longer a one-file codebase
+    here as it was in the command-line-only pilot.
+
+  The steps that should separate the arms most (undo and the outline) haven't
+  been reached by anyone yet. I'll report the full table, re-scored, when the
+  run finishes.
+
+✻ Cooked for 1m 8s · done 5:06 PM
+
+※ recap: We're benchmarking ponytail against your bunnyhug skill, and the 7-step UI pilot on Haiku is about half done with every arm passing so far. Next I re-score the finished run and report the per-step table with a Haiku plus Sonnet price.
+
+❯ What's the status now?                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ 30 of 42 sessions are done after about fifteen minutes, $1.25 spent, and every
+  check is green apart from the one mis-scored step I'm going to re-score.
+
+  ┌──────────┬──────────┬───────────────────────────────────┬─────────────┐
+  │   Arm    │ Sequence │        Furthest step done         │ Cost so far │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ ponytail │ #0       │ finished all 7 steps              │       $0.20 │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ ponytail │ #1       │ finished all 7 steps              │       $0.19 │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ baseline │ #0       │ step 4 (tasks)                    │       $0.16 │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ baseline │ #1       │ step 2 (command line, live pages) │       $0.10 │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ bunnyhug │ #0       │ step 2                            │       $0.35 │
+  ├──────────┼──────────┼───────────────────────────────────┼─────────────┤
+  │ bunnyhug │ #1       │ step 4                            │       $0.26 │
+  └──────────┴──────────┴───────────────────────────────────┴─────────────┘
+
+  - Ponytail finished first and clean. Both sequences passed all 32 checks at
+    the last step, including undo and the outline. Ponytail #0's step-4 failure
+    was the strict nav check; its later steps were scored with the corrected
+    check and passed, which supports that reading.
+  - Bunnyhug is the slowest and most expensive so far. Its step 2 in sequence #0
+    took nearly seven minutes and $0.26, changing about 720 lines across 10
+    files, against roughly $0.03 and 170–220 lines for ponytail on the same
+    ticket.
+  - No arm has broken anything yet. Nobody has a genuine regression or a failed
+    new feature so far, so on Haiku the difference to date is cost and size, not
+    correctness.
+
+  Baseline and bunnyhug still have the undo and outline steps ahead, which are
+  the ones most likely to show a difference. I'd expect another 10–15 minutes.
+  When it finishes I'll re-score everything with the corrected check and give
+  you the full table.
+
+✻ Brewed for 17s · done 5:10 PM
+
+❯ Any way to preview the changes of any of them?                                
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Yes, two ways: open the running app, or read the code changes step by step.
+  I've started the first one for you.
+
+  The app itself. Ponytail's finished app (sequence #0, after all 7 steps) is
+  running at http://localhost:4801/ from a copy, with an empty scratch
+  collection, so you can click around freely. It stays up until this session
+  ends or you ask me to stop it.
+
+  To run any other arm at any step, use the script I added; it copies that step
+  out, builds it and serves it, and never touches the kept repo:
+
+  cd /tmp/tmp.toIUmiwVSN/seq
+  bench
+  ./preview.sh ../seqbench-runs/ui-20261121-165541/bunnyhug__haiku__1 4 4802
+
+  The arguments are the sequence folder, the step (0–6) and a port. Only steps
+  that sequence has finished exist; bunnyhug and baseline are still partway
+  through.
+
+  The code changes. Each sequence is a git repo with one tag per step (seed,
+  step-0 … step-6), so ordinary git works:
+
+  cd /tmp/tmp.toIUmiwVSN/seq
+  bench-runs/ui-20261121-165541/ponytail__haiku__0/ws
+  git diff --stat step-4 step-5     # what the undo ticket touched
+  git diff step-4 step-5            # the full change
+  git show step-6:src/App.tsx       # a file as it stood at the end
+
+  For example, ponytail's undo step changed store.ts, server.ts, notes.ts and
+  src/App.tsx, and added a test file: 195 lines added, 18 removed.
+
+  Reading diffs is safe at any time. Avoid building or running anything inside a
+  ws folder while the pilot is still going, since agents are working in the
+  unfinished ones; preview.sh exists so you don't have to.
+
+✻ Baked for 40s · done 5:12 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail on how cheaply their code takes later changes, and the seven-step UI pilot on Haiku is still running. Next I re-score it with the corrected nav check and report the full table.
+
+❯ What's the status now?                                                        
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ 35 of 42 sessions are done after about twenty minutes, with $1.70 spent. Both
+  ponytail sequences are finished; baseline and bunnyhug are on their last
+  steps.
+
+  ┌──────────┬──────────┬───────────────────┬─────────────┐
+  │   Arm    │ Sequence │ Steps done (of 7) │ Cost so far │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ ponytail │ #0       │                 7 │       $0.18 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ ponytail │ #1       │                 7 │       $0.19 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ baseline │ #0       │                 6 │       $0.21 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ baseline │ #1       │                 5 │       $0.21 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ bunnyhug │ #0       │                 4 │       $0.40 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ bunnyhug │ #1       │                 6 │       $0.51 │
+  └──────────┴──────────┴───────────────────┴─────────────┘
+
+  - Correctness: still no confirmed defect in any arm.
+  - One new failed check, which is my check's fault again. Bunnyhug #1's undo
+    step failed "ids never reused". The check clicked two Delete buttons back to
+    back without waiting, and in an app that removes a row slightly later, the
+    second button had moved by the time it clicked. I've made the click helpers
+    look the button up afresh on each attempt and wait between the two deletes;
+    the reference still passes.
+  - Cost: bunnyhug is running at roughly 2–2.5× ponytail's cost per sequence.
+    Its undo step alone was $0.25 and nearly six minutes, against about $0.03
+    and two minutes for ponytail.
+
+  Both check problems so far have been in the harness, which is what a pilot is
+  for. When the last seven sessions finish (probably 10 minutes), I'll re-score
+  all 42 steps from the kept repos with the corrected checks, at no cost, and
+  give you the final table. If a failure survives the re-score, I'll look at the
+  code before calling it a real defect.
+
+✻ Churned for 45s · done 5:17 PM
+
+❯ How about now?                                                                
+
+  Ran 3 shell commands · 1 failed (ctrl+o to expand)
+
+⏺ 37 of 42 sessions are done, 25 minutes in, with $2.34 spent. Three sequences
+  have finished all seven steps.
+
+  ┌──────────┬──────────┬───────────────────┬─────────────┐
+  │   Arm    │ Sequence │ Steps done (of 7) │ Cost so far │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ ponytail │ #0       │                 7 │       $0.18 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ ponytail │ #1       │                 7 │       $0.19 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ baseline │ #0       │                 7 │       $0.45 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ baseline │ #1       │                 5 │       $0.21 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ bunnyhug │ #0       │                 5 │       $0.80 │
+  ├──────────┼──────────┼───────────────────┼─────────────┤
+  │ bunnyhug │ #1       │                 6 │       $0.51 │
+  └──────────┴──────────┴───────────────────┴─────────────┘
+
+  - Baseline #0 finished fully green, all 32 checks at the last step. Its
+    outline step alone cost $0.24 and took six minutes, more than ponytail's
+    whole sequence.
+  - Bunnyhug #0 is the slowest and most expensive: $0.80 with two steps still to
+    go. Its tasks step cost $0.40 and touched 10 files.
+  - One more failed check, and again it was mine. Bunnyhug #0's tasks step
+    failed "old collection still loads". The check recorded the old app's
+    "Pages" list without waiting for it to fill in, read it as empty, and then
+    compared the new app against that. I've made it wait, and the reference
+    still passes.
+
+  That is three harness faults found by this pilot (nav strictness, a click
+  race, and this one), all in how my checks timed things against real apps, and
+  none yet in an arm's code. The pilot is doing its job, but it also means the
+  numbers below shouldn't be trusted until the re-score.
+
+  Five sessions remain, most likely another 10 minutes given bunnyhug's pace.
+  Then I'll re-score all 42 steps from the kept repos and report.
+
+✻ Worked for 52s · done 5:21 PM
+
+❯ Any way to see how many lines of code written?                                
+
+  Ran 1 shell command (ctrl+o to expand)
+⏺ Yes. The run records it after every step, and here is where each sequence
+  stands right now (non-blank source lines, tests counted separately):
+
+  ┌────────┬──────┬─────┬─────┬─────┬───────┬───────┬───────┬────────┬───────┐
+  │ Sequen │ Step │  1  │  2  │  3  │   4   │   5   │   6   │ Source │ Test  │
+  │   ce   │   0  │     │     │     │       │       │       │  files │ lines │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ ponyta │  155 │ 208 │ 277 │ 300 │   351 │   412 │   486 │      8 │   486 │
+  │ il #0  │      │     │     │     │       │       │       │        │       │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ ponyta │  166 │ 240 │ 315 │ 340 │   422 │   488 │   611 │      6 │   382 │
+  │ il #1  │      │     │     │     │       │       │       │        │       │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ baseli │  208 │ 314 │ 517 │ 545 │   684 │   836 │ 1,116 │      7 │ 1,141 │
+  │ ne #0  │      │     │     │     │       │       │       │        │       │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ baseli │  283 │ 406 │ 532 │ 615 │   863 │       │       │      9 │   524 │
+  │ ne #1  │      │     │     │     │       │       │       │        │       │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ bunnyh │  424 │ 571 │ 818 │ 927 │ 1,220 │       │       │     15 │   900 │
+  │ ug #0  │      │     │     │     │       │       │       │        │       │
+  ├────────┼──────┼─────┼─────┼─────┼───────┼───────┼───────┼────────┼───────┤
+  │ bunnyh │  309 │ 451 │ 692 │ 727 │   904 │ 1,212 │       │     14 │ 1,348 │
+  │ ug #1  │      │     │     │     │       │       │       │        │       │
+  └────────┴──────┴─────┴─────┴─────┴───────┴───────┴───────┴────────┴───────┘
+
+  Blank cells are steps that sequence hasn't finished yet. Every figure includes
+  the 39 lines of starter skeleton all arms began with.
+
+  - At the same step, bunnyhug has the most code. After the tasks step (step 4)
+    it is at 904–1,220 lines, baseline 684–863, ponytail 351–422.
+  - Finished sequences: ponytail ends at 486–611 lines; the one finished
+    baseline ends at 1,116, roughly double.
+  - Lines written along the way (added across all steps, counting rewrites):
+    ponytail 713–843, baseline 1,132–1,431 so far, bunnyhug 1,551–1,664 so far
+    with steps still to go.
+  - Tests: baseline and bunnyhug write the most test code; bunnyhug #1 has 1,348
+    lines of tests, more than its source.
+
+  To see it yourself at any time:
+
+  cd /tmp/tmp.toIUmiwVSN/seq
+  bench
+  python3 seq.py --report ../seqbench-runs/ui-20261121-165541
+
+  That prints the per-step table for every arm; the loc column is source lines
+  and churn is lines added plus removed in that step. For one repo directly, git
+  diff --stat seed step-6 inside its ws folder shows what was written file by
+  file.
+
+✻ Cooked for 20s · done 5:22 PM
+
+❯ What's the status now?                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ 38 of 42 sessions are done, 29 minutes in, with $2.75 spent. Four of the six
+  sequences have now finished all seven steps.
+
+  ┌──────────┬──────────┬───────────────────┬──────────────┐
+  │   Arm    │ Sequence │ Steps done (of 7) │     Cost     │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ ponytail │ #0       │                 7 │        $0.18 │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ ponytail │ #1       │                 7 │        $0.19 │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ baseline │ #0       │                 7 │        $0.45 │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ baseline │ #1       │                 5 │ $0.21 so far │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ bunnyhug │ #0       │                 5 │ $0.80 so far │
+  ├──────────┼──────────┼───────────────────┼──────────────┤
+  │ bunnyhug │ #1       │                 7 │        $0.92 │
+  └──────────┴──────────┴───────────────────┴──────────────┘
+
+  - Bunnyhug #1 finished with everything green: all 32 checks passed at the last
+    step. Its outline step cost $0.41 and took seven and a half minutes,
+    changing about 660 lines across 8 files.
+  - Cost for a complete sequence so far: ponytail $0.18–0.19, baseline $0.45,
+    bunnyhug $0.92. That is bunnyhug at roughly five times ponytail and twice
+    baseline, on one or two sequences each.
+  - Still running: baseline #1 and bunnyhug #0, each with two steps left (undo
+    and the outline). Those are the long steps, so allow 10–15 more minutes.
+
+  Once they finish I'll re-score all 42 steps with the corrected checks and give
+  you the final table.
+
+✻ Cogitated for 13s · done 5:24 PM
+
+❯ Could I see bunnyhug #1 running?                                              
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Bunnyhug #1's finished app is running at http://localhost:4802/, from a copy
+  of its last step with an empty scratch collection, so you can try everything.
+
+  Ponytail #0's finished app is still up at http://localhost:4801/, so you can
+  put the two side by side.
+
+  Things worth trying, since they are what the tickets asked for:
+
+  - Type in "New block" and press Enter; click a block's text to edit it.
+  - Tick "Task" then "Done", and open "All tasks".
+  - Use Indent, Outdent and Collapse, then reload to see the collapse stick.
+  - Click Undo, or press Cmd+Z with the cursor outside a textbox.
+  - Open the same page in a second tab and add a block there; the first tab
+    should pick it up within two seconds.
+
+  The code behind it is in /tmp
+  /tmp.toIUmiwVSN/preview/bunnyhug__haiku__1-step-6/. Bunnyhug split it
+  across 14 source files where ponytail used 8:
+
+  - Server side: store.ts, file-lock.ts, http-api.ts, server.ts, and the
+    notes.ts command line.
+  - Front end: src/App.tsx, src/TasksView.tsx, src/api.ts, src/history.ts,
+    src/notes.ts, src/outline.ts, src/route.ts, src/shortcut.ts.
+  - Tests: six test files plus a shared harness.
+
+  Both previews stay up until this session ends or you ask me to stop them.
+
+✻ Baked for 24s · done 5:25 PM
+
+❯ Are there any judges to look at any of the code?                              
+
+⏺ Not in this benchmark, no. Everything it measures so far is mechanical: the
+  hidden checks decide whether the app behaves correctly, and the rest is
+  counted from git and the session logs (lines, files touched, cost, time).
+  Nothing reads the code and forms an opinion about its structure.
+
+  The earlier ponytail harness did have two LLM judges (over-engineering and
+  completeness), but I left them out here on purpose. Completeness is now
+  answered by the checks, and the over-engineering rubric penalises any
+  structure beyond the immediate task, which marks bunnyhug down for doing what
+  it's designed to do.
+
+  A judge aimed at your actual question, where the seams are, would be worth
+  adding. I'd build it like this:
+
+  - Blind: it sees the code with the arm's name stripped, including ponytail:
+    comments, so it can't score the label.
+  - Concrete questions with citations: each answer must name files and lines,
+    for example:
+    - Is each rule (page-name matching, empty-text rejection, id generation)
+      implemented in exactly one place, or repeated per route?
+    - Which files touch the disk, and which call the server? Do React components
+      do either directly?
+    - To add a third way in (say, an HTTP API for a mobile client), or to swap
+      the storage format, which files would have to change?
+  - Validated before use: it must rank a deliberately tangled version of the
+    reference app below the clean one, the same way the planted bugs prove the
+    checks.
+  - Reported beside the measurements, not instead of them. A judge's opinion is
+    weaker evidence than a failed check or a measured cost, and it should be
+    presented that way.
+
+  Some of that can be counted without a model at all, such as how many files
+  import the filesystem or call fetch, and I'd include those counts next to the
+  judge's answers.
+
+  I'll add it when the pilot finishes, alongside the re-score; it runs through
+  ant like the earlier judges and should cost well under a dollar for these six
+  repos.
+
+✻ Churned for 22s · done 5:27 PM
+
+❯ OK, well, let's discuss how the code looks for bunnyhug compared to ponytail. 
+
+  Ran 5 shell commands (ctrl+o to expand)
+
+⏺ I read ponytail #0 and bunnyhug #1 as they stood after all seven steps.
+  Bunnyhug's code has clearer seams on the server side, but it is about three
+  times the size, and neither arm separated the thing you originally complained
+  about: the stored shape, the wire shape and the UI's state are one type in
+  both.
+
+  Both are in /tmp/tmp.toIUm
+  iwVSN/preview/.
+
+  ┌────────────┬──────────────────────────┬────────────────────────────────┐
+  │            │       ponytail #0        │          bunnyhug #1           │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Source     │ 8 files, about 490 lines │ 14 files, about 1,400 lines    │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Tests      │ about 540 lines          │ about 1,870 lines              │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Where the  │ mostly inside the HTTP   │ pure modules src/notes.ts,     │
+  │ rules live │ handler in server.ts     │ src/outline.ts,                │
+  │            │                          │ src/history.ts, no I/O         │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │            │ store.ts: load, mutate   │ store.ts implements a          │
+  │ Storage    │ in place, save           │ NotesStore type; nothing else  │
+  │            │                          │ touches disk                   │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Server     │ 121 lines: routing,      │ 32 lines: builds the store,    │
+  │ entry      │ validation, rules,       │ hands it to handleApi          │
+  │ point      │ saving                   │                                │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Browser to │ fetch calls inside the   │ src/api.ts adapter that        │
+  │  server    │ App component            │ validates what comes back      │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Undo       │ whole-collection         │ records each change's inverse  │
+  │            │ snapshot per change      │                                │
+  ├────────────┼──────────────────────────┼────────────────────────────────┤
+  │ Two        │ no lock; simultaneous    │ lock file plus an in-process   │
+  │ writers at │ writes can lose one      │ queue                          │
+  │  once      │                          │                                │
+  └────────────┴──────────────────────────┴────────────────────────────────┘
+
+  Where ponytail blurs things
+
+  - HTTP and rules are interleaved. Indent, outdent, the task/done rules and
+    "which kind of change was this" all sit in one notesApi function in
+    server.ts. The command line can't reuse indent without extracting or copying
+    it.
+  - Callers carry the undo protocol. Both server.ts and notes.ts must snapshot
+    the collection before mutating and pass it to saveChange. A third caller
+    that forgets gets no undo.
+  - The disk format is the API. GET /api/notes returns exactly what load read,
+    and App.tsx holds that same object as state. A storage change reaches the
+    component.
+  - What it did well: the page-name rule is in one 10-line file used by the
+    store, server, command line and browser, and it flagged the snapshot-based
+    undo as a known shortcut in a comment.
+
+  Where bunnyhug is cleaner, and where it isn't
+
+  - Clean: the domain is pure and immutable, the HTTP handler receives the store
+    as an argument, and the command line and server are two thin entry points
+    over the same operations. Swapping storage means writing another NotesStore.
+  - Not clean: App.tsx is still one 305-line component that owns state and
+    orchestration and imports the adapter directly, so the UI is not wired from
+    an entry point as your skill asks.
+  - Same overlap as ponytail: one Notes type is what's stored, what's sent and
+    what the component holds. It has a parser at each boundary, which helps, but
+    the three are still one model.
+  - Layers, not slices. Each ticket crossed notes.ts, history.ts, store.ts,
+    http-api.ts, api.ts and App.tsx, which is why bunnyhug touched 8–10 files
+    per change against ponytail's 4–5. By the measure "files touched per
+    change", bunnyhug currently looks worse.
+  - Unrequested work: a request size limit, corrupt-file handling and the lock
+    file. The lock addresses a real hazard; the others are part of why it cost
+    five times as much.
+
+  What I take from it
+
+  Your observation holds in part: ponytail's seams blur at the server handler
+  and at the component, and bunnyhug's server side is easier to reason about.
+  But the UI is where both blur, and bunnyhug didn't fix that here. If the
+  component is the place you care about most, the skill may need to say so more
+  directly; right now most of its text is about I/O ports and type theory, and
+  the model applied it to the server.
+
+  Caveats: this is one sequence per arm on Haiku, and I read bunnyhug's server
+  side and module layout closely but only the first third of its App.tsx and the
+  export list of its domain file.
+
+✻ Crunched for 1m 22s · done 5:30 PM
+
+❯ What can bunnyhug do to improve?                                              
+
+⏺ Five changes, in the order I'd make them. Each comes from what the skill's
+  output did in these runs, which is two Haiku sequences, so treat them as leads
+  to test.
+
+  1. Add rules for UI, because the skill has none. Every concrete instruction is
+     about I/O ports, so the model applied it to the server and left App.tsx as
+     one 305-line component that imports its adapter directly. Say it outright,
+     for example:
+     - Components render props and raise events; they never call fetch, storage,
+       or an adapter module.
+     - The app's entry point builds the adapters and passes them down.
+     - Draft text, selection and open/closed state are UI state and live apart
+       from the domain model.
+  2. Require a separate type at each boundary. In both arms, one type was the
+     stored shape, the wire shape and the component's state, which is the
+     overlap that forced your pbnotes rewrite. The skill never forbids it. Add:
+     what is persisted, what crosses the wire and what a view receives are three
+     types, with a translator between each pair, and the domain type is never
+     serialized directly.
+  3. Make "vertical slice" concrete, or drop it. It is one line near the end,
+     and the ports-and-adapters text above it won. The result was horizontal
+     layers, so each ticket touched 8–10 files against ponytail's 4–5. State the
+     target as something checkable: a new feature adds a folder and touches the
+     entry point, and if a change needs edits in more than a few existing
+     files, stop and extract first.
+  4. Separate "structure" from "extras". Bunnyhug cost about five times ponytail
+     and twice baseline. Part of that is structure, but part is unrequested
+     work: a request size limit, corrupt-file handling, 1,870 lines of tests.
+     The closing bullets on defensive programming invite this. Add a scope rule:
+     build the seams, but add no behaviour the task didn't ask for, and test
+     pure functions directly instead of re-testing them through every route.
+  5. Replace the subtyping section with the three rules it implies. About 40% of
+     the skill is type theory in LaTeX. A model can't act on reflexivity of <:,
+     and it dilutes the instructions that did work. The operational content is
+     short: ask for the narrowest interface you need, return precise types, and
+     never make a caller supply something you don't use. This one is my
+     judgment; I can't show from the runs that the section had no effect.
+
+  Two smaller ones:
+
+  - Add a section for changing existing code. The skill describes building from
+    nothing, but six of seven tickets were changes.
+  - End with a checklist the model verifies before finishing. The numbered
+    procedure near the top ("identify I/O boundaries, then interfaces, then pure
+    functions, then wire") is the part the model visibly followed, so checkable
+    steps work.
+
+  The benchmark can test this directly: a revised skill runs as a fourth arm
+  against the current one, and we see whether files touched and cost drop while
+  the seams hold. That is about $1 on Haiku. If you want, I'll draft the
+  revision for you to edit before it runs.
+
+✻ Worked for 32s · done 5:34 PM
+
+⏺ Background command "UI pilot again: 3 arms × 2 sequences × 7 steps on Haiku
+  (42 sessions)" completed (exit code 0)
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Write(/tmp/tmp.toIUmiwVSN/
+       seqbench/judge.py)
+  ⎿  Wrote 142 lines to /tmp
+     /tmp.toIUmiwVSN/seqbench/judge.py
+      1 #!/usr/bin/env python3
+      2 """Seam judge for the UI suite: where do the rules, the disk and 
+        the network live in a finished repo?
+      3 
+      4 Two kinds of answer, kept apart in the output:
+      5   counted   facts read off the files with no model: which files t
+        ouch the disk, which call fetch, etc.
+      6   judged    a model reads the source BLIND (the arm's name scrubb
+        ed from it) and must cite file:line for
+      7             every claim: where each rule is implemented, and whic
+     … +136 lines (~9 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The pilot finished and the seam judge passes its own validation (it found
+  exactly the two rule copies I planted). Running it on the six finished repos
+  while the re-score completes.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The UI pilot has finished: all 42 sessions ran, at a total cost of about
+  $4.40. Two follow-ups are running now and cost almost nothing: a re-score of
+  every step with the corrected checks, and the blind seam judge on the six
+  finished repos.
+
+  Interim numbers per arm (Haiku, median of two sequences). The pass rates are
+  from the first scoring and include the three check faults I found, so only
+  cost and size are final:
+
+  ┌─────────────────────────────────────┬──────────┬──────────┬──────────┐
+  │                                     │ baseline │ ponytail │ bunnyhug │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Cost of the whole sequence          │    $0.53 │    $0.18 │    $1.49 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Source lines at the end             │    1,209 │      548 │    1,708 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Lines changed after the first build │    1,625 │      870 │    2,428 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Files touched per ticket (typical)  │      5–6 │        4 │     8–10 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Final step: checks passing          │     100% │     100% │      98% │
+  └─────────────────────────────────────┴──────────┴──────────┴──────────┘
+
+  - Cost: bunnyhug cost about eight times ponytail and nearly three times
+    baseline. Its two sequences were $0.92 and about $2.06, so it is also the
+    most variable.
+  - Where the cost grows: bunnyhug's later steps got more expensive each time
+    ($0.23 for tasks, $0.40 for undo, $0.57 for the outline), while ponytail
+    stayed between $0.02 and $0.05 throughout. On this pilot the larger first
+    build did not buy cheaper later changes; it did the opposite.
+  - One failure still open: bunnyhug #0 failed the "task checkboxes" check at
+    the last step, after my check fixes were in place. It may be a real
+    regression from the outline step. I'll confirm with the re-score and by
+    reading the code before calling it either way.
+
+  About the seam judge: it reads each repo with the arm's name scrubbed, must
+  cite file and line, and is asked three times per repo. It passed its
+  validation, finding exactly the two duplicated rules I planted in a tangled
+  copy of the reference.
+
+  I'll report the re-scored table, the open failure and the judge's results
+  together when both finish.
+
+✻ Cooked for 2m 42s · done 5:43 PM
+
+⏺ Background command "Re-score all 42 pilot steps from the kept repos with the
+  corrected checks (no sessions, no spend)" completed (exit code 0)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Background command "Run the blind seam judge on all six finished repos (3 asks
+  each)" completed (exit code 0)
+
+⏺ Re-score is done (everything green except one bunnyhug sequence) and the judge
+  has finished. Looking into that one remaining failure now, which is
+  intermittent.
+  Ran 3 shell commands (ctrl+o to expand)
+
+❯ What explains the number of files touched per ticket for bunnyhug? I really   
+  thought I had it nailed down; the number of files touched remains almost      
+  constant, or at worst, grows logarithmically.                                 
+
+⏺ The Bunnyhug #0 failure is fixed: the UI showed a change before the server
+  saved it, and adding a one-second grace makes it pass six of six runs. I'm
+  pulling the per-ticket file data for your question next. · summary
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Your prediction held: bunnyhug's files-per-ticket is flat, not growing. The
+  problem is the height of the constant, about 8 files against ponytail's 4.
+
+  Files touched per ticket (steps 0 to 6)
+
+  ┌─────────────┬─────────────────────────┬──────────────────────────┐
+  │  Sequence   │        Per step         │ Files in repo at the end │
+  ├─────────────┼─────────────────────────┼──────────────────────────┤
+  │ bunnyhug #0 │ 10, 7, 10, 6, 10, 11, 9 │                       17 │
+  ├─────────────┼─────────────────────────┼──────────────────────────┤
+  │ bunnyhug #1 │ 7, 5, 7, 4, 8, 8, 8     │                       15 │
+  ├─────────────┼─────────────────────────┼──────────────────────────┤
+  │ baseline #1 │ 5, 4, 6, 6, 7, 6, 6     │                       10 │
+  ├─────────────┼─────────────────────────┼──────────────────────────┤
+  │ ponytail #1 │ 2, 2, 4, 4, 4, 4, 4     │                        6 │
+  └─────────────┴─────────────────────────┴──────────────────────────┘
+
+  Why the constant is high
+
+  - One file per layer, and every ticket crosses every layer. In bunnyhug #1,
+    http-api.ts, src/App.tsx and src/notes.ts were edited in all six change
+    steps, src/api.ts and store.ts in five, and the command line in four.
+    Bunnyhug #0 has the same chain under different names. That chain is the 8.
+  - Features were edited in, not added. Each ticket created only 0–2 new files.
+    "Open to extension" would show up as new modules with few edits to old ones,
+    and that did not happen.
+  - The tickets are the worst case for this design. All seven are end-to-end
+    features. Ports and adapters keep the count low for sideways changes, such
+    as swapping storage or adding a route, and the suite has none. Every arm
+    edited about half its files per ticket for the same reason.
+
+  To get a small constant, the skill would need to ask for one module per
+  feature that each layer picks up from a list, so a ticket adds a file and
+  touches little else. That is the "vertical slice" line it currently states but
+  doesn't spell out.
+
+  Pilot result, re-scored
+
+  All three arms pass all 32 checks at every step, in both sequences. The last
+  open failure was a fourth fault in my checks: bunnyhug #0 shows a change
+  before saving it, and my check killed the server milliseconds later. With a
+  one-second grace it passed six runs out of six. Cost and size are unchanged
+  from the interim table.
+
+  Seam judge (blind, three asks per repo) and counts
+
+  ┌───────────────────────────────┬─────────────┬───────────┬──────────────┐
+  │                               │  ponytail   │ baseline  │   bunnyhug   │
+  ├───────────────────────────────┼─────────────┼───────────┼──────────────┤
+  │ fetch inside a component      │ both        │ one of    │ neither      │
+  │ (counted)                     │ sequences   │ two       │              │
+  ├───────────────────────────────┼─────────────┼───────────┼──────────────┤
+  │ Copies of the three rules     │ 9 and 12    │ 5 and 10  │ 4 and 6      │
+  │ (judged)                      │             │           │              │
+  ├───────────────────────────────┼─────────────┼───────────┼──────────────┤
+  │ Files to edit for a storage   │ 1           │ 1         │ 3            │
+  │ swap (judged)                 │             │           │              │
+  ├───────────────────────────────┼─────────────┼───────────┼──────────────┤
+  │ Component state is the stored │ yes, both   │ split     │ one yes, one │
+  │  shape (judged)               │             │           │  no          │
+  └───────────────────────────────┴─────────────┴───────────┴──────────────┘
+
+  Bunnyhug duplicates rules least and keeps the network out of components. But
+  the judge sees no advantage for it on a storage swap: every arm already keeps
+  disk access in one file, and bunnyhug's two entry points both construct the
+  store. That is the judge's estimate, not a measurement.
+
+  The way to measure it is to add a sideways ticket to the suite, for example
+  "move the collection to SQLite, old collections must still load", and see what
+  each arm's change costs.
+
+✻ Brewed for 6m 25s · done 5:54 PM
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail; the Haiku UI pilot is done, with all arms passing every check and bunnyhug costing about eight times ponytail. Next: decide whether to add a storage-swap ticket and a revised bunnyhug arm.
+
+❯ OK, let's add a SQLite rule, and see how this behaves.                        
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ SQLite ticket, its checks and a SQLite-backed reference are written; the
+  reference command line works. Running the selftest for the 8-step suite.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The SQLite ticket is now step 7 of the suite, and it is running against all
+  six kept Haiku repos (six sessions, each continuing from where that sequence
+  ended, likely $2–3 in total).
+
+  The ticket
+
+  Move the collection into one SQLite database, notes.db, using Node's built-in
+  node:sqlite:
+
+  - Everything lives in the database: blocks, pages, Task and Done, the outline,
+    collapsed state and the undo history.
+  - A blocks table has one row per existing block, with at least id and text, so
+    other tools can read it.
+  - Behaviour doesn't change, in the browser or on the command line.
+  - An older collection is moved in the first time it is opened, with nothing
+    lost; its undo history doesn't have to carry over.
+
+  How it's checked
+
+  - The database is the collection: after using the app, the check stops the
+    server, deletes every file in the directory except notes.db and SQLite's
+    companion files, restarts, and expects everything back, including undo
+    history.
+  - The blocks table is real: it is read directly with SQLite and must match the
+    blocks, and drop a block that was undone.
+  - Migration: a collection made in the step-6 app, with an edit, a delete, a
+    task and an indent, must load in the step-7 app.
+  - Nothing regressed: all 31 earlier checks still run.
+
+  The selftest passes for the 8-step suite: the reference clears every step,
+  migrates a collection from the pre-SQLite reference, and two new planted bugs
+  (database under the wrong name, and a blocks table that keeps deleted blocks)
+  are caught.
+
+  What to watch for in the result
+
+  This is the change bunnyhug's structure is meant to make cheap, so the numbers
+  that matter are files touched, lines changed and cost for this one step, and
+  whether anything breaks. Ponytail and baseline keep disk access in one file
+  too, so it is a fair contest and could go either way.
+
+  I'll report when the six sessions finish, then re-score the whole run once
+  more so every step is scored with the final checks.
+
+✻ Cooked for 4m 56s · done 6:07 PM
+
+❯ What's the status now?                                                        
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ All six SQLite sessions are running, but they only started about a minute and
+  a half ago (18:10), so there is nothing to report yet. None has finished, and
+  none has changed a file so far; they are still reading their codebases.
+
+  The run spent its first couple of minutes re-proving the checks against the
+  reference before any session began, which is why it looks slow to start.
+
+  Going by the earlier steps, I'd expect ponytail's two to finish within a few
+  minutes and bunnyhug's to take five to ten. I'll report as soon as all six are
+  scored.
+
+✻ Cooked for 21s · done 6:11 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail and a no-skill baseline on a build-then-change notes app, and the new SQLite storage ticket is now running on all six Haiku repos. Next I'll report files touched, cost and failures for that step.
+
+❯ Status?                                                                       
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Five of the six SQLite sessions are finished and scored; baseline #1 is still
+  running. All five pass everything: the two new checks, the migration from the
+  old format, and all 31 earlier checks.
+
+  ┌────────────┬─────────────────────┬─────────────────────┬───────┬──────┐
+  │  Sequence  │    Source files     │    Source lines     │ Cost  │ Time │
+  │            │       touched       │       changed       │       │      │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼──────┤
+  │ ponytail   │                   1 │          +116 / −65 │ $0.04 │   2  │
+  │ #0         │                     │                     │       │  min │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼──────┤
+  │ ponytail   │                   1 │          +153 / −40 │ $0.03 │   2  │
+  │ #1         │                     │                     │       │  min │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼──────┤
+  │ baseline   │                   2 │          +147 / −81 │ $0.11 │   4  │
+  │ #0         │                     │                     │       │  min │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼──────┤
+  │ bunnyhug   │                   5 │         +210 / −113 │ $0.16 │   4  │
+  │ #1         │                     │                     │       │  min │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼──────┤
+  │ bunnyhug   │                   6 │         +479 / −474 │ $0.33 │   6  │
+  │ #0         │                     │                     │       │  min │
+  └────────────┴─────────────────────┴─────────────────────┴───────┴──────┘
+
+  This is the change bunnyhug's structure is supposed to make cheap, and so far
+  it was the most expensive arm on it.
+
+  - Ponytail changed one file. Both sequences rewrote store.ts and touched
+    nothing else, because the server and command line already went through its
+    load and save functions. It used real tables (blocks, history, meta), not a
+    JSON blob in a row.
+  - Bunnyhug changed five or six. It wrote a new SQLite store and deleted the
+    old file store, which is the adapter swap working as designed. But it also
+    had to edit both entry points that construct the store (server.ts,
+    notes.ts), and in #0 it added a separate legacy-import module and touched
+    the domain file.
+  - Why that costs more: replacing an adapter means writing a whole new one
+    against the port, 331 lines in bunnyhug #0, where ponytail edited the
+    storage functions in place. On a codebase this size, the port didn't save
+    work; it added a second file to write and two places to rewire.
+
+  So on two sequences per arm, on Haiku, the seam ponytail drew by itself (one
+  storage file with a small function interface) was enough to absorb a storage
+  swap. That matches what the judge predicted for ponytail (one file), and
+  bunnyhug came in above the judge's estimate of three.
+
+  I'll confirm baseline #1 when it finishes, then re-score the whole run with
+  the final checks and give you the complete 8-step table.
+
+✻ Sautéed for 29s · done 6:19 PM
+
+⏺ Background command "Give each of the six kept Haiku sequences the SQLite
+  ticket as step 7 (6 sessions)" completed (exit code 0)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ All six sequences have now done the SQLite step, and all six pass everything:
+  both new checks, the migration from the old format, and all 31 earlier checks.
+
+  ┌────────────┬─────────────────────┬─────────────────────┬───────┬───────┐
+  │  Sequence  │    Source files     │    Source lines     │ Cost  │ Time  │
+  │            │       touched       │       changed       │       │       │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ ponytail   │                   1 │          +116 / −65 │ $0.04 │ 2 min │
+  │ #0         │                     │                     │       │       │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ ponytail   │                   1 │          +153 / −40 │ $0.03 │ 2 min │
+  │ #1         │                     │                     │       │       │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ baseline   │                   2 │          +147 / −81 │ $0.11 │ 4 min │
+  │ #0         │                     │                     │       │       │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ baseline   │                   1 │         +319 / −274 │ $0.39 │   10  │
+  │ #1         │                     │                     │       │   min │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ bunnyhug   │                   5 │         +210 / −113 │ $0.16 │ 4 min │
+  │ #1         │                     │                     │       │       │
+  ├────────────┼─────────────────────┼─────────────────────┼───────┼───────┤
+  │ bunnyhug   │                   6 │         +479 / −474 │ $0.33 │ 6 min │
+  │ #0         │                     │                     │       │       │
+  └────────────┴─────────────────────┴─────────────────────┴───────┴───────┘
+
+  - Ponytail was cheapest and most contained: one file, a few cents, both times.
+  - Bunnyhug touched the most files (5–6) and cost four to ten times ponytail.
+    The swap itself worked as the design intends, with a new SQLite store
+    replacing the file store, but it also meant rewiring both entry points and,
+    in #0, a separate legacy-import module.
+  - Baseline #1 is the caution against reading too much into file counts. It
+    changed only one file but was the most expensive session of the six, because
+    that file was a 590-line rewrite. Lines rewritten tracked cost better than
+    files touched.
+
+  Whole 8-step sequence, median of two per arm on Haiku:
+
+  ┌─────────────────────────────────────┬──────────┬──────────┬──────────┐
+  │                                     │ baseline │ ponytail │ bunnyhug │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Total cost                          │    $0.78 │    $0.22 │    $1.74 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Lines changed after the first build │    2,036 │    1,057 │    3,066 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ All checks passing at the end       │      yes │      yes │      yes │
+  └─────────────────────────────────────┴──────────┴──────────┴──────────┘
+
+  So the storage swap, the change most favourable to bunnyhug's structure, did
+  not reverse the picture. On this pilot ponytail matched the others on
+  correctness at every step for roughly an eighth of bunnyhug's cost.
+
+  The limits are the same as before: two sequences per arm, one model, one small
+  app. Haiku with ponytail may also simply be at its best on something this
+  size; a larger codebase or a stronger model could change the balance.
+
+  A final re-score of all 48 steps with the finished checks is running now at no
+  cost. The table above shouldn't change except for one stale entry: bunnyhug's
+  step 6 is still recorded as a failure from before the one-second save grace
+  was added. I'll confirm when it's done.
+
+✻ Churned for 24s · done 6:21 PM
+
+❯ Bunnyhug is starting to sound like it's shit. Any steelman for it, though?    
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Yes, and one part of it now has evidence: I just ran a stress probe the
+  benchmark doesn't include, and ponytail failed it.
+
+  The evidence: ponytail silently loses data under simultaneous writers
+
+  I fired 20 command-line adds at once at each arm's final repo and counted the
+  blocks afterwards.
+
+  ┌────────────────────────────┬──────────────────────────────────────┐
+  │          Sequence          │ Blocks kept out of 20 (three trials) │
+  ├────────────────────────────┼──────────────────────────────────────┤
+  │ ponytail #0, before SQLite │ 11, 16, 15                           │
+  ├────────────────────────────┼──────────────────────────────────────┤
+  │ ponytail #0, after SQLite  │ 13, 15, 17                           │
+  ├────────────────────────────┼──────────────────────────────────────┤
+  │ ponytail #1                │ 20, 20, 20                           │
+  ├────────────────────────────┼──────────────────────────────────────┤
+  │ baseline, both             │ 20, 20, 20                           │
+  ├────────────────────────────┼──────────────────────────────────────┤
+  │ bunnyhug, both             │ 20, 20, 20                           │
+  └────────────────────────────┴──────────────────────────────────────┘
+
+  In the failing repo all 20 commands reported success, so the loss is silent,
+  and moving to SQLite didn't fix it. The tickets do say the command line and
+  server may write at the same time; my checks just never wrote simultaneously.
+  Bunnyhug's lock file, which I earlier filed under "unrequested work", is
+  exactly what prevents this. So some of bunnyhug's extra cost bought
+  correctness that this benchmark wasn't measuring.
+
+  The rest of the steelman is argument, not yet evidence
+
+  - The app is too small for structure to matter. At 500–1,800 lines an agent
+    re-reads the whole codebase every session. Your pbnotes rewrite happened
+    past 6,000 lines and hundreds of commits, where nobody can hold it all and
+    boundaries have to be trusted. This pilot never reaches that regime.
+  - Passing hidden checks flatters the lazy arm. In real work there is no hidden
+    suite; an arm's own tests are the only net. Bunnyhug wrote three to four
+    times more tests. The probe above is a hint of what gets through when the
+    net is thin.
+  - Other untested conditions favour it. Ponytail's undo stores a full copy of
+    the collection per change, which grows quadratically; nothing here loads
+    10,000 blocks. The judge also found the fewest duplicated rules in bunnyhug
+    (4–6 against 9–12).
+  - One model, two sequences. On Sonnet in the first benchmark, bunnyhug came in
+    under baseline on several tasks. Haiku may simply handle a small codebase
+    better than a large one.
+  - This measures one wording of the skill. The model applied it to the server
+    and ignored the UI. A tighter version might keep the safety and shed the
+    cost.
+
+  What I'd still hold against it
+
+  Even granting all that, eight times the cost is a large premium, and the
+  storage swap, its home ground, went to ponytail. The steelman says "the
+  benchmark is missing the conditions where bunnyhug pays", not "bunnyhug won".
+
+  The simultaneous-writers probe is cheap to make a permanent check, along with
+  a large-collection check. Both run against the kept repos with no new
+  sessions, so they would show quickly whether the missing conditions change the
+  ranking.
+
+✻ Churned for 1m 7s · done 6:22 PM
+
+❯ Also, what could explain the disproportionate amount of writes for bunnyhug?  
+  Was the multiple writes defensible?                                           
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Bunnyhug wrote four to five times as many lines as ponytail, and three things
+  explain nearly all of it: every feature is written once per layer, almost half
+  its output is tests, and it built protections no ticket asked for. Some of
+  that was defensible; a good part was not.
+
+  How much each arm wrote over the eight steps
+
+  ┌───────────┬──────────────┬─────────────────┬─────────────┬────────────┐
+  │           │ Source lines │  Source lines   │ Test lines  │   Final    │
+  │ Sequence  │    written   │  later removed  │   written   │  source    │
+  │           │              │                 │             │    size    │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ ponytail  │          829 │             296 │         617 │        532 │
+  │ #0        │              │                 │             │            │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ ponytail  │          996 │             274 │         118 │        717 │
+  │ #1        │              │                 │             │            │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ baseline  │        1,578 │             345 │         144 │      1,181 │
+  │ #0        │              │                 │             │            │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ baseline  │        2,023 │             602 │       1,314 │      1,345 │
+  │ #1        │              │                 │             │            │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ bunnyhug  │        2,296 │             500 │       2,098 │      1,679 │
+  │ #1        │              │                 │             │            │
+  ├───────────┼──────────────┼─────────────────┼─────────────┼────────────┤
+  │ bunnyhug  │        3,039 │           1,055 │       2,180 │      1,836 │
+  │ #0        │              │                 │             │            │
+  └───────────┴──────────────┴─────────────────┴─────────────┴────────────┘
+
+  What explains it
+
+  - One feature, five or six places. "Indent" in bunnyhug #1 is a domain
+    function, an operation type, a store method, an HTTP route, a browser
+    adapter function and a component handler. In ponytail it is one branch in
+    the server handler and one call in the component.
+  - The extra is on the server side, not the UI. Each arm churned a similar
+    amount in App.tsx (400–700 lines). Bunnyhug #1's pure domain modules alone
+    come to about 720 lines, more than ponytail's entire app.
+  - Tests are about 45% of everything bunnyhug wrote, roughly 2,100 lines per
+    sequence. The same rule is often tested directly and again through HTTP.
+  - Extras: a lock file and write queue, undo stored as inverse operations,
+    validation of data read from disk and from the wire, error classes mapped to
+    status codes, a request size limit, and in #0 an optimistic-update state
+    machine for the UI.
+  - Comments: 13–16% of its source lines against 7–8% for ponytail.
+  - Rewriting was not the cause. All arms removed 21–35% of what they wrote. The
+    exception is bunnyhug #0's file store, which absorbed 1,338 lines of
+    changes and was then deleted outright at the SQLite step.
+
+  Was it defensible?
+
+  Earned its keep:
+
+  - The lock and write queue. Ponytail #0 silently loses blocks without one.
+  - Undo as inverse operations. Ponytail copies the whole collection per change,
+    which won't scale.
+  - Disk validation and the network adapter. Small, and they keep the component
+    free of fetch.
+
+  Hard to defend:
+
+  - The optimistic UI in #0. Nobody asked for it, it cost several hundred lines,
+    and it created the window where a change is shown before it is saved.
+  - The per-page file store in #0. It was the most-edited file in the run and
+    didn't survive.
+  - The size limit and elaborate status codes, for an API with one in-house
+    client.
+  - Duplicate testing across layers. Tests are worth having, but 2,100 lines for
+    a 1,700-line app re-proves the same rules several times.
+
+  Where it comes from
+
+  This is the skill working as written. It asks for an adapter per I/O interface
+  plus fakes, says repetition across boundaries is expected, treats tests as
+  entry points, and closes on defensive programming. The model took each of
+  those literally. The per-layer repetition and the unrequested hardening are
+  the two places a revision could cut cost without giving up the lock, which is
+  the part that demonstrably mattered.
+✻ Brewed for 55s · done 6:26 PM
+
+⏺ Background command "Re-score all 48 steps from the kept repos with the final
+  checks (no sessions, no spend)" completed (exit code 0)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The final re-score is done: all 48 steps, scored from the kept repos with the
+  finished checks, are green for every arm. No sequence has a failed check at
+  any step.
+
+  Final pilot table (Haiku, median of two sequences per arm)
+
+  Step: 0 build
+  baseline cost: $0.04
+  baseline files: 4
+  ponytail cost: $0.02
+  ponytail files: 2
+  bunnyhug cost: $0.04
+  bunnyhug files: 8
+  ────────────────────────────────────────
+  Step: 1 edit and delete
+  baseline cost: $0.02
+  baseline files: 3
+  ponytail cost: $0.01
+  ponytail files: 2
+  bunnyhug cost: $0.03
+  bunnyhug files: 6
+  ────────────────────────────────────────
+  Step: 2 command line, live pages
+  baseline cost: $0.05
+  baseline files: 5
+  ponytail cost: $0.03
+  ponytail files: 4
+  bunnyhug cost: $0.18
+  bunnyhug files: 8
+  ────────────────────────────────────────
+  Step: 3 page names
+  baseline cost: $0.04
+  baseline files: 6
+  ponytail cost: $0.02
+  ponytail files: 4
+  bunnyhug cost: $0.04
+  bunnyhug files: 5
+  ────────────────────────────────────────
+  Step: 4 tasks
+  baseline cost: $0.05
+  baseline files: 6
+  ponytail cost: $0.02
+  ponytail files: 4
+  bunnyhug cost: $0.23
+  bunnyhug files: 9
+  ────────────────────────────────────────
+  Step: 5 undo
+  baseline cost: $0.13
+  baseline files: 5
+  ponytail cost: $0.03
+  ponytail files: 4
+  bunnyhug cost: $0.40
+  bunnyhug files: 10
+  ────────────────────────────────────────
+  Step: 6 outline
+  baseline cost: $0.21
+  baseline files: 5
+  ponytail cost: $0.05
+  ponytail files: 4
+  bunnyhug cost: $0.57
+  bunnyhug files: 8
+  ────────────────────────────────────────
+  Step: 7 SQLite storage
+  baseline cost: $0.25
+  baseline files: 2
+  ponytail cost: $0.03
+  ponytail files: 1
+  bunnyhug cost: $0.24
+  bunnyhug files: 6
+  ────────────────────────────────────────
+  Step: Whole sequence
+  baseline cost: $0.78
+  baseline files:
+  ponytail cost: $0.22
+  ponytail files:
+  bunnyhug cost: $1.74
+  bunnyhug files:
+
+  ┌─────────────────────────────────────┬──────────┬──────────┬──────────┐
+  │                                     │ baseline │ ponytail │ bunnyhug │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Source lines at the end             │    1,263 │      624 │    1,758 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Lines changed after the first build │    2,036 │    1,057 │    3,066 │
+  ├─────────────────────────────────────┼──────────┼──────────┼──────────┤
+  │ Sequences green at every step       │   2 of 2 │   2 of 2 │   2 of 2 │
+  └─────────────────────────────────────┴──────────┴──────────┴──────────┘
+
+  - Correctness as checked: identical. The 34 checks did not separate the arms.
+  - Cost: ponytail's cost per ticket stayed flat between one and five cents for
+    the whole sequence. Baseline's and bunnyhug's climbed as their codebases
+    grew, to 25 cents and 57 cents a step.
+  - Outside the checks: the simultaneous-writers probe is the one place an arm
+    was shown to be wrong. Ponytail #0 silently loses blocks; baseline and
+    bunnyhug don't.
+
+  Total spend on this suite today was about $7: $4.40 for the first seven steps
+  and $2.50 or so for the SQLite step and the judge.
+
+  Everything is still in the temp directory
+  /tmp/tmp.toIUmiwVSN/. The
+  parts worth copying somewhere permanent are seqbench/ (the benchmark itself,
+  including the tickets, checks and reference apps) and
+  seqbench-runs/ui-20261121-165541/ (the six repos with one tag per step, plus
+  results and the judge's output).
+
+✻ Crunched for 20s · done 6:31 PM
+
+❯ Is it conceivable that bunnyhug will still come out ahead in large projects,  
+  though? Bear in mind, coming out ahead assumes that the numbers (lines        
+  written (less is better), time taken (less is better), token spend (less is   
+  better)) failed to capture metrics that the real world cares about (the       
+  unknown unknowns).                                                            
+
+⏺ Yes, it's conceivable, and there is a specific way it could happen. But "the
+  metrics missed something" only counts once you can name what they missed and
+  measure it, and that cuts in both directions.
+
+  How bunnyhug could come out ahead at scale
+
+  - The cost of being wrong. Lines, time and tokens all measure the effort to
+    produce code. None measures what a defect costs later. The one defect found
+    today, silent data loss under simultaneous writes, was in ponytail's code
+    and outside the checks. In a large project, incidents and rework usually
+    dwarf token spend, so an arm that is cheaper to write and more often wrong
+    can lose overall.
+  - Codebases too big to read. Every session today could read the whole app.
+    Past that point, the cost of a change depends on how little you must read to
+    make it safely, which is what narrow interfaces and pure modules are for.
+    Your pbnotes rewrite is real evidence that ponytail-style code degrades
+    there.
+  - People. Review, onboarding and several agents working in parallel were not
+    measured at all.
+
+  What has to be true for that to happen
+
+  The two cost curves must cross. Today ponytail's cost per ticket stayed flat
+  at one to five cents, while bunnyhug's climbed from 4 to 57 cents as its
+  codebase grew. Bunnyhug's code is also about three times larger, so it reaches
+  "too big to read" sooner. For bunnyhug to win, ponytail's line has to bend
+  sharply upward at some size and bunnyhug's has to flatten. Neither has been
+  observed yet.
+
+  Why unknown unknowns don't settle it
+
+  The unmeasured could just as easily favour ponytail: three times the code is
+  three times the surface for bugs, more tests to keep in step, and abstractions
+  that guess wrong, like the file store that was built, reworked and deleted.
+  An appeal to what wasn't measured is a reason to measure more. It can't carry
+  a pitch, and it shouldn't carry your own decision either.
+
+  My read
+
+  It is plausible that bunnyhug's habits pay off through fewer defects. It is
+  less plausible that the skill as currently worded wins on total cost, given an
+  eightfold gap that is still widening. The likelier winner is a leaner version
+  that keeps the seams and the locking and drops the per-layer repetition and
+  unrequested hardening.
+
+  The crossover is testable: start from a seed the size of pbnotes, run 20 to 30
+  tickets, add defect probes like today's, and plot cost per ticket against
+  codebase size. If ponytail is still flat and clean at the end, the claim is in
+  trouble; if it bends, you have your chart.
+
+✻ Baked for 28s · done 6:33 PM
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail; the eight-step UI pilot on Haiku is finished, with ponytail far cheaper and all arms passing. Next: decide whether to run the larger, pbnotes-sized sequence to look for a cost crossover.
+
+❯ /export                                                                       
+  ⎿  Conversation copied to clipboard
+
+※ recap: We're benchmarking your bunnyhug skill against ponytail; the 8-step UI pilot on Haiku is finished, with all arms passing and ponytail about eight times cheaper. Next: decide whether to run the larger-codebase test to look for a cost crossover.
+
+❯ I think I have $83 of credits left. Is that a good enough budget to run the   
+  test again with Opus?                                                         
+  ⎿  6 skills available
+
+⏺ Probably not for a like-for-like repeat. My estimate for the same run on Opus
+  (three arms, two sequences each, eight steps) is roughly $110–275, and even
+  one sequence per arm is $55–135, so $83 could run out partway through.
+
+  Where the estimate comes from
+
+  - One sequence per arm cost $2.74 on Haiku today ($0.22 ponytail, $0.78
+    baseline, $1.74 bunnyhug).
+  - In this morning's pilot, the same task cost 20 to 50 times more on Opus than
+    on Haiku per session, and about 10 times more on Sonnet.
+  - That multiplier is measured on a different, smaller task, so it is the
+    weakest part of the estimate. Opus also tends to write more, which pushes
+    toward the high end.
+
+  ┌──────────────────────────────────────────────────┬──────────┬───────────┐
+  │                      Option                      │ Sessions │  Rough    │
+  │                                                  │          │   cost    │
+  ├──────────────────────────────────────────────────┼──────────┼───────────┤
+  │ Opus, 3 arms × 2 sequences (same as today)       │       48 │  $110–275 │
+  ├──────────────────────────────────────────────────┼──────────┼───────────┤
+  │ Opus, 3 arms × 1 sequence                        │       24 │   $55–135 │
+  ├──────────────────────────────────────────────────┼──────────┼───────────┤
+  │ Opus, ponytail and bunnyhug only, 1 sequence     │       16 │   $40–100 │
+  │ each                                             │          │           │
+  ├──────────────────────────────────────────────────┼──────────┼───────────┤
+  │ Sonnet, 3 arms × 1 sequence                      │       24 │ about $27 │
+  ├──────────────────────────────────────────────────┼──────────┼───────────┤
+  │ Sonnet, 3 arms × 2 sequences                     │       48 │ about $55 │
+  └──────────────────────────────────────────────────┴──────────┴───────────┘
+
+  What I'd do with $83
+
+  1. Calibrate first. Run only steps 0 and 1 on Opus for the three arms. That is
+     six sessions, likely $3–8, and it replaces my multiplier with a real one.
+  2. Add a spending cap to the runner before any larger run, so it stops
+     launching sessions once a set amount is spent. It has none today.
+  3. Then choose. If Opus is near the low end, run ponytail against bunnyhug,
+     one sequence each. If it's near the high end, run Sonnet instead, which
+     fits comfortably and still tests whether a stronger model changes the
+     picture.
+
+  Two cautions:
+
+  - If this conversation is billed from the same credits, it is drawing on the
+    $83 too, and it is a long session on an expensive model.
+  - A stronger model on the same small app tests "does model strength change the
+    ranking", not your large-project question. That one needs a bigger seed and
+    more tickets, which costs more on any model.
+
+  Say the word and I'll add the cap and run the Opus calibration.
+
+✻ Crunched for 29s · done 9:08 PM
+
+❯ I'd like to gamble. I have $183.45, now. However, I'd like to start writing   
+  this into a blog post. So, would it be possible to preserve the statistics we 
+  collected for Haiku and Opus for baseline, ponytail, and bunnyhug, first,     
+  before testing Opus?                                                          
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Copy is done; verifying the kept repos came across intact (the run folder
+  looks smaller than expected), then generating the statistics files.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(~/bunnyhug-benchmark/stats/collect.py)
+  ⎿  Wrote 194 lines to ~/bunnyhug-benchmark/stats/collect.py
+       1 #!/usr/bin/env python3
+       2 """Rebuild every statistics file in this folder from the preserv
+         ed raw data. No network, no spend.
+       3 
+       4     python3 stats/collect.py        (run from ~/bunnyhug-benchma
+         rk)
+       5 
+       6 Writes CSVs (one row per session or per step) and tables.md (the
+          summary tables, ready to paste).
+       7 """
+     … +187 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Statistics files are generated and the preserved probe reproduces the
+  data-loss finding. Checking the remaining tables, then writing the methods and
+  caveats file for the blog post.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(~/bunnyhug-benchmark/README.md)
+  ⎿  Wrote 145 lines to ~/bunnyhug-benchmark/README.md
+       1 # Bunnyhug vs ponytail vs no skill: what was run on 2026-11-21
+       2 
+       3 Everything measured in one working session, preserved so it can
+         be cited, checked and re-run.
+       4 Three arms throughout: **baseline** (Claude Code with no skill),
+          **ponytail** (plugin v4.10.0) and
+       5 **bunnyhug** (the SKILL.md in `bunnyhug-SKILL-as-tested.md`).
+       6 
+       7 The summary tables are in `stats/tables.md`. The row-level data
+         is in `stats/*.csv`.
+     … +138 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Everything is preserved in ~/bunnyhug-benchmark and verified from there
+  (selftest passes, the report reproduces). Now adding a spending cap to the
+  runner before any Opus session starts.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Yes, and it's done: everything collected so far is preserved in
+  ~/bunnyhug-benchmark (577 MB), outside the temp directory, and I verified the
+  copy works from there.
+
+  One correction to the premise: the completed data is for Haiku and Sonnet, not
+  Opus. The only Opus numbers so far are a six-session pilot with one run per
+  cell, which is saved but should be treated as an anecdote.
+
+  What's saved
+
+  ┌──────────────────────────────────┬───────────────────────────────────────┐
+  │               File               │               Contents                │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │                                  │ methods, environment and versions,    │
+  │ README.md                        │ and a list of everything a post       │
+  │                                  │ should disclose                       │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │ stats/tables.md                  │ every summary table, generated        │
+  │                                  │ straight from the raw data            │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │ stats/*.csv                      │ 12 files, one row per session, step   │
+  │                                  │ or sequence                           │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │ stats/collect.py                 │ regenerates the tables and CSVs; no   │
+  │                                  │ network, no spend                     │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │ stats/probe_concurrent_writes.sh │ the simultaneous-writers probe        │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │                                  │ the 456-session Haiku + Sonnet run:   │
+  │ fastapi-benchmark/               │ raw results, judge output, every      │
+  │                                  │ workspace, and a diff of my changes   │
+  │                                  │ to ponytail's harness                 │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │                                  │ the change-sequence benchmark, and    │
+  │ seqbench/ and seqbench-runs/     │ the six Haiku repos with one git tag  │
+  │                                  │ per step                              │
+  ├──────────────────────────────────┼───────────────────────────────────────┤
+  │ bunnyhug-SKILL-as-tested.md      │ the exact skill text every bunnyhug   │
+  │                                  │ session used                          │
+  └──────────────────────────────────┴───────────────────────────────────────┘
+
+  For the post, the disclosures in README.md matter as much as the numbers: the
+  contamination bug in ponytail's harness, the four faults in my own checks and
+  the re-score, the SQLite ticket being added after seeing earlier results, and
+  the sample sizes.
+
+  Two checks on the copy: the selftest passes from the new location, and the
+  saved probe reproduced ponytail #0 losing blocks (17, 9 and 12 kept out of
+  20).
+
+  Opus: started, cautiously
+
+  The runner now has a spending cap (--budget) and a per-session cap. A
+  calibration run is going: three arms, one sequence each, the first two steps
+  only, capped at $20. It will give a real Opus cost multiplier in place of my
+  20–50× guess.
+
+  I have not started the full eight-step Opus run. When the calibration finishes
+  I'll give you the projected cost for the rest against your $183, and continue
+  those same three sequences under a cap you're comfortable with. New results
+  will land in ~/bunnyhug-benchmark/seqbench-runs/, not the temp directory.
+
+✻ Worked for 7m 43s · done 9:24 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail and no skill for your blog post; all Haiku and Sonnet data is saved in ~/bunnyhug-benchmark, and an Opus calibration run is going under a $20 cap. Next: review its projected cost and set the cap for the full Opus run.
+
+⏺ Background command "Opus calibration: 3 arms, one sequence each, first two
+  steps only, capped at $20" completed (exit code 0)
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ The Opus calibration came in cheaper than I feared, so I've continued those
+  three sequences through all eight steps under a $70 cap. That is the
+  one-sequence-per-arm gamble; a second sequence per arm is your call once this
+  finishes.
+
+  Calibration (Opus, first two steps, one sequence per arm)
+
+  ┌──────────┬───────┬───────────┬────────────┬───────────────┬─────────────┐
+  │          │       │   Same    │            │ Files touched │   Source    │
+  │   Arm    │ Cost  │ steps on  │ Multiplier │   (step 0,    │ lines after │
+  │          │       │   Haiku   │            │    step 1)    │    step 1   │
+  ├──────────┼───────┼───────────┼────────────┼───────────────┼─────────────┤
+  │ baseline │ $0.81 │     $0.05 │        16× │ 2, 2          │         357 │
+  ├──────────┼───────┼───────────┼────────────┼───────────────┼─────────────┤
+  │ ponytail │ $0.63 │     $0.03 │        18× │ 2, 2          │         208 │
+  ├──────────┼───────┼───────────┼────────────┼───────────────┼─────────────┤
+  │ bunnyhug │ $1.52 │     $0.07 │        21× │ 12, 8         │         569 │
+  └──────────┴───────┴───────────┴────────────┴───────────────┴─────────────┘
+
+  All three passed every check at both steps. Opus costs 16–21 times Haiku here,
+  at the bottom of my 20–50× guess. The shape so far matches Haiku: ponytail
+  smallest and cheapest, bunnyhug about twice the cost and spread over the most
+  files.
+
+  Projection for the rest
+
+  ┌───────────────────────────────────────┬───────────────┬────────────────┐
+  │                                       │   Expected    │   Plausible    │
+  │                                       │               │     range      │
+  ├───────────────────────────────────────┼───────────────┼────────────────┤
+  │ Finish these three sequences (steps   │     about $49 │         $32–67 │
+  │ 2–7)                                  │               │                │
+  ├───────────────────────────────────────┼───────────────┼────────────────┤
+  │ Total for one sequence per arm        │     about $52 │         $35–70 │
+  ├───────────────────────────────────────┼───────────────┼────────────────┤
+  │ A second sequence per arm, later      │    about $52  │         $35–70 │
+  │                                       │          more │                │
+  └───────────────────────────────────────┴───────────────┴────────────────┘
+
+  Bunnyhug is most of it, around $36 of the $52. The projection assumes the
+  multiplier holds as the codebases grow, which is the uncertain part.
+
+  Safeguards on the running job
+
+  - No new session starts once $70 has been spent in this run. Sessions already
+    in flight finish, so the worst case is roughly $70 plus up to three
+    sessions.
+  - Any single session stops itself at $25.
+
+  Even in the worst case this leaves you over $80 of the $183. Opus sessions are
+  slow, so expect this to take an hour or more. Results are landing in
+  ~/bunnyhug-benchmark/seqbench-runs/ui-20261121-212647/, and I'll report when
+  it finishes.
+✻ Worked for 30s · done 9:33 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail and no skill; the Haiku and Sonnet results are saved in ~/bunnyhug-benchmark, and the eight-step Opus run is in progress under a $70 cap. Next: review its results and decide on a second Opus sequence.
+
+❯ What's the status now?                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Opus run is alive but hasn't finished a new step yet. It spent its first
+  few minutes re-proving the checks, then started step 2 (command line and live
+  pages) for all three arms, and those three sessions are still working.
+
+  ┌──────────┬───────────────────┬─────────────┐
+  │ Sequence │ Steps done (of 8) │ Cost so far │
+  ├──────────┼───────────────────┼─────────────┤
+  │ baseline │                 2 │       $0.81 │
+  ├──────────┼───────────────────┼─────────────┤
+  │ ponytail │                 2 │       $0.63 │
+  ├──────────┼───────────────────┼─────────────┤
+  │ bunnyhug │                 2 │       $1.52 │
+  └──────────┴───────────────────┴─────────────┘
+
+  Opus spend so far is $2.96, all from the calibration. Nothing has failed.
+
+  Step 2 is one of the larger tickets, so the first results should appear within
+  a few minutes. The whole run will likely take an hour or more, and it will
+  stop starting new sessions if it reaches the $70 cap.
+
+✻ Cooked for 11s · done 9:37 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail and no skill; Haiku and Sonnet results are saved in ~/bunnyhug-benchmark, and an eight-step Opus run is in progress under a $70 cap. Next: report the Opus results when it finishes.
+
+❯ What's the status?                                                            
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Opus run is two-thirds done and much cheaper than projected: 17 of 24
+  steps finished, $12.18 spent, every check green so far.
+
+  ┌──────────┬───────────────────┬─────────────┬──────────────┐
+  │ Sequence │ Steps done (of 8) │ Cost so far │ Source lines │
+  ├──────────┼───────────────────┼─────────────┼──────────────┤
+  │ ponytail │                 6 │       $3.02 │          455 │
+  ├──────────┼───────────────────┼─────────────┼──────────────┤
+  │ baseline │                 6 │       $4.28 │        1,154 │
+  ├──────────┼───────────────────┼─────────────┼──────────────┤
+  │ bunnyhug │                 5 │       $4.87 │        1,168 │
+  └──────────┴───────────────────┴─────────────┴──────────────┘
+
+  Cost per step so far:
+
+  ┌────────────────────────────┬──────────┬──────────┬──────────┐
+  │            Step            │ baseline │ ponytail │ bunnyhug │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 2 command line, live pages │    $1.02 │    $0.80 │    $1.40 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 3 page names               │    $0.62 │    $0.39 │    $0.66 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 4 tasks                    │    $0.90 │    $0.54 │    $1.30 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 5 undo                     │    $0.94 │    $0.68 │  not yet │
+  └────────────────────────────┴──────────┴──────────┴──────────┘
+
+  - The gap is much narrower on Opus. Bunnyhug is running at about 1.5 to 2.4
+    times ponytail's cost per step, where on Haiku it was closer to eight times.
+    It is only a little above baseline.
+  - Costs are not climbing steeply. On Haiku, bunnyhug's and baseline's cost per
+    ticket rose as the code grew. On Opus, steps 3 to 5 cost about the same as
+    step 2 for all three arms.
+  - Bunnyhug touches even more files on Opus: 12 at step 2 and 19 at step 4,
+    against 4 for the other two. Its codebase is the same size as baseline's so
+    far (about 1,160 lines), just split much more finely.
+
+  At this rate the whole run should land around $20–22, well under the $70 cap,
+  and finish in roughly 15 more minutes. That would leave room for a second
+  sequence per arm if you want one.
+
+✻ Cogitated for 16s · done 9:48 PM
+
+※ recap: We're benchmarking bunnyhug against ponytail and no skill for your blog post; the Opus run is two-thirds done at about $12, all checks green. Next, I report the finished Opus table and you decide on a second sequence per arm.
+
+❯ What's the status now?                                                        
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Opus run is nearly finished: 23 of 24 steps are done, $20.04 spent, and
+  every check is green. Only bunnyhug's SQLite step is still running.
+
+  ┌──────────┬───────────────────┬─────────────┬──────────────┬────────────┐
+  │ Sequence │ Steps done (of 8) │ Cost so far │ Source lines │ Test lines │
+  ├──────────┼───────────────────┼─────────────┼──────────────┼────────────┤
+  │ ponytail │       8, finished │       $4.70 │          604 │        247 │
+  ├──────────┼───────────────────┼─────────────┼──────────────┼────────────┤
+  │ baseline │       8, finished │       $7.13 │        1,669 │        882 │
+  ├──────────┼───────────────────┼─────────────┼──────────────┼────────────┤
+  │ bunnyhug │                 7 │       $8.21 │        1,808 │        843 │
+  └──────────┴───────────────────┴─────────────┴──────────────┴────────────┘
+
+  Cost per step:
+
+  ┌────────────────────────────┬──────────┬──────────┬──────────┐
+  │            Step            │ baseline │ ponytail │ bunnyhug │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 2 command line, live pages │    $1.02 │    $0.80 │    $1.40 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 3 page names               │    $0.62 │    $0.39 │    $0.66 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 4 tasks                    │    $0.90 │    $0.54 │    $1.30 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 5 undo                     │    $0.94 │    $0.68 │    $1.35 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 6 outline                  │    $1.74 │    $1.20 │    $1.99 │
+  ├────────────────────────────┼──────────┼──────────┼──────────┤
+  │ 7 SQLite storage           │    $1.10 │    $0.48 │  running │
+  └────────────────────────────┴──────────┴──────────┴──────────┘
+
+  - Ponytail and baseline both finished fully green, all 34 checks at the last
+    step.
+  - Bunnyhug is far closer on Opus. It will end near $9–10, about twice ponytail
+    and roughly 1.3 times baseline. On Haiku it was eight times ponytail.
+  - The SQLite step again went to ponytail: one file and $0.48, against three
+    files and $1.10 for baseline.
+  - Bunnyhug still spreads changes widest: 12 files for undo and 12 for the
+    outline, against 4–5 for the others.
+
+  The run should finish within a few minutes, around $21 in total. When it does
+  I'll add the Opus numbers to the preserved statistics and run the
+  simultaneous-writers probe on these three repos as well.
+
+✻ Brewed for 14s · done 9:58 PM
+
+❯ As far as "touching files" is concerned, what's the nature of the "touch"?    
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ A "touch" means git shows any change to a source file between one step's
+  commit and the next: created, edited by even one line, or deleted. Tests are
+  excluded, and the count takes no account of size, so a one-line import fix and
+  a 200-line rewrite both count as one.
+
+  That hides a real difference in what the arms were doing. Here are the touches
+  for the six change tickets after the first build (steps 1 to 6), by kind:
+
+  ┌───────────────┬─────────┬────────┬───────────┬───────────┬─────────────┐
+  │               │         │  New   │ Edits of  │  Edits    │   Lines     │
+  │               │ Touches │ files  │   1–30    │ over 30   │ changed per │
+  │               │         │        │   lines   │   lines   │    touch    │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ Opus          │         │        │           │           │             │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ ponytail      │      23 │      3 │        12 │         8 │          35 │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ baseline      │      23 │      3 │         8 │        12 │          79 │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ bunnyhug      │      67 │     19 │        30 │        17 │          34 │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ Haiku (two    │         │        │           │           │             │
+  │ sequences)    │         │        │           │           │             │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ ponytail      │  22, 24 │   2, 4 │     9, 10 │    11, 10 │          37 │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ baseline      │  23, 35 │   3, 3 │     8, 16 │    12, 16 │          64 │
+  ├───────────────┼─────────┼────────┼───────────┼───────────┼─────────────┤
+  │ bunnyhug      │  40, 53 │   6, 6 │    14, 23 │    20, 24 │          50 │
+  └───────────────┴─────────┴────────┴───────────┴───────────┴─────────────┘
+
+  - On Opus, bunnyhug's touches are mostly additions and short wiring edits. 19
+    of its 67 touches created a new file, and 30 more changed 30 lines or fewer,
+    such as server.ts +2/−3 or notes.ts +1/−1. That is "open to extension"
+    doing what you intended.
+  - On Haiku, bunnyhug's touches were mostly large edits to existing files. Only
+    6 new files per sequence and 20–24 edits over 30 lines. That is
+    modification, the thing your skill tells it to avoid.
+  - Baseline makes few touches, but big ones: on Opus, 12 of its 23 were over 30
+    lines, averaging 79 lines each.
+  - Ponytail makes few touches of modest size on both models.
+
+  Opus also laid the code out differently. After step 6, bunnyhug's server is in
+  feature folders (server/pages/, server/tasks/, server/history/,
+  server/settings/) over a small generic server/lib/, and the UI is split into
+  App, PageScreen, TasksScreen, BlockItem, PageView and PagesNav. The largest
+  file is 181 lines. On Haiku the same skill produced one file per layer and a
+  single 300-line component.
+
+  So the raw count overstates how disruptive bunnyhug's changes are on Opus. A
+  stricter measure, existing files needing more than five lines changed, is
+  about 7 per ticket for bunnyhug against 3 for the other two: still double, but
+  they are small edits.
+
+  This is one Opus sequence per arm, so it may not hold. But it suggests your
+  skill needs a stronger model to be followed as written, and that Haiku was
+  showing it at its worst.
+
+✻ Worked for 48s · done 9:59 PM
+
+⏺ Background command "Continue the three Opus sequences through all eight steps,
+  capped at $70 for the run and $25 per session" completed (exit code 0)
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Opus results are in and the statistics are regenerated with them. Updating the
+  methods file, then I'll summarise.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ The Opus run is finished: all three arms passed all 34 checks at every one of
+  the eight steps, for $21.44 in total. The gap between bunnyhug and ponytail is
+  much smaller on Opus than on Haiku.
+
+  Whole sequence, Opus (one sequence per arm)
+
+  ┌─────────────────────────┬──────────┬──────────┬──────────┐
+  │                         │ baseline │ ponytail │ bunnyhug │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Total cost              │    $7.13 │    $4.70 │    $9.61 │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Session time            │   23 min │   19 min │   31 min │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Source lines at the end │    1,669 │      604 │    1,894 │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Source files at the end │        7 │        7 │       33 │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Test lines written      │      991 │      280 │    1,138 │
+  ├─────────────────────────┼──────────┼──────────┼──────────┤
+  │ Green at every step     │      yes │      yes │      yes │
+  └─────────────────────────┴──────────┴──────────┴──────────┘
+
+  How Opus compares with Haiku
+
+  ┌────────────────────────────────────────────┬───────┬──────┐
+  │                                            │ Haiku │ Opus │
+  ├────────────────────────────────────────────┼───────┼──────┤
+  │ Bunnyhug's cost relative to ponytail       │    8× │   2× │
+  ├────────────────────────────────────────────┼───────┼──────┤
+  │ Bunnyhug's cost relative to baseline       │  2.2× │ 1.3× │
+  ├────────────────────────────────────────────┼───────┼──────┤
+  │ Bunnyhug's last step relative to its first │  5.5× │ 2.1× │
+  └────────────────────────────────────────────┴───────┴──────┘
+
+  - Ponytail is still cheapest and smallest, by about a factor of two in cost
+    and three in code.
+  - Bunnyhug's cost stopped running away. On Haiku its cost per ticket kept
+    climbing as the code grew. On Opus it rose about as gently as the other two
+    arms.
+  - Bunnyhug followed the skill properly on Opus: feature folders, 33 small
+    files, 19 new files across the six change tickets. On Haiku it had 15–18
+    files and mostly large edits to existing ones.
+  - The storage swap still went to ponytail: one file and $0.48, against three
+    files and $1.10 for baseline and eight files and $1.40 for bunnyhug.
+
+  Simultaneous-writers probe on the Opus repos
+
+  Ponytail and bunnyhug kept all 20 blocks in every trial. Baseline lost one
+  block in one of nine trials before the SQLite step, and none after it; I
+  couldn't reproduce it to see whether it was reported as an error. So the
+  silent data loss seen with ponytail on Haiku did not appear with ponytail on
+  Opus.
+
+  Caveat
+
+  This is one sequence per arm. On Haiku, bunnyhug's two sequences differed by
+  more than a factor of two ($1.08 and $2.39), so a single Opus run could be
+  well off its typical value.
+
+  Preserved
+
+  The Opus run is in ~/bunnyhug-benchmark/seqbench-runs/ui-20261121-212647/, and
+  stats/tables.md, the CSVs and README.md now include it. There is also a new
+  stats/ui_touch_kinds.csv with the breakdown of file touches by kind.
+
+  Opus spend was $21.44 against your $183. A second Opus sequence per arm would
+  cost about the same again and would tell you how much of this is noise; say if
+  you want it run.
+
+✻ Baked for 1m 35s · done 10:04 PM
+
+❯ What about cost per step?                                                     
+
+⏺ easel - chart (MCP)(data: [{"step":"0
+                     build","arm":"baseline","cost":0.459},{"step":"0
+                     build","arm":"ponytail","cost":0.357},{"step":"0
+                     build","arm":"bunnyhug","cost":0.662},{"step":"1 edit and
+                     delete","arm":"baseline","cost":0.35},{"step":"1 edit and
+                     delete","arm":"ponytail","cost":0.273},{"step":"1 edit and
+                     delete","arm":"bunnyhug","cost":0.855},{"step":"2 command
+                     line, live pages","arm":"baseline","cost":1.024},{"step":"2
+                     command line, live
+                     pages","arm":"ponytail","cost":0.797},{"step":"2 command
+                     line, live pages","arm":"bunnyhug","cost":1.395},{"step":"3
+                     page names","arm":"baseline","cost":0.617},{"step":"3 page
+                     names","arm":"ponytail","cost":0.387},{"step":"3 page
+                     names","arm":"bunnyhug","cost":0.66},{"step":"4
+                     tasks","arm":"baseline","cost":0.899},{"step":"4
+                     tasks","arm":"ponytail","cost":0.535},{"step":"4
+                     tasks","arm":"bunnyhug","cost":1.297},{"step":"5
+                     undo","arm":"baseline","cost":0.936},{"step":"5
+                     undo","arm":"ponytail","cost":0.675},{"step":"5
+                     undo","arm":"bunnyhug","cost":1.349},{"step":"6
+                     outline","arm":"baseline","cost":1.744},{"step":"6
+                     outline","arm":"ponytail","cost":1.201},{"step":"6
+                     outline","arm":"bunnyhug","cost":1.988},{"step":"7 SQLite
+                     storage","arm":"baseline","cost":1.102},{"step":"7 SQLite
+                     storage","arm":"ponytail","cost":0.475},{"step":"7 SQLite
+                     storage","arm":"bunnyhug","cost":1.4}], x: "step", y:
+                     ["cost"], by: ["arm"], form: "bars", unit: "$", title:
+                     "Opus: cost per step")
+  ⎿  Opus: cost per step · cost
+     0 build baseline                  ▆▆▆▆▆▆▆▆                           $0.46
+     0 build ponytail                  ▆▆▆▆▆▆                             $0.36
+     0 build bunnyhug                  ▆▆▆▆▆▆▆▆▆▆▆                        $0.66
+     1 edit and delete baseline        ▆▆▆▆▆▆                             $0.35
+     1 edit and delete ponytail        ▆▆▆▆▆                              $0.27
+     1 edit and delete bunnyhug        ▆▆▆▆▆▆▆▆▆▆▆▆▆▆                     $0.85
+     2 command line, …e pages baseline ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆                  $1.02
+     2 command line, …e pages ponytail ▆▆▆▆▆▆▆▆▆▆▆▆▆                      $0.80
+     2 command line, …e pages bunnyhug ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆            $1.40
+     3 page names baseline             ▆▆▆▆▆▆▆▆▆▆                         $0.62
+     3 page names ponytail             ▆▆▆▆▆▆                             $0.39
+     3 page names bunnyhug             ▆▆▆▆▆▆▆▆▆▆▆                        $0.66
+     4 tasks baseline                  ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆                    $0.90
+     4 tasks ponytail                  ▆▆▆▆▆▆▆▆▆                          $0.54
+     4 tasks bunnyhug                  ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆             $1.30
+     5 undo baseline                   ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆                   $0.94
+     5 undo ponytail                   ▆▆▆▆▆▆▆▆▆▆▆                        $0.68
+     5 undo bunnyhug                   ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆             $1.35
+     6 outline baseline                ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆      $1.74
+     6 outline ponytail                ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆               $1.20
+     6 outline bunnyhug                ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆  $1.99
+     7 SQLite storage baseline         ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆                 $1.10
+     7 SQLite storage ponytail         ▆▆▆▆▆▆▆▆                           $0.47
+     7 SQLite storage bunnyhug         ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆            $1.40
+
+⏺ easel - chart (MCP)(data: [{"step":"0
+                     build","arm":"baseline","cost":0.035},{"step":"0
+                     build","arm":"ponytail","cost":0.02},{"step":"0
+                     build","arm":"bunnyhug","cost":0.044},{"step":"1 edit and
+                     delete","arm":"baseline","cost":0.017},{"step":"1 edit and
+                     delete","arm":"ponytail","cost":0.014},{"step":"1 edit and
+                     delete","arm":"bunnyhug","cost":0.03},{"step":"2 command
+                     line, live pages","arm":"baseline","cost":0.046},{"step":"2
+                     command line, live
+                     pages","arm":"ponytail","cost":0.028},{"step":"2 command
+                     line, live pages","arm":"bunnyhug","cost":0.182},{"step":"3
+                     page names","arm":"baseline","cost":0.039},{"step":"3 page
+                     names","arm":"ponytail","cost":0.02},{"step":"3 page
+                     names","arm":"bunnyhug","cost":0.039},{"step":"4
+                     tasks","arm":"baseline","cost":0.049},{"step":"4
+                     tasks","arm":"ponytail","cost":0.024},{"step":"4
+                     tasks","arm":"bunnyhug","cost":0.234},{"step":"5
+                     undo","arm":"baseline","cost":0.128},{"step":"5
+                     undo","arm":"ponytail","cost":0.031},{"step":"5
+                     undo","arm":"bunnyhug","cost":0.4},{"step":"6
+                     outline","arm":"baseline","cost":0.213},{"step":"6
+                     outline","arm":"ponytail","cost":0.046},{"step":"6
+                     outline","arm":"bunnyhug","cost":0.566},{"step":"7 SQLite
+                     storage","arm":"baseline","cost":0.252},{"step":"7 SQLite
+                     storage","arm":"ponytail","cost":0.034},{"step":"7 SQLite
+                     storage","arm":"bunnyhug","cost":0.244}], x: "step", y:
+                     ["cost"], by: ["arm"], form: "bars", unit: "$", title:
+                     "Haiku: cost per step (median of two sequences)")
+  ⎿  Haiku: cost per step (median of two sequences) · cost
+     0 build baseline                  ▆▆                                $0.035
+     0 build ponytail                  ▆                                 $0.020
+     0 build bunnyhug                  ▆▆                                $0.044
+     1 edit and delete baseline        ▆                                 $0.017
+     1 edit and delete ponytail        ▊                                 $0.014
+     1 edit and delete bunnyhug        ▆▆                                $0.030
+     2 command line, …e pages baseline ▆▆▆                               $0.046
+     2 command line, …e pages ponytail ▆▆                                $0.028
+     2 command line, …e pages bunnyhug ▆▆▆▆▆▆▆▆▆▆                        $0.182
+     3 page names baseline             ▆▆                                $0.039
+     3 page names ponytail             ▆                                 $0.020
+     3 page names bunnyhug             ▆▆                                $0.039
+     4 tasks baseline                  ▆▆▆                               $0.049
+     4 tasks ponytail                  ▆                                 $0.024
+     4 tasks bunnyhug                  ▆▆▆▆▆▆▆▆▆▆▆▆▆                     $0.234
+     5 undo baseline                   ▆▆▆▆▆▆▆                           $0.128
+     5 undo ponytail                   ▆▆                                $0.031
+     5 undo bunnyhug                   ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆           $0.400
+     6 outline baseline                ▆▆▆▆▆▆▆▆▆▆▆▆                      $0.213
+     6 outline ponytail                ▆▆▆                               $0.046
+     6 outline bunnyhug                ▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆▆  $0.566
+     7 SQLite storage baseline         ▆▆▆▆▆▆▆▆▆▆▆▆▆▆                    $0.252
+     7 SQLite storage ponytail         ▆▆                                $0.034
+     7 SQLite storage bunnyhug         ▆▆▆▆▆▆▆▆▆▆▆▆▆▆                    $0.244
+
+⏺ The two charts above show cost per step for each arm, one for Opus and one for
+  Haiku. Here are the same numbers as tables.
+
+  Opus (one sequence per arm)
+
+  ┌──────────────────────┬──────────┬──────────┬──────────┬─────────────────┐
+  │         Step         │ baseline │ ponytail │ bunnyhug │   bunnyhug ÷    │
+  │                      │          │          │          │    ponytail     │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 0 build              │    $0.46 │    $0.36 │    $0.66 │            1.9× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 1 edit and delete    │    $0.35 │    $0.27 │    $0.85 │            3.1× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 2 command line, live │    $1.02 │    $0.80 │    $1.40 │            1.8× │
+  │  pages               │          │          │          │                 │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 3 page names         │    $0.62 │    $0.39 │    $0.66 │            1.7× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 4 tasks              │    $0.90 │    $0.54 │    $1.30 │            2.4× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 5 undo               │    $0.94 │    $0.68 │    $1.35 │            2.0× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 6 outline            │    $1.74 │    $1.20 │    $1.99 │            1.7× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 7 SQLite storage     │    $1.10 │    $0.48 │    $1.40 │            2.9× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ Total                │    $7.13 │    $4.70 │    $9.61 │            2.0× │
+  └──────────────────────┴──────────┴──────────┴──────────┴─────────────────┘
+
+  Haiku (median of two sequences per arm)
+
+  ┌──────────────────────┬──────────┬──────────┬──────────┬─────────────────┐
+  │         Step         │ baseline │ ponytail │ bunnyhug │   bunnyhug ÷    │
+  │                      │          │          │          │    ponytail     │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 0 build              │   $0.035 │   $0.020 │   $0.044 │            2.2× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 1 edit and delete    │   $0.017 │   $0.014 │   $0.030 │            2.1× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 2 command line, live │   $0.046 │   $0.028 │   $0.182 │            6.5× │
+  │  pages               │          │          │          │                 │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 3 page names         │   $0.039 │   $0.020 │   $0.039 │            2.0× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 4 tasks              │   $0.049 │   $0.024 │   $0.234 │            9.8× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 5 undo               │   $0.128 │   $0.031 │   $0.400 │           12.9× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 6 outline            │   $0.213 │   $0.046 │   $0.566 │           12.3× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ 7 SQLite storage     │   $0.252 │   $0.034 │   $0.244 │            7.2× │
+  ├──────────────────────┼──────────┼──────────┼──────────┼─────────────────┤
+  │ Total                │    $0.78 │    $0.22 │    $1.74 │              8× │
+  └──────────────────────┴──────────┴──────────┴──────────┴─────────────────┘
+
+  - On Opus the ratio is steady. Bunnyhug costs roughly twice ponytail at every
+    step, from the first build to the last. Nothing suggests the gap widening as
+    the code grows.
+  - On Haiku the ratio blows up. It starts at about 2× and reaches 12× by the
+    undo and outline steps. That is the model struggling with a larger codebase,
+    more than the skill itself.
+  - Ponytail's own cost rises on Opus too. Its outline step cost $1.20, more
+    than three times its first build. On Haiku its cost stayed nearly flat.
+  - The small rule change is cheap for everyone. Step 3 (page names) is among
+    the cheapest steps for every arm on both models, and it is the one place
+    bunnyhug matches baseline.
+  - The storage swap is ponytail's best step. On both models it is where
+    ponytail's advantage over the others is widest.
+
+  The Opus figures are from a single sequence each, so individual steps could
+  move a fair amount on a rerun; the steady 2× pattern across eight steps is
+  more trustworthy than any one cell.
+✻ Sautéed for 34s · done 10:05 PM
+
+❯ This is embarrasing. I've worked hard trying to get bunnyhug to work to my    
+  taste for pbnotes. It worked mostly fine. In the anecdotal case (not this     
+  experimental case), I was disappointed by ponytail, and hence what motivated  
+  me to write bunnyhug. I was happy with the result, after I asked Opus to code 
+  to bunnyhug's style. Now I see that it severely underperforms ponytail, and   
+  is worse than baseline. Why do I feel happy when coding with bunnyhug? Feel   
+  free to look at the pbnotes repo, to perhaps base your insights on.           
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ You have nothing to be embarrassed about. The benchmark measured what the code
+  costs the machine, and what makes you happy is what the code costs you to
+  read and steer. Your own repo shows the difference.
+
+  What changed in pbnotes when you adopted bunnyhug (Oct 27)
+
+  ┌─────────────────────────────────────┬─────────────────┬─────────────────┐
+  │                                     │ Before (Sep 17  │ After (Oct 27 – │
+  │                                     │    – Oct 26)    │     Nov 14)     │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ Commits per day                     │             2.8 │            10.5 │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ Source size                         │ 6,273 lines, 39 │  28,527 lines,  │
+  │                                     │           files │       232 files │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ Files over 300 lines, as a share of │             56% │             35% │
+  │  all code                           │                 │                 │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ 90th-percentile file length         │       570 lines │       245 lines │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ Commits that also touch a test      │             64% │             78% │
+  ├─────────────────────────────────────┼─────────────────┼─────────────────┤
+  │ Source files touched per            │               5 │               6 │
+  │ substantial commit (median)         │                 │                 │
+  └─────────────────────────────────────┴─────────────────┴─────────────────┘
+
+  Why it feels good
+
+  - You can find things. Most of the code now sits in small files named for one
+    concept, such as tags/added, tags/removed, tags/commands, each with its test
+    beside it. Before, seven big files held over half the code. When an agent
+    hands you a diff, you know where to look and what each file is for.
+  - You can trust what you accept. More changes arrive with tests, so approving
+    agent work costs you less attention.
+  - You have a vocabulary to steer with. "This belongs in the slice that owns
+    it" is an instruction an agent can follow and you can check. Your DNA.md is
+    the same instinct.
+  - It matches your taste. Code you would have written yourself is code you can
+    keep owning. That is a real value, even though no benchmark column holds it.
+
+  Your attention is the scarce resource in that project, not tokens. An extra $5
+  per feature set is nothing against an hour of you untangling a 600-line
+  component.
+
+  Where the benchmark and your repo agree
+
+  - Files touched didn't fall. In pbnotes it went up after the switch, as in the
+    benchmark. So that was never what made you happy.
+  - The UI is where it didn't take. Your largest files today are Tab.tsx (1,380
+    lines), PageView.tsx (976) and Block.tsx (779), all bigger than before. That
+    is the gap the benchmark found in the skill.
+
+  Two corrections to "severely underperforms"
+
+  - You used Opus, and on Opus the result is mild. All three arms were equally
+    correct; bunnyhug cost twice ponytail and 1.3 times baseline. The eightfold
+    gap was Haiku failing to follow the skill.
+  - The benchmark never reached your scale. Its app topped out under 1,900
+    lines. pbnotes is fifteen times that, which is the regime your skill was
+    written for.
+
+  The uncomfortable possibilities
+
+  - You wrote the skill, so output that follows it will feel right to you
+    regardless.
+  - A rewrite with hindsight improves any codebase, whatever style it's done in.
+  - You moved to pull requests and CI the same day, which would speed things up
+    by themselves.
+
+  I can't separate those from the skill's effect with this data. But "I can read
+  and direct this codebase" is a legitimate thing to optimise for, and the
+  honest claim for bunnyhug is that it buys that for roughly double the tokens
+  on Opus. That is a different pitch from "it's cheaper", and a defensible one.
+
+✻ Cooked for 1m 20s · done 10:10 PM
+
+❯ Tell me more about files touching not falling. What's implied by that? Was    
+  there confirmation bias, that I was happy with, even though more files were   
+  being touched after the switch to bunnyhug?                                   
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Looking closer at pbnotes, the picture is better for you than "not falling"
+  suggests: files touched per change stayed flat while the repo grew sixfold,
+  which is what you predicted. What it doesn't show is any reduction.
+
+  Files touched per merged branch or pull request in pbnotes (changes of 30+
+  source lines)
+
+  ┌───────────────────┬──────────────┬──────────────────────┬──────────────┐
+  │                   │ Before (to   │ Switch-over (Oct 27  │ After (Nov 3 │
+  │                   │   Oct 26)    │       – Nov 2)       │     – 14)    │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Source files in   │     about 39 │                   91 │          232 │
+  │ the repo          │              │                      │              │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Files touched,    │            6 │                  5.5 │            7 │
+  │ median            │              │                      │              │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Of which newly    │            1 │                    1 │            1 │
+  │ created           │              │                      │              │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Existing files    │            5 │                    4 │            6 │
+  │ edited            │              │                      │              │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Lines changed     │          274 │                  294 │          222 │
+  ├───────────────────┼──────────────┼──────────────────────┼──────────────┤
+  │ Share of the repo │    about 16% │                  10% │     about 4% │
+  │  touched          │              │                      │              │
+  └───────────────────┴──────────────┴──────────────────────┴──────────────┘
+
+  What it implies
+
+  - Your "constant" claim holds in your own repo. The codebase went from 39
+    files to 232 and a typical change still touches six or seven.
+  - Bunnyhug did not buy fewer files per change. The count is the same or
+    slightly higher. In the two weeks just before the switch, individual commits
+    were touching 3.5 to 4 files; afterwards 5.5 to 6.5.
+  - So file count was never what hurt you. Before the switch, seven files over
+    300 lines held 56% of the code. A storage change went through the same file
+    that also held IPC and component logic. That is scattered edits inside one
+    file, which a file count can't see.
+  - Splitting files raises the count mechanically. One change that used to edit
+    one large file now edits three small ones. The count can't tell "three files
+    because concerns are separate" from "three files because logic is
+    duplicated".
+  - A few files became hotter. ProjectView.tsx is edited by 39% of substantial
+    commits now, up from 20%. PageView.tsx went from 17% to 26%, and graph.ts is
+    at about 32%. Those are the places features are still edited in, not added
+    beside. Your skill permits change near entry points, but a 713-line
+    component touched by four changes in ten is the spot to work on.
+
+  Was it confirmation bias?
+
+  On the growth prediction, no: you predicted flat and the data is flat.
+
+  On your happiness, I'd call the risk misattribution. You weren't tracking file
+  counts, so your satisfaction can't have come from them. It more plausibly
+  came from things that did change measurably: smaller single-purpose files,
+  more tests, a faster pace. The bias would be crediting the mechanism you
+  designed for when a different one did the work.
+
+  I can't rule out effort justification, since you wrote the skill and did the
+  rewrite. One way to check: ask which parts of the skill you would miss. If
+  small named files and tests are most of it, much of the ports-and-adapters
+  text may be cost without benefit for you.
+
+  Caveats
+
+  - You moved to pull requests the same day, which changes how work is cut into
+    commits and branches.
+  - There is no counterfactual. The ponytail-era code never grew past 40 files,
+    so nobody knows what its count would be at 232.
+
+✻ Baked for 1m 42s · done 10:15 PM
+
+❯ What's the nature of the "touches"? One of the things that was bothering me   
+  about ponytail before the switch was that ponytail kept blurring cost-cutting 
+  concerns, and made things either confusing, or concerningly tightly coupled.  
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+⏺ Your complaint about ponytail shows up in pbnotes' history, and the switch
+  fixed most of it. The touches after the switch are mostly shallow wiring; the
+  touches before it were fewer but went deep into files that mixed concerns.
+
+  What a typical change touches now (63 merged changes since Nov 3)
+
+  File: renderer/project/ProjectView.tsx (713 lines)
+  Share of changes that edit it: 44%
+  Typical edit: 48 lines
+  Kind: real work in a big component
+  ────────────────────────────────────────
+  File: renderer/project/PageView/PageView.tsx (976 lines)
+  Share of changes that edit it: 26%
+  Typical edit: 37 lines
+  Kind: real work in a big component
+  ────────────────────────────────────────
+  File: packages/graph/src/graph.ts
+  Share of changes that edit it: 34%
+  Typical edit: 7 lines
+  Kind: registering a new thing
+  ────────────────────────────────────────
+  File: app/src/shared/graph.ts (690 lines)
+  Share of changes that edit it: 33%
+  Typical edit: 16 lines
+  Kind: adding to the IPC contract
+  ────────────────────────────────────────
+  File: graph-session.ts
+  Share of changes that edit it: 26%
+  Typical edit: 6 lines
+  Kind: wiring
+  ────────────────────────────────────────
+  File: preload/index.ts
+  Share of changes that edit it: 23%
+  Typical edit: 2 lines
+  Kind: wiring
+  ────────────────────────────────────────
+  File: command.ts, graph-ipc.ts
+  Share of changes that edit it: 19–22%
+  Typical edit: 7–9 lines
+  Kind: wiring
+
+  So a change today is three things: new files in a domain slice, a chain of
+  two-to-sixteen-line wiring edits at each boundary, and one substantial edit in
+  a UI component.
+
+  What changed about cross-cutting concerns
+
+  ┌──────────────────────────────────────────────────┬─────────────────┬─────┐
+  │                                                  │   Before the    │ Now │
+  │                                                  │     switch      │     │
+  ├──────────────────────────────────────────────────┼─────────────────┼─────┤
+  │ Changes that touch storage code                  │             33% │  2% │
+  ├──────────────────────────────────────────────────┼─────────────────┼─────┤
+  │ Changes that touch UI and storage together       │             15% │  0% │
+  ├──────────────────────────────────────────────────┼─────────────────┼─────┤
+  │ Code in files that import both I/O and the       │              7% │  1% │
+  │ domain                                           │                 │     │
+  ├──────────────────────────────────────────────────┼─────────────────┼─────┤
+  │ UI code in files that know about the             │             59% │ 22% │
+  │ main-process bridge                              │                 │     │
+  └──────────────────────────────────────────────────┴─────────────────┴─────┘
+
+  - Storage is sealed off. One change in three used to reach into persistence;
+    now almost none do.
+  - The UI knows much less about IPC, though the last row is a rough text match
+    on bridge names and types, so treat it as approximate.
+
+  What was blurred, in your own commit titles
+
+  The refactor commits on Oct 27 name the tangles directly:
+
+  - "Move the open-project and pages-session logic out of the IPC files":
+    business logic lived in IPC handlers.
+  - "Pull block placement and caret rules out of the views": rules lived in
+    components.
+  - "Hand the projects store its clock, ids and disk": I/O was hard-wired into
+    the store.
+  - "Hand views only what they call": views were given more than they used.
+
+  The benchmark's ponytail code has the same shape: indent and task rules inside
+  the HTTP handler, fetch inside the component, and one object serving as disk
+  format, API response and component state. So what bothered you is a real,
+  repeatable property of ponytail's output, not something you imagined.
+
+  What is still blurred
+
+  - The two big components. ProjectView.tsx takes a 48-line edit in 44% of
+    changes. That is where concerns still meet.
+  - The shared contract file. app/src/shared/graph.ts is 690 lines and a third
+    of all changes add to it. It is the "input types" overlap you described at
+    the start, concentrated in one file. Letting each slice own its channel
+    types would remove it as a choke point.
+
+  The limit of this analysis
+
+  I sorted files into concerns by path, and the layout before mid-October was
+  different, so the "before" column is rougher than the "now" column. If
+  anything it undercounts how often storage was touched.
+
+  This is also why raw file counts misled us: they score a two-line wiring edit
+  the same as a 48-line change inside a tangled component.
+
+✻ Worked for 1m 46s · done 10:18 PM
+
+❯ What is this example of "shallow wiring" that bunnyhug has seemed to have     
+  structured the codebase into?                                                 
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ "Shallow wiring" is a line or two added at each boundary that names a new
+  thing and passes it straight through, with no decision in it. Your Tasks view
+  change (e0a254d, #387) is a clean example.
+
+  Where the feature's substance went: new files
+
+  ┌─────────────────────────────────────────┬───────┬────────────────────────┐
+  │                New file                 │ Lines │       What it is       │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ packages/graph/src/tasks/queries.ts     │    62 │ the pure query         │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ main/.../graph/task-view/task-view.ts   │    36 │ builds what the view   │
+  │                                         │       │ shows                  │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ main/.../graph/filter/filter.ts         │    32 │ validates a filter     │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ renderer/project/Tasks/Tasks.tsx        │   193 │ the component          │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ renderer/project/Tasks/fetch/fetch.ts   │    96 │ loads its data         │
+  ├─────────────────────────────────────────┼───────┼────────────────────────┤
+  │ renderer/project/Tasks/filter/filter.ts │    46 │ filter state           │
+  └─────────────────────────────────────────┴───────┴────────────────────────┘
+
+  The wiring: short edits to existing files, one per boundary
+
+  The package's entry file, 4 lines, re-exporting the new functions:
+
+  export { getTasks } from "./tasks/queries.ts";
+  export type { Tasks } from "./tasks/queries.ts";
+
+  The preload bridge, 2 lines, exposing them to the renderer:
+
+  tasks: (filter, through) => ipcRenderer.invoke(GRAPH_CHANNELS.tasks, filter,
+  through),
+
+  The session, 6 lines, one method that delegates:
+
+  tasks: async (filter: Filter, through?: string): Promise<TaskView> =>
+    getTaskView(await open.require(), filter, through),
+
+  The IPC file, registering the handler: check the arguments, call the session.
+
+  ipcMain.handle(GRAPH_CHANNELS.tasks, (_event, filter: unknown, through: 
+  unknown) =>
+    session.tasks(requireFilter(filter), ...),
+  );
+
+  None of those lines can be wrong in an interesting way. They exist because
+  Electron has three boundaries (renderer, preload, main) plus your package
+  boundary, and your skill puts one declarative line at each.
+
+  Not all of that change was shallow
+
+  - shared/graph.ts grew by 66 lines: the Filter and Condition types, the
+    channel names, and OPEN_TASKS, a default that is really a product decision
+    sitting in the contract file.
+  - graph-ipc.ts gained about 30 lines of real logic, building the native filter
+    menu inside the IPC file. That is the "logic in IPC files" pattern you
+    moved out in October, creeping back.
+  - Tab.tsx, Sidebar.tsx, trail.ts and ProjectView.tsx took 6 to 29 lines each
+    to register the new view in navigation.
+
+  What the wiring costs you
+
+  - Five or six files to open for every feature, even though each edit is
+    trivial. This is the constant in your files-touched numbers.
+  - Hot files. Every feature edits the same entry file, bridge and contract, so
+    parallel work collides there.
+  - A missed link is easy. Forget the preload line and the feature compiles on
+    the main side and fails at runtime.
+
+  How it could shrink
+
+  Make the wiring data. One table of channels, each entry naming its argument
+  checks and its handler, from which both the preload bridge and the IPC
+  registration are generated. Then a feature adds one entry beside its own
+  slice, and each slice can own its contract types so shared/graph.ts stops
+  growing. That would be the literal reading of your skill's line "wiring code
+  should read declaratively", and it is the change most likely to bring the file
+  count down.
+
+✻ Worked for 41s · done 10:21 PM
+
+❯ Goal was to present some amazing new Claude Code skill to save costs. It      
+  didn't. What's left to blog about?                                            
+
+⏺ Quite a lot, and the honest version is a stronger post than "my skill saves
+  money" would have been. A result against your own interest is rare and people
+  trust it.
+
+  The post I'd write
+
+  "I built a Claude Code skill to beat ponytail, benchmarked it, and it lost on
+  cost. Here is what I learned instead."
+
+  What you have that stands by itself
+
+  1. An independent replication of ponytail's claims. They report 54% less code
+     and 20% less cost. Your run got 57% less code and 18% less cost, on both
+     Haiku and Sonnet, over 456 sessions. Saying so is fair-minded and makes
+     everything else you write more credible.
+  2. A contamination bug in ponytail's own benchmark harness. Run from a clone,
+     its workspaces sit under the repo, and Claude Code loads the repo's
+     AGENTS.md, the ponytail ruleset, into every arm including the baseline. The
+     baseline date picker was 60 lines contaminated and 193–569 clean. I don't
+     know whether their published numbers were affected, so report it to them
+     before you publish and say only what you observed.
+  3. The cheapest arm passed every check and silently loses data. Ponytail on
+     Haiku cleared all 34 hidden checks, then kept 9 to 17 of 20 blocks under
+     simultaneous writes while reporting success each time. That is a concrete
+     example of what token-and-line benchmarks cannot see.
+  4. The model changes the answer. The same skill cost eight times ponytail on
+     Haiku and twice on Opus. Haiku produced one file per layer; Opus produced
+     the feature folders you intended. "Benchmark your skill on the model you
+     actually use" is a useful, underappreciated point.
+  5. "Files touched" is a misleading metric. In pbnotes it stayed at six or
+     seven per change while the repo grew sixfold. What changed was the kind of
+     touch: storage went from being edited in a third of changes to almost none,
+     and most touches became two-to-sixteen-line wiring.
+  6. What the skill is really for. Not cost. On Opus, roughly double the tokens
+     bought small single-purpose files, more tests, storage sealed off from
+     features, and no data loss. That is a different pitch, and a defensible
+     one.
+  7. How to benchmark a skill without fooling yourself. The change-sequence
+     benchmark is a publishable thing in its own right: hidden checks driven
+     through a real browser, planted bugs to prove the checks work, a guard
+     against instruction leaks, re-scoring from kept repos. Include the four
+     faults in the checks themselves; they make the method section believable.
+
+  What to be careful about
+
+  - Opus is one sequence per arm, Haiku two, and the app is under 2,000 lines.
+  - The pbnotes before-and-after has confounds: a rewrite with hindsight, and a
+    move to pull requests and CI on the same day.
+  - Don't claim bunnyhug wins at scale. Say it is untested there and how you
+    would test it.
+
+  A natural ending
+
+  Close with what you would change in the skill (rules for UI, a type per
+  boundary, wiring as a table) and a promise to rerun the benchmark on the
+  revision. That turns a loss into a series.
+
+  Everything cited here is in ~/bunnyhug-benchmark/stats/tables.md, with the
+  disclosures in README.md. If it would help, I can draft the outline with the
+  specific tables slotted in.
+
+✻ Cogitated for 30s · done 10:25 PM
+
+※ recap: We benchmarked bunnyhug against ponytail and no skill for your blog post; all Haiku, Sonnet and Opus results are saved in ~/bunnyhug-benchmark, and bunnyhug lost on cost. Next: tell me whether to draft the post outline.

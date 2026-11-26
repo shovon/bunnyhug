@@ -1,0 +1,70 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+2 sequences x 11 steps = 22 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261123-094032
+  bunnyhug-v9 opus   #1 step 0 build                          new 6/6 old 0/0  $0.609 149s  +298/-3 in 5 files
+  bunnyhug-v9 opus   #0 step 0 build                          new 6/6 old 0/0  $0.672 177s  +336/-2 in 6 files
+  bunnyhug-v9 opus   #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.437 83s  +150/-16 in 3 files
+  bunnyhug-v9 opus   #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.430 78s  +126/-15 in 3 files
+  bunnyhug-v9 opus   #1 step 2 add: command line, live pages  new 6/6 old 9/9  $1.053 258s  +356/-142 in 6 files
+  bunnyhug-v9 opus   #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.944 263s  +257/-101 in 7 files
+  bunnyhug-v9 opus   #1 step 3 edit: page names               new 4/4 old 14/14  $0.377 86s  +33/-13 in 3 files
+  bunnyhug-v9 opus   #0 step 3 edit: page names               new 4/4 old 14/14  $0.583 132s  +62/-31 in 3 files
+  bunnyhug-v9 opus   #1 step 4 add: tasks                     new 4/4 old 17/17  $1.049 223s  +367/-112 in 10 files  DENIALS 1
+  bunnyhug-v9 opus   #0 step 4 add: tasks                     new 4/4 old 17/17  $0.884 208s  +397/-31 in 9 files
+  bunnyhug-v9 opus   #1 step 5 edit: undo                     new 6/6 old 20/20  $1.061 227s  +242/-21 in 7 files  DENIALS 1
+  bunnyhug-v9 opus   #0 step 5 edit: undo                     new 6/6 old 20/20  $0.810 177s  +275/-18 in 7 files
+  bunnyhug-v9 opus   #1 step 6 add: outline                   new 7/7 old 25/25  $1.412 288s  +414/-99 in 5 files
+  bunnyhug-v9 opus   #0 step 6 add: outline                   new 7/7 old 25/25  $1.522 315s  +292/-59 in 6 files  DENIALS 1
+  bunnyhug-v9 opus   #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.871 174s  +172/-119 in 4 files
+  bunnyhug-v9 opus   #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.834 167s  +194/-102 in 7 files  DENIALS 1
+  bunnyhug-v9 opus   #1 step 8 add: a library                 new 6/6 old 33/33  $0.698 117s  +253/-28 in 7 files
+  bunnyhug-v9 opus   #0 step 8 add: a library                 new 6/6 old 33/33  $0.724 143s  +174/-31 in 7 files
+  bunnyhug-v9 opus   #1 step 9 edit: text rules               new 5/5 old 38/38  $0.410 61s  +19/-7 in 3 files
+  bunnyhug-v9 opus   #0 step 9 edit: text rules               new 5/5 old 38/38  $0.332 49s  +11/-6 in 2 files
+  bunnyhug-v9 opus   #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.740 108s  +138/-7 in 6 files
+  bunnyhug-v9 opus   #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.695 98s  +74/-6 in 8 files
+
+=== opus: bunnyhug-v9 n=2  (medians; pass = share of sequences with every check green)
+step                      |                 bunnyhug-v9                  
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.640   163    320     6   318 
+1 add: edit and delete    |   100%   100%   0.434    80    154     3   430 
+2 add: command line, live |   100%   100%   0.998   261    428     6   598 
+3 edit: page names        |   100%   100%   0.480   109     70     3   620 
+4 add: tasks              |   100%   100%   0.966   215    454    10   904 
+5 edit: undo              |   100%   100%   0.936   202    278     7  1123 
+6 add: outline            |   100%   100%   1.467   302    432     6  1374 
+7 edit: SQLite storage    |   100%   100%   0.853   171    294     6  1438 
+8 add: a library          |   100%   100%   0.711   130    243     7  1604 
+9 edit: text rules        |   100%   100%   0.371    55     22     2  1612 
+10 add: duplicate a block  |   100%   100%   0.717   103    112     7  1708 
+whole sequence:
+  bunnyhug-v9 total cost $8.57  change-step churn 2485 lines  green at every step 2/2  checks passing at the end 100%  denials 4  session errors 0

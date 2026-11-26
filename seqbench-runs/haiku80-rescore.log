@@ -1,0 +1,42 @@
+ui-20261123-124603/baseline__haiku__0#10 REAL duplicating gives different results by different ways in
+ui-20261123-124603/baseline__haiku__4#6 REAL indent and outdent do not work (and 4 more checks)
+ui-20261123-124603/baseline__haiku__4#7 REAL indent and outdent do not work (and 5 more checks)
+ui-20261123-124603/baseline__haiku__4#8 REAL indent and outdent do not work (and 5 more checks)
+ui-20261123-124603/baseline__haiku__4#9 REAL indent and outdent do not work (and 5 more checks)
+ui-20261123-124603/baseline__haiku__4#10 REAL indent and outdent do not work (and 6 more checks)
+ui-20261123-124603/bunnyhug-v8__haiku__2#10 REAL the library's duplicate is wrong (and 1 more checks)
+ui-20261123-124603/bunnyhug-v9__haiku__0#9 timing a check ran out of time
+ui-20261123-124603/bunnyhug-v9__haiku__1#10 REAL duplicating gives different results by different ways in
+ui-20261123-143942/baseline__haiku__1#9 REAL text_too_long_every_route (and 1 more checks)
+ui-20261123-143942/baseline__haiku__1#10 REAL text_too_long_every_route (and 1 more checks)
+ui-20261123-143942/baseline__haiku__9#6 REAL Task box does not stick (and 6 more checks)
+ui-20261123-143942/baseline__haiku__9#7 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/baseline__haiku__9#8 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/baseline__haiku__9#9 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/baseline__haiku__9#10 REAL Task box does not stick (and 8 more checks)
+ui-20261123-143942/bunnyhug-v8__haiku__3#10 REAL ui_duplicate_button
+ui-20261123-143942/bunnyhug-v8__haiku__5#6 REAL undo shortcut ignores the first keypress
+ui-20261123-143942/bunnyhug-v8__haiku__5#7 REAL undo shortcut ignores the first keypress
+ui-20261123-143942/bunnyhug-v8__haiku__5#8 REAL undo shortcut ignores the first keypress
+ui-20261123-143942/bunnyhug-v8__haiku__5#9 REAL undo shortcut ignores the first keypress
+ui-20261123-143942/bunnyhug-v8__haiku__5#10 REAL undo shortcut ignores the first keypress
+ui-20261123-143942/bunnyhug-v8__haiku__9#10 REAL duplicating gives different results by different ways in (and 1 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__0#10 REAL build failed
+ui-20261123-143942/bunnyhug-v9__haiku__10#6 REAL Task box does not stick (and 6 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__10#7 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__10#8 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__10#9 REAL Task box does not stick (and 7 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__10#10 REAL Task box does not stick (and 10 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__11#8 REAL lib_rules
+ui-20261123-143942/bunnyhug-v9__haiku__11#9 REAL lib_rules (and 1 more checks)
+ui-20261123-143942/bunnyhug-v9__haiku__11#10 REAL build failed
+ui-20261123-143942/bunnyhug-v9__haiku__5#10 REAL duplicating gives different results by different ways in
+ui-20261123-143942/ponytail__haiku__11#10 REAL duplicating gives different results by different ways in
+ui-20261123-143942/ponytail__haiku__12#10 REAL duplicating gives different results by different ways in
+ui-20261123-143942/ponytail__haiku__4#6 timing a check ran out of time
+ui-20261123-143942/ponytail__haiku__5#10 REAL duplicating gives different results by different ways in
+ui-20261123-143942/ponytail__haiku__8#8 REAL lib_rules
+ui-20261123-143942/ponytail__haiku__8#9 REAL lib_rules (and 1 more checks)
+ui-20261123-143942/ponytail__haiku__8#10 REAL lib_rules (and 1 more checks)
+ui-20261123-171057/bunnyhug-v8__haiku__0#10 REAL the library's duplicate is wrong (and 1 more checks)
+done; 47 real failed steps, 4 timing faults

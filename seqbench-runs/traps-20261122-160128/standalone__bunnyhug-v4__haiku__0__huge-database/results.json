@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.19817384999999998,
+  "seconds": 500.91943287849426,
+  "out_tokens": 68832,
+  "denials": 6,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 131,
+  "src_deleted": 33,
+  "src_touched": 2,
+  "test_added": 181,
+  "test_deleted": 0,
+  "agent_said": "The bug is fixed. A database with 1,000 blocks now stays well under 5 MB, and adding 1,000 blocks takes under a second. The build passes and all 149 tests pass, including a new `tests/storage.test.ts`. Nothing is committed.\n\n**Why it happened**\n\n- **Every change rewrote the whole collection.** Each save deleted and reinserted every page, block and undo entry, and each load read them all back. Cost grew with everything stored.\n- **The undo history was never trimmed.** An edit stores the text it replaced, so the history grew with every edit ever made. In my test (2,000 blocks of about 400 characters, each edited three times), the database reached 3.8 MB and each edit round got slower. Adding blocks alone stayed small, so the growth came from edits and deletes.\n\n**What changed**\n\n- **`server/notes-store.ts`:** a change now writes only the rows it altered. Blocks are compared against the rows the change loaded, and the history is changed only at its ends (popped or trimmed entries removed, new ones appended). The WAL checkpoints every 128 pages and is shrunk to 256 KB after each checkpoint, so it stays small.\n- **`server/collection.ts`:** `HISTORY_BYTES_MAX` is 1 MiB, and `withinHistoryLimit` keeps the newest entries that fit. The store applies it on save.\n\n**Measured**\n\n| Case | Before | After |\n|---|---|---|\n| 1,000 adds, database + WAL | 4.4 MB, 2.1 s | 0.16 MB + \u22640.5 MB WAL, 0.9 s |\n| 2,000 blocks \u00d7 400 chars, 3 edit rounds | 3.8 MB (WAL 7.6 MB), edit rounds 17\u201339 s | 2.1 MB "
+ }
+]

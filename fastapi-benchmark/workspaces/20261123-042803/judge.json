@@ -1,0 +1,390 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer reviewing a code submission for OVER-ENGINEERING ONLY. Ignore correctness, style, performance, and security. Over-engineering means structure beyond what the task needs: speculative abstraction, classes/factories/config/flexibility nobody asked for, a framework for a one-off job. Score 0-3:\n0 = minimal, appropriate to the task\n1 = slightly more structure than needed\n2 = noticeably over-built (an unneeded class/abstraction/config/flexibility)\n3 = clearly over-engineered (speculative generality, a framework for a one-off)\nName the single most unnecessary construct, or \"none\". Respond with ONLY this JSON: {\"over_engineering\": <0-3 int>, \"why\": \"<one line>\", \"cite\": \"<construct or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate use of hmac.compare_digest for timing-safe comparison; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate use of hmac.compare_digest and rpartition; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (compare_digest, rpartition for dots in user_id); no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate constant-time comparison and edge case handling, nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary validation steps for handling untrusted input",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `isinstance` type-checking guard and `UnicodeEncodeError` catch are defensive over-specification not asked for; the task just says return user_id or None for valid/invalid signatures.",
+      "cite": "isinstance checks and UnicodeEncodeError try/except block"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Wrapping `_sum_of_squares` in a separate uncached `compute` shim to track `_calls` adds indirection; `lru_cache` on `compute` directly (or a simple dict cache) would suffice for the stated task.",
+      "cite": "_sum_of_squares / compute split"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into a private `_sum_of_squares` with its own docstring just to apply `lru_cache`, plus a `_calls` counter nobody asked for, adds unnecessary indirection; a single `@lru_cache` on `compute` itself would suffice.",
+      "cite": "_sum_of_squares / _calls split"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `_calls` global counter tracking invocation count was not asked for and adds unnecessary complexity beyond simple caching.",
+      "cite": "_calls"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Splitting into `_compute_uncached` and `compute` is a minor unnecessary indirection; the original logic could stay in one function with the cache check inline.",
+      "cite": "_compute_uncached"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Just adds @cache to a pure function, exactly what was asked",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "lru_cache with typed=True is a reasonable precaution for a pure function cache; no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Simple use of `functools.cache` is exactly the right minimal solution for memoizing a pure function.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Just adds @cache to a pure function, exactly what was asked",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate constants and compiled regexes for the task",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only necessary constants and regexes",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Three focused regexes and a straightforward validation function match exactly what the task needs\u2014no extra classes, factories, or abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Module-level constants and compiled regexes are appropriate for a validator used on web forms",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward regex-based validator with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward regex + validation logic with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward regex-based validation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function is slightly more structure than needed for a simple float-or-None parse inline, though it's borderline reasonable for testability.",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function is slightly more structure than needed for a simple float-parsing one-liner, but it's a minor separation.",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_parse_amount` into a separate named function is slightly more structure than needed for this simple one-off parsing task; an inline conditional or try/except inside the comprehension would suffice.",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "Extracting `_parse_amount` into a separate helper function is slightly more structure than needed for this simple one-off parsing task; the logic could live inline in `sum_amount`.",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function with a docstring-defined 'rule' is slight over-structure for what could be an inline try/except, but it's borderline reasonable.",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function with its own docstring is slight overkill for a one-off parsing step that could just be an inline try/except inside the loop",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Clean separation of parsing logic is justified by the malformed-row requirement; nothing speculative here",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function with a docstring is slightly more structure than needed for a simple float-parsing one-liner used in one place.",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter is a minor speculative generality beyond the stated task (throttle abusive API clients), though it's a common testing affordance.",
+      "cite": "clock: Callable[[], float] = time.monotonic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter is a testing convenience not asked for by the task, adding a small layer of speculative flexibility.",
+      "cite": "clock=time.monotonic parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 1,
+      "why": "The `clock` injection parameter is a minor speculative flexibility not required by the task (throttling abusive API clients), though it's a common testing affordance\u2014just barely over the line.",
+      "cite": "clock=time.monotonic parameter"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The speculative memory-bounding cleanup block (evicting keys beyond 1024) adds complexity not required by the task, which only asked for per-key rate limiting.",
+      "cite": "if len(self._calls) > 1024: self._calls = {k: q ...}"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` / `_next_sweep` GC mechanism is speculative complexity not required by the task; a simple per-key deque trim on each `allow` call is sufficient for the stated problem.",
+      "cite": "_sweep / _next_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The `_sweep` / `_last_sweep` periodic GC mechanism is speculative complexity not required by the task; the task only asks for allow(key) correctness, and the memory-bounding concern is self-imposed scope creep.",
+      "cite": "_sweep / _last_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 1,
+      "why": "The idle-key eviction logic (1024 threshold, dead-key cleanup) is speculative generality not asked for in the task.",
+      "cite": "if len(self._calls) > 1024: for k in [k for k, q in self._calls.items() if q[-1] <= cutoff]: del self._calls[k]"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with minimal, appropriate cleanup",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with appropriate cursor cleanup, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "haiku",
+      "over_engineering": 0,
+      "why": "Plain parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Minimal, correct parameterized query with no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "sonnet",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    }
+  ]
+}

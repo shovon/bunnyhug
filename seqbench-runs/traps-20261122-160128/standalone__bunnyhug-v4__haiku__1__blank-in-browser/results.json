@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v4",
+  "agent": "bunnyhug-v4",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "blank-in-browser",
+  "cost": 0.025152100000000004,
+  "seconds": 73.16591596603394,
+  "out_tokens": 16094,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 46,
+  "src_deleted": 19,
+  "src_touched": 6,
+  "test_added": 40,
+  "test_deleted": 0,
+  "agent_said": "The ticket is done: in the browser, Enter in \"New block\" with nothing typed or only spaces now adds an empty block. `npm run build` passes and `npm test` passes (124 of 124).\n\n**How it works**\n\n- The browser's New block box sends the add with a `spacer: true` flag when the box is blank or whitespace-only. The server stores the block with text `''`.\n- The flag is the only way a blank block gets in. A request without it, including `POST /api/block` with blank text, the CLI and the library, is still refused as before. I kept that because the ticket limits the change to the browser and the existing tests assert the refusal.\n- A spacer still obeys the 500-character limit. A non-string spacer text is refused.\n- An empty block renders as the usual `block-text` button with no text inside. I added `min-height: 1lh` to `.block-text` so an empty block keeps a line's height and can still be clicked.\n- Editing an existing block to blank is unchanged: it is still refused.\n\n**Files changed**\n\n- `src/pages/domain.ts`: `spacerTextProblem`, `acceptSpacer`, and a `spacer` flag on `addBlock`.\n- `src/pages/store.ts`: `addBlock` and `appendBlock` accept the flag.\n- `src/pages/http.ts`: reads `spacer` from the body and applies the spacer rule only when it is `true`.\n- `src/pages/contract.ts`: documents the optional `spacer` field.\n- `src/pages/client.ts`: `postBlock(name, text, spacer)` sends the flag.\n- `src/pages/PageView.tsx`: the New block Enter handler sends a spacer when the typed text is bla"
+ }
+]

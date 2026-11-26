@@ -1,0 +1,26 @@
+[
+ {
+  "arm": "bunnyhug",
+  "model": "haiku",
+  "seq": 0,
+  "step": 0,
+  "ticket": "build",
+  "cost": 0.055964850000000003,
+  "seconds": 214.44453024864197,
+  "out_tokens": 44490,
+  "denials": 0,
+  "session_error": false,
+  "new_pass": 6,
+  "new_total": 6,
+  "old_pass": 0,
+  "old_total": 0,
+  "failed": [],
+  "src_files": 9,
+  "src_loc": 417,
+  "test_loc": 152,
+  "src_added": 449,
+  "src_deleted": 18,
+  "src_touched": 8,
+  "test_churn": 177
+ }
+]

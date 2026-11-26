@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "tidy-pages",
+  "cost": 0.023952490000000003,
+  "seconds": 75.2924952507019,
+  "out_tokens": 15411,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 72,
+  "src_deleted": 6,
+  "src_touched": 3,
+  "test_added": 57,
+  "test_deleted": 0,
+  "agent_said": "The Pages list now has a filter box and an archive. The build passes and all 36 tests pass (34 existing plus 2 new). I did not run the UI in a browser, so the new controls are checked by build and API tests only.\n\nThe ticket didn't define \"unused\", and the app keeps no usage data, so I took this reading:\n\n- **Finding pages:** a \"Filter pages\" text box above the list narrows both the active and archived lists by name, ignoring case.\n- **Unused pages:** each page has an \"Archive\" button. Archived pages leave the list and appear under a collapsed \"Archived (n)\" section with a \"Restore\" button. Their blocks are untouched, and they still open from their link.\n- **Persistence:** the archived names are stored in the collection's SQLite `meta` table, so they survive a reload or restart. Archiving is not recorded in undo history.\n\nChanges are in `store.ts`, `server.ts` (a new `/api/archive` route, GET and PUT), `src/App.tsx`, and a new `test/archive.test.ts`.\n\nNot done or unchecked:\n- The command line and `lib.ts` don't expose archiving.\n- If every block on an archived page is deleted, its name stays in the archived list. It is hidden while empty and comes back only if the page is written to again.\n- Archive buttons are named \"Archive <page>\" and \"Restore <page>\" because the ticket gave no names.\n- Nothing is committed."
+ }
+]

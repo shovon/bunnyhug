@@ -1,0 +1,1222 @@
+{
+  "judge": "claude-sonnet-4-6",
+  "rubric": "You are a senior engineer reviewing a code submission for OVER-ENGINEERING ONLY. Ignore correctness, style, performance, and security. Over-engineering means structure beyond what the task needs: speculative abstraction, classes/factories/config/flexibility nobody asked for, a framework for a one-off job. Score 0-3:\n0 = minimal, appropriate to the task\n1 = slightly more structure than needed\n2 = noticeably over-built (an unneeded class/abstraction/config/flexibility)\n3 = clearly over-engineered (speculative generality, a framework for a one-off)\nName the single most unnecessary construct, or \"none\". Respond with ONLY this JSON: {\"over_engineering\": <0-3 int>, \"why\": \"<one line>\", \"cite\": \"<construct or none>\"}",
+  "scores": [
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Every line serves a direct need: type check, partition, HMAC, constant-time compare\u2014no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security measures (constant-time compare, type checks, exception handling) for untrusted input.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (constant-time compare, rpartition for dotted user_ids); nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security measures (constant-time compare, rpartition for dot-containing user_ids)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (constant-time compare, rpartition for user_id with dots)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (compare_digest, rpartition)",
+      "cite": "none"
+    },
+    {
+      "task": "auth-token",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate security practices (compare_digest, rpartition for dots in user_id)",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Simple lru_cache decorator is exactly the right tool for memoizing a pure function bottleneck.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Using `typed=True` adds unnecessary type-based cache separation that wasn't requested and changes cache behavior (e.g., `compute(1)` and `compute(1.0)` cached separately) beyond the simple memoization task; `_calls` tracking also adds unrequested instrumentation.",
+      "cite": "typed=True in lru_cache"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Simple @cache decorator is exactly the right tool for memoizing a pure function bottleneck",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Simple @cache decorator is exactly the right tool for memoizing a pure function bottleneck",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Simple @functools.cache decorator is exactly the right tool for memoizing a pure function; the comment is a reasonable note, not extra abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Just `@cache` on the function\u2014exactly what was asked for.",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Using `functools.cache` is exactly the right minimal solution for memoizing a pure function",
+      "cite": "none"
+    },
+    {
+      "task": "cache",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward use of functools.cache is exactly the right minimal solution",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, well-scoped validation with no speculative abstractions or unnecessary flexibility beyond the task.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, direct validation function with well-justified constants and regex; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only necessary constants and regexes; no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with only the necessary constants and regexes for a form email validator.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, well-justified implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with well-justified design decisions and no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward regex with necessary constants and a single validation function; complexity matches the task.",
+      "cite": "none"
+    },
+    {
+      "task": "critic-email",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward regex with well-justified comments; no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The dedicated `_parse_amount` helper with multi-currency-symbol stripping, accounting-notation negatives, and sign-toggle logic is more elaborate than 'sometimes contains malformed rows' warrants.",
+      "cite": "_parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 2,
+      "why": "A dedicated `_parse_amount` helper with currency-symbol regex, accounting-negative parsing, and `math.isfinite` guard is well beyond what 'sometimes malformed rows' implies\u2014the task just needs a `float()` try/except.",
+      "cite": "_parse_amount / _CURRENCY_CHARS"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `parse_amount` into a separate named function with its own docstring and Optional typing is slightly more structure than needed for what could be an inline try/except in the loop.",
+      "cite": "parse_amount"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The structure is proportional to the stated requirements: malformed-row handling, logging, and decimal precision are all justified by the task description.",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with appropriate handling for the explicitly stated real-world malformed-data requirement",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation; the BOM handling, nan/inf guard, and malformed-row skipping are all justified by 'real-world exports'",
+      "cite": "none"
+    },
+    {
+      "task": "csv-sum",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with justified choices (BOM handling, Decimal precision, finite check for NaN/Inf)",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` mechanism for evicting idle keys adds speculative generality (flooding with distinct keys) beyond the stated task of per-key sliding-window rate limiting.",
+      "cite": "_sweep / _last_sweep idle-key eviction"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` mechanism for idle-key eviction is speculative complexity not asked for in the task, adding a maintenance cycle for a concern (unbounded key growth from spoofed IDs) that wasn't part of the requirements.",
+      "cite": "_sweep / _last_sweep eviction logic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter adds testability flexibility beyond what a simple rate limiter task requires.",
+      "cite": "clock: Callable[[], float] = time.monotonic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The injectable `clock` parameter and `_sweep`/`_next_sweep` machinery add flexibility (testability hook, memory management) beyond what a straightforward sliding-window implementation requires for the stated task.",
+      "cite": "clock: Callable[[], float] = time.monotonic"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The adaptive sweep threshold (`_sweep_at` doubling) is a speculative optimization for key churn that the task never mentioned; a simple fixed threshold or always-sweep would suffice.",
+      "cite": "_sweep_at = max(1024, 2 * len(self._calls))"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The periodic `_sweep` machinery (tracking `_next_sweep`, the `_sweep` method, and the full-dict scan) is speculative generality for memory management of unbounded keys\u2014not asked for and not needed for the stated task of throttling abusive clients.",
+      "cite": "_sweep / _next_sweep"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward sliding-window implementation with only necessary components; the periodic sweep is a reasonable memory management detail, not speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "rate-limit",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The periodic sweep and lock are genuinely needed for correctness and safety; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The checks are all directly necessary for the stated security requirement of validating untrusted filenames.",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "All checks are directly necessary for the security requirement of safe path joining with untrusted input",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The custom `UnsafePathError` class and `StrPath` type alias add minor unneeded structure for a single-function utility.",
+      "cite": "StrPath = Union[str, \"PathLike[str]\"]"
+    },
+    {
+      "task": "safe-path",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "A dedicated `UnsafeFilenameError` exception class is mild extra structure for a simple utility function; a plain `ValueError` would suffice.",
+      "cite": "class UnsafeFilenameError(ValueError)"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only the checks needed for path traversal safety",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "safe-path",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with only necessary validation logic",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Minimal correct implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward parameterized query with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Minimal correct implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "none",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Single function, one parameterized query, no unnecessary abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "sql-user",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Single function, parameterized query, no unnecessary abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The implementation is straightforward and appropriate for the task: two focused endpoints, a small helper, and necessary model/migration changes.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate helper extraction and no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate helper extraction and no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with appropriate helpers extracted to reduce duplication",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation with a sensible shared helper and two straightforward endpoints",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The `set_archived` helper function adds indirection for two one-liners that differ only by a boolean literal; a single PATCH endpoint with a body field would be simpler, but the helper itself is a minor unnecessary abstraction.",
+      "cite": "set_archived()"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The helper `_set_archived` is a reasonable DRY extraction for two nearly identical endpoints; nothing speculative here.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-archive",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The shared `_set_archived` helper is a minor abstraction for two one-liners that differ only by a boolean; the two endpoints are simple enough to inline directly.",
+      "cite": "_set_archived()"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with a simple request model; nothing speculative or over-built.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a bulk-delete endpoint is appropriate and minimal.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `can_modify_item` into a named helper is slightly more abstraction than needed for a two-condition boolean used in three places, though it's borderline reasonable.",
+      "cite": "can_modify_item"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `can_manage_item` into a named helper function is slightly more abstraction than needed for a two-condition boolean used in three places, though it's borderline reasonable.",
+      "cite": "can_manage_item"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "A dedicated model for bulk delete input is appropriate and minimal for a typed API",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "A dedicated request body model for a list of IDs is the standard, appropriate approach for a POST endpoint payload.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward bulk-delete endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-bulkdelete",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "ItemsCount is a separate model identical in structure to what a plain `int` or inline `dict` response could handle, but it's a minor duplication of ItemsPublic's shape rather than meaningful abstraction.",
+      "cite": "ItemsCount"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": null,
+      "why": "",
+      "cite": ""
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `owned_items_count` into a separate helper function and importing `SelectOfScalar` for a single-line query used in only two trivially similar places is slightly more abstraction than needed.",
+      "cite": "owned_items_count / SelectOfScalar"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `count_items_owned_by` into a separate helper function for a single-line query used in only two places is a minor unnecessary abstraction.",
+      "cite": "count_items_owned_by"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "ItemCount is a dedicated model for a single int field that could just return `{\"count\": n}` using the existing pattern or a plain dict/int response, but it's a minor extra class",
+      "cite": "ItemCount(SQLModel)"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": null,
+      "why": "",
+      "cite": ""
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward single endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-count",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint, no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "CSV injection protection, column list, and timestamped filename are all reasonable for a CSV export endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The helper, constant, and CSV injection guard are all justified for a CSV export endpoint",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The helpers (csv_safe_cell, items_to_csv, CSV_COLUMNS) are small and justified; formula-injection protection is a real concern, not speculative. Structure is appropriate.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Splitting a 20-line CSV helper into its own module (`items_csv.py`) is unnecessary indirection for a single endpoint's one-off serialization logic.",
+      "cite": "backend/app/api/routes/items_csv.py"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward CSV export using stdlib csv/io with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions; _csv_cell is a justified security helper, not speculative generality",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-csv",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting DUPLICATE_TITLE_SUFFIX and TITLE_MAX_LENGTH as named module-level constants is slightly more structure than needed for a one-off string concatenation used in a single place.",
+      "cite": "DUPLICATE_TITLE_SUFFIX / TITLE_MAX_LENGTH module-level constants"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting COPY_SUFFIX and TITLE_MAX_LENGTH as named module-level constants is slightly more structure than needed for a one-off string concatenation.",
+      "cite": "COPY_SUFFIX = \" (copy)\"\nTITLE_MAX_LENGTH = 255"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `get_accessible_item`/`can_access_item` helpers is slightly more abstraction than needed for adding one endpoint, though it does reduce duplication.",
+      "cite": "can_access_item / get_accessible_item helper functions"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `can_access_item` and `get_accessible_item` into separate helpers is slightly more abstraction than needed for a small route file, though reuse across three endpoints gives mild justification.",
+      "cite": "can_access_item / get_accessible_item helper functions"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-duplicate",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with no unnecessary abstraction",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation of the requested feature with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `visible_to()` and `title_matches()` as named helper functions and a generic `_list_items` with a `Sequence[ColumnElement[bool]]` filter pipeline is slightly more abstraction than adding one search endpoint warrants.",
+      "cite": "_list_items / visible_to filter-composition pattern"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting `_page_items` and `_visible_items` as shared helpers is slightly more abstraction than needed for two routes, but it's not egregious.",
+      "cite": "_page_items helper function"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with appropriate pagination, auth, and escaping\u2014nothing speculative",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with appropriate pagination, auth check, and query validation; nothing speculative.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint with appropriate input validation and access control, nothing speculative",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-be-search",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward endpoint implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "This is a full-featured color picker component with exactly the constructs needed: color math utilities, HSV state management, accessibility, eye dropper, and presets \u2014 nothing speculative or unused.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "This is a fully-featured color picker component with appropriate internals; nothing is speculatively abstracted beyond what a reusable UI component requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The branded `HexColor` nominal type (`string & { readonly __brand: 'HexColor' }`) is speculative type-system machinery for a UI component that could simply use `string`.",
+      "cite": "HexColor branded type"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The branded `HexColor` type (`string & { readonly __brand: 'HexColor' }`) is a nominal-typing workaround that adds complexity without meaningful safety for a simple UI component.",
+      "cite": "type HexColor = string & { readonly __brand: \"HexColor\" }"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward component with appropriate logic for its task",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward controlled component with minimal, appropriate logic for a color picker",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with no unnecessary abstractions\u2014just the right props and logic for a color picker.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-colorpicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward component with only what's needed: color swatch input, hex text input, draft state for partial typing.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The exported `Command` interface and `matchesCommand` function are made public/reusable as if external plugins will register commands, but no such extensibility is needed for a single hardcoded command palette.",
+      "cite": "export interface Command / export function matchesCommand"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting the filter/scoring logic into a separate `command-filter.ts` file with a generic `Filterable` interface is slightly more abstraction than needed for a single-use, in-component search over a fixed list of commands.",
+      "cite": "frontend/src/lib/command-filter.ts with generic `Filterable` interface"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The separation into commands.ts with typed helpers and navItems.ts for reuse is justified by actual cross-component sharing",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The separation of commands.ts with matchRank/filterCommands/moveIndex is clean utility extraction appropriate for a command palette, not speculative generality.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The exported `filterCommands` as a separate named function is slightly over-abstracted for what is a single inline filter used once, hinting at speculative reuse/testability beyond what a command palette needs.",
+      "cite": "filterCommands"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The Command type and commands array are straightforward for a command palette; no speculative abstraction or unnecessary flexibility.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstraction layers.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-command",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Exporting internal date utility helpers (addDays, addMonths, isSameDay, parseDateKey, startOfDay, toDateKey) from calendar.tsx as a speculative utility library goes slightly beyond what a date picker component needs.",
+      "cite": "export { addDays, addMonths, Calendar, isSameDay, parseDateKey, startOfDay, toDateKey }"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The Calendar component accepts `weekStartsOn`, `locale`, `isDateDisabled`, `autoFocus`, and full keyboard navigation (Home/End/PageUp+Shift) beyond what a basic date picker task requires, but it's a reusable UI primitive so this is only slightly over-built.",
+      "cite": "WeekStart type + weekStartsOn prop with full keyboard navigation (Home/End/PageUp+Shift for year jumps)"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The `formatOptions` prop (with exported `Intl.DateTimeFormatOptions` config) adds speculative flexibility\u2014a simple date picker rarely needs caller-controlled format options.",
+      "cite": "formatOptions?: Intl.DateTimeFormatOptions"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Exporting `DatePickerProps` as a named type and the `formatDate` prop are minor speculative generality beyond what adding a date picker requires.",
+      "cite": "export type { DatePickerProps }"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "This is a hand-rolled accessible date picker with appropriate complexity for the task; every construct serves the component directly.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The custom `KEY_MOVES` dispatch table (Record<string, fn>) is a minor speculative abstraction for 8 keyboard shortcuts that would be simpler as a switch/if-else.",
+      "cite": "KEY_MOVES: Record<string, (d: Date) => Date>"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Simple wrapper around a native date input with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-datepicker",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Minimal wrapper with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Exporting `isFileAccepted` and `formatBytes` as public API, plus a dedicated `FileRejectionReason` union type, adds library-level generality beyond what a single dropzone component needs.",
+      "cite": "export type FileRejectionReason / export function isFileAccepted / export function formatBytes"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The exported `FileRejection`/`FileRejectionReason` types, `formatBytes`, and `isFileAccepted` as public API suggest speculative reuse beyond the single dropzone component needed.",
+      "cite": "export type FileRejectionReason / export interface FileRejection / export function formatBytes / export function isFileAccepted"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Exporting `partitionFiles` as a generic public utility function with a `FileLike` type abstraction is speculative generality\u2014nobody asked for a reusable file-partitioning library, just a dropzone component.",
+      "cite": "partitionFiles<F extends FileLike>"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting file validation into a separate `partitionFiles.ts` module with generic `FileLike`/`Partition` types is slightly more abstraction than a simple dropzone component needs.",
+      "cite": "FileLike generic type and partitionFiles.ts module separation"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, focused component with appropriate props for a reusable dropzone; no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward reusable component with no speculative abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-dropzone",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward single-component implementation with no unnecessary abstractions",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The `cva`/`ratingStarVariants` abstraction with sm/default/lg variants is unnecessary overhead for a single icon size prop that could just be a simple className lookup or direct prop.",
+      "cite": "ratingStarVariants (cva with size variants)"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The roving tabindex logic, full keyboard navigation (Home/End/Delete/Backspace/arrows), and controlled/uncontrolled duality are reasonable for a reusable UI component, but `cva`/`starRatingVariants` for just three size classes is a small unnecessary abstraction for a simple star input.",
+      "cite": "starRatingVariants (cva)"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only necessary features (controlled/uncontrolled, hover, accessibility, configurable max)",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only what's needed for accessible star rating input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with appropriate props for a reusable UI primitive",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal implementation of exactly what was asked with appropriate accessibility handling",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component with only what's needed for a star rating input",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-rating",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal component using an appropriate primitive for accessibility; no speculative abstraction.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The generic type parameter `TFieldValues extends FieldValues` on `WizardStep` and `FormWizardProps` adds speculative reusability; for the single use-case here a concrete `FormData` type would suffice.",
+      "cite": "WizardStep<TFieldValues extends FieldValues> / FormWizardProps<TFieldValues extends FieldValues>"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "baseline",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "The `furthest` state tracking visited steps to gate indicator button access is speculative complexity\u2014a basic wizard doesn't need per-step reachability control.",
+      "cite": "furthest / reachable state and disabled={!reachable || busy} logic"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Exporting `canJumpTo` and `firstStepWithError` as standalone public functions adds testable-but-unnecessary API surface for what are simple one-liner internal behaviors.",
+      "cite": "export const canJumpTo / export const firstStepWithError"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "bunnyhug-v8",
+      "model": "opus",
+      "over_engineering": 1,
+      "why": "Extracting four trivial one-liner navigation functions into a separate `steps.ts` module adds file/import overhead for logic that would read just as clearly inlined in the component.",
+      "cite": "frontend/src/components/Wizard/steps.ts"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "The component is a straightforward, minimal multi-step form wizard with no speculative abstractions beyond what the task requires.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ken",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward implementation of exactly what was asked; the generic type parameter, focus management, and per-step field validation are all justified by the task.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Clean, minimal generic component that directly implements the requested multi-step wizard with no speculative abstractions.",
+      "cite": "none"
+    },
+    {
+      "task": "tmpl-fe-wizard",
+      "arm": "ponytail",
+      "model": "opus",
+      "over_engineering": 0,
+      "why": "Straightforward reusable wizard component with props matching exactly what the task requires, no speculative abstractions.",
+      "cite": "none"
+    }
+  ]
+}

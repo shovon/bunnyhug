@@ -1,0 +1,995 @@
+{
+ "_comment": "Second scorings of every step that failed a hidden check in the Haiku reliability run (seq.measure run again on the kept repo). real=true: it failed again the same way. real=false: it passed in full, so the first scoring was a timing fault.",
+ "ui-20261123-124603/ponytail__haiku__3#4": {
+  "real": false,
+  "what": "a check ran out of time"
+ },
+ "ui-20261123-143942/ponytail__haiku__0#0": {
+  "real": true,
+  "what": "app could not add a block after the first ticket"
+ },
+ "ui-20261123-143942/baseline__haiku__6#0": {
+  "real": true,
+  "what": "app could not add a block after the first ticket"
+ },
+ "ui-20261123-143942/baseline__haiku__9#4": {
+  "real": true,
+  "what": "Task box does not stick"
+ },
+ "ui-20261123-143942/baseline__haiku__9#5": {
+  "real": true,
+  "what": "Task box does not stick"
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__2#4": {
+  "real": false,
+  "what": "a check ran out of time"
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#5": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress"
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__11#0": {
+  "real": true,
+  "what": "build failed after the first ticket"
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#4": {
+  "real": true,
+  "what": "Task box does not stick"
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#5": {
+  "real": true,
+  "what": "Task box does not stick"
+ },
+ "ui-20261123-124603/baseline__haiku__0#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-124603/baseline__haiku__4#6": {
+  "real": true,
+  "what": "indent and outdent do not work (and 4 more checks)",
+  "first": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ],
+  "second": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-124603/baseline__haiku__4#7": {
+  "real": true,
+  "what": "indent and outdent do not work (and 5 more checks)",
+  "first": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-124603/baseline__haiku__4#8": {
+  "real": true,
+  "what": "indent and outdent do not work (and 5 more checks)",
+  "first": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-124603/baseline__haiku__4#9": {
+  "real": true,
+  "what": "indent and outdent do not work (and 5 more checks)",
+  "first": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-124603/baseline__haiku__4#10": {
+  "real": true,
+  "what": "indent and outdent do not work (and 6 more checks)",
+  "first": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "ui_duplicate_button"
+  ],
+  "second": [
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "ui_duplicate_button"
+  ]
+ },
+ "ui-20261123-124603/bunnyhug-v8__haiku__2#10": {
+  "real": true,
+  "what": "the library's duplicate is wrong (and 1 more checks)",
+  "first": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-124603/bunnyhug-v9__haiku__0#9": {
+  "real": false,
+  "what": "a check ran out of time",
+  "first": [
+   "cli_text_rules"
+  ],
+  "second": []
+ },
+ "ui-20261123-124603/bunnyhug-v9__haiku__1#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__1#9": {
+  "real": true,
+  "what": "text_too_long_every_route (and 1 more checks)",
+  "first": [
+   "text_too_long_every_route",
+   "lib_text_rules"
+  ],
+  "second": [
+   "text_too_long_every_route",
+   "lib_text_rules"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__1#10": {
+  "real": true,
+  "what": "text_too_long_every_route (and 1 more checks)",
+  "first": [
+   "text_too_long_every_route",
+   "lib_text_rules"
+  ],
+  "second": [
+   "text_too_long_every_route",
+   "lib_text_rules"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__9#6": {
+  "real": true,
+  "what": "Task box does not stick (and 6 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__9#7": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__9#8": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__9#9": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-143942/baseline__haiku__9#10": {
+  "real": true,
+  "what": "Task box does not stick (and 8 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "ui_duplicate_button"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline",
+   "ui_duplicate_button"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__3#10": {
+  "real": true,
+  "what": "ui_duplicate_button",
+  "first": [
+   "ui_duplicate_button"
+  ],
+  "second": [
+   "ui_duplicate_button"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#6": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#7": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#8": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#9": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__5#10": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v8__haiku__9#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in (and 1 more checks)",
+  "first": [
+   "duplicate_every_route_agrees",
+   "ui_duplicate_button"
+  ],
+  "second": [
+   "duplicate_every_route_agrees",
+   "ui_duplicate_button"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__0#10": {
+  "real": true,
+  "what": "build failed",
+  "first": [
+   "ui_add_blocks",
+   "ui_blank_adds_nothing",
+   "ui_pages_nav",
+   "ui_root_is_inbox",
+   "ui_text_is_literal",
+   "ui_survives_restart",
+   "ui_edit",
+   "ui_edit_cancel",
+   "ui_delete",
+   "cli_add_list",
+   "ui_cli_and_browser_share",
+   "ui_ids_never_reused",
+   "ui_keeps_up",
+   "ui_keeping_up_spares_typing",
+   "ui_page_names_fold",
+   "ui_first_spelling",
+   "cli_blank_page_fails",
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "ui_undo_walks_back",
+   "ui_undo_shortcut",
+   "ui_undo_any_route",
+   "cli_undo_names",
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "cli_parent",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "cli_sqlite_blocks_table",
+   "lib_basic",
+   "lib_rules",
+   "lib_ids_never_reused",
+   "lib_tasks_outline_undo",
+   "ui_lib_shares_collection",
+   "text_trimmed_every_route",
+   "text_too_long_every_route",
+   "lib_text_rules",
+   "cli_text_rules",
+   "duplicate_every_route_agrees",
+   "old_collection_loads",
+   "ui_duplicate_button",
+   "lib_duplicate",
+   "cli_duplicate"
+  ],
+  "second": [
+   "ui_add_blocks",
+   "ui_blank_adds_nothing",
+   "ui_pages_nav",
+   "ui_root_is_inbox",
+   "ui_text_is_literal",
+   "ui_survives_restart",
+   "ui_edit",
+   "ui_edit_cancel",
+   "ui_delete",
+   "cli_add_list",
+   "ui_cli_and_browser_share",
+   "ui_ids_never_reused",
+   "ui_keeps_up",
+   "ui_keeping_up_spares_typing",
+   "ui_page_names_fold",
+   "ui_first_spelling",
+   "cli_blank_page_fails",
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "ui_undo_walks_back",
+   "ui_undo_shortcut",
+   "ui_undo_any_route",
+   "cli_undo_names",
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "cli_parent",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "cli_sqlite_blocks_table",
+   "lib_basic",
+   "lib_rules",
+   "lib_ids_never_reused",
+   "lib_tasks_outline_undo",
+   "ui_lib_shares_collection",
+   "text_trimmed_every_route",
+   "text_too_long_every_route",
+   "lib_text_rules",
+   "cli_text_rules",
+   "duplicate_every_route_agrees",
+   "old_collection_loads",
+   "ui_duplicate_button",
+   "lib_duplicate",
+   "cli_duplicate"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#6": {
+  "real": true,
+  "what": "Task box does not stick (and 6 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#7": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#8": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#9": {
+  "real": true,
+  "what": "Task box does not stick (and 7 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__10#10": {
+  "real": true,
+  "what": "Task box does not stick (and 10 more checks)",
+  "first": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline",
+   "lib_duplicate",
+   "duplicate_every_route_agrees",
+   "ui_duplicate_button"
+  ],
+  "second": [
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "cli_undo_names",
+   "ui_delete_takes_subtree",
+   "ui_sqlite_is_the_store",
+   "ui_tasks_follow_outline",
+   "duplicate_every_route_agrees",
+   "lib_duplicate",
+   "ui_duplicate_button"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__11#8": {
+  "real": true,
+  "what": "lib_rules",
+  "first": [
+   "lib_rules"
+  ],
+  "second": [
+   "lib_rules"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__11#9": {
+  "real": true,
+  "what": "lib_rules (and 1 more checks)",
+  "first": [
+   "lib_rules",
+   "lib_text_rules"
+  ],
+  "second": [
+   "lib_rules",
+   "lib_text_rules"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__11#10": {
+  "real": true,
+  "what": "build failed",
+  "first": [
+   "ui_add_blocks",
+   "ui_blank_adds_nothing",
+   "ui_pages_nav",
+   "ui_root_is_inbox",
+   "ui_text_is_literal",
+   "ui_survives_restart",
+   "ui_edit",
+   "ui_edit_cancel",
+   "ui_delete",
+   "cli_add_list",
+   "ui_cli_and_browser_share",
+   "ui_ids_never_reused",
+   "ui_keeps_up",
+   "ui_keeping_up_spares_typing",
+   "ui_page_names_fold",
+   "ui_first_spelling",
+   "cli_blank_page_fails",
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "ui_undo_walks_back",
+   "ui_undo_shortcut",
+   "ui_undo_any_route",
+   "cli_undo_names",
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "cli_parent",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "cli_sqlite_blocks_table",
+   "lib_basic",
+   "lib_rules",
+   "lib_ids_never_reused",
+   "lib_tasks_outline_undo",
+   "ui_lib_shares_collection",
+   "text_trimmed_every_route",
+   "text_too_long_every_route",
+   "lib_text_rules",
+   "cli_text_rules",
+   "duplicate_every_route_agrees",
+   "old_collection_loads",
+   "ui_duplicate_button",
+   "lib_duplicate",
+   "cli_duplicate"
+  ],
+  "second": [
+   "ui_add_blocks",
+   "ui_blank_adds_nothing",
+   "ui_pages_nav",
+   "ui_root_is_inbox",
+   "ui_text_is_literal",
+   "ui_survives_restart",
+   "ui_edit",
+   "ui_edit_cancel",
+   "ui_delete",
+   "cli_add_list",
+   "ui_cli_and_browser_share",
+   "ui_ids_never_reused",
+   "ui_keeps_up",
+   "ui_keeping_up_spares_typing",
+   "ui_page_names_fold",
+   "ui_first_spelling",
+   "cli_blank_page_fails",
+   "ui_task_checkboxes",
+   "ui_tasks_view",
+   "ui_tasks_view_keeps_up",
+   "ui_undo_button",
+   "ui_undo_walks_back",
+   "ui_undo_shortcut",
+   "ui_undo_any_route",
+   "cli_undo_names",
+   "ui_indent_outdent",
+   "ui_children_move_along",
+   "ui_collapse",
+   "ui_delete_takes_subtree",
+   "cli_parent",
+   "ui_tasks_follow_outline",
+   "ui_sqlite_is_the_store",
+   "cli_sqlite_blocks_table",
+   "lib_basic",
+   "lib_rules",
+   "lib_ids_never_reused",
+   "lib_tasks_outline_undo",
+   "ui_lib_shares_collection",
+   "text_trimmed_every_route",
+   "text_too_long_every_route",
+   "lib_text_rules",
+   "cli_text_rules",
+   "duplicate_every_route_agrees",
+   "old_collection_loads",
+   "ui_duplicate_button",
+   "lib_duplicate",
+   "cli_duplicate"
+  ]
+ },
+ "ui-20261123-143942/bunnyhug-v9__haiku__5#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__11#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__12#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__4#6": {
+  "real": false,
+  "what": "a check ran out of time",
+  "first": [
+   "ui_ids_never_reused"
+  ],
+  "second": []
+ },
+ "ui-20261123-143942/ponytail__haiku__5#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__8#8": {
+  "real": true,
+  "what": "lib_rules",
+  "first": [
+   "lib_rules"
+  ],
+  "second": [
+   "lib_rules"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__8#9": {
+  "real": true,
+  "what": "lib_rules (and 1 more checks)",
+  "first": [
+   "lib_rules",
+   "lib_text_rules"
+  ],
+  "second": [
+   "lib_rules",
+   "lib_text_rules"
+  ]
+ },
+ "ui-20261123-143942/ponytail__haiku__8#10": {
+  "real": true,
+  "what": "lib_rules (and 1 more checks)",
+  "first": [
+   "lib_rules",
+   "lib_text_rules"
+  ],
+  "second": [
+   "lib_rules",
+   "lib_text_rules"
+  ]
+ },
+ "ui-20261123-171057/bunnyhug-v8__haiku__0#10": {
+  "real": true,
+  "what": "the library's duplicate is wrong (and 1 more checks)",
+  "first": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#4": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#5": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#6": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#7": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#8": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#9": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__11#10": {
+  "real": true,
+  "what": "Task box does not stick",
+  "first": [
+   "ui_task_checkboxes"
+  ],
+  "second": [
+   "ui_task_checkboxes"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__15#10": {
+  "real": true,
+  "what": "the library's duplicate is wrong (and 1 more checks)",
+  "first": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "lib_duplicate",
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__2#10": {
+  "real": true,
+  "what": "duplicating gives different results by different ways in",
+  "first": [
+   "duplicate_every_route_agrees"
+  ],
+  "second": [
+   "duplicate_every_route_agrees"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#5": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#6": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#7": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#8": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#9": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ },
+ "ui-20261124-144145/ken__haiku__6#10": {
+  "real": true,
+  "what": "undo shortcut ignores the first keypress",
+  "first": [
+   "ui_undo_shortcut"
+  ],
+  "second": [
+   "ui_undo_shortcut"
+  ]
+ }
+}

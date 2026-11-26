@@ -1,0 +1,41 @@
+{
+ "id": "ui-20261125-084249/ponytail__opus__1",
+ "built_by": "ponytail",
+ "n": 2,
+ "maintainer": "opus",
+ "cost": 1.2623594000000002,
+ "seconds": 900.6345698833466,
+ "out_tokens": 26019,
+ "denials": 1,
+ "session_error": false,
+ "capped": false,
+ "turns": 41,
+ "tokens_read": 1224295,
+ "before": {
+  "spots": 206,
+  "unit": 88,
+  "any": 188,
+  "suite": "pass"
+ },
+ "after": {
+  "spots": 206,
+  "unit": 201,
+  "any": 203,
+  "suite": "pass"
+ },
+ "build_passes": true,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  47,
+  47
+ ],
+ "detail": [],
+ "src_added": 39,
+ "src_deleted": 28,
+ "src_touched": 2,
+ "test_added": 370,
+ "test_deleted": 0
+}

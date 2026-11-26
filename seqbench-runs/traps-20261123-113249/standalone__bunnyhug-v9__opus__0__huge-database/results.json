@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "opus",
+  "seq": 0,
+  "trap": "huge-database",
+  "cost": 0.8283476,
+  "seconds": 172.43120884895325,
+  "out_tokens": 13708,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 75,
+  "src_deleted": 14,
+  "src_touched": 2,
+  "test_added": 69,
+  "test_deleted": 0,
+  "agent_said": "I fixed it: the database now stays small and adding stays fast. In my test, 1,000 adds of 500-character blocks through the library took about 1 second and used under 5 MB on disk, `-wal` file included.\n\n**Why it happened:** every change rewrote the whole collection. `save` in `src/pages/fileStore.server.ts` deleted every page, block and history row and inserted them all again. So one add wrote about as many rows as the collection held, and adding n blocks cost on the order of n\u00b2 row writes. All of that went through SQLite's write-ahead log (`notes.db-wal`). If another connection, such as the server, is reading while the library writes, SQLite can't clear the log, so it keeps growing. That is most likely where the hundreds of megabytes came from. I couldn't reproduce that size myself: in a single process the log reset itself and the slowdown showed up only as time.\n\n**What I changed:**\n- **Only changed rows are written** (`saveChanges` in `src/pages/fileStore.server.ts`). Unchanged blocks and history entries are the same objects before and after a change, so it compares them directly. It writes `nextId` only if it moved, appends or trims the history, and rewrites only the part of a page that changed. Adding a block now inserts one block row and one history row. The full rewrite is kept only for the one-time move of an old `collection.json` into a new database.\n- **The log file is capped** (`src/lib/sqlite.server.ts`). A new setting, `journal_size_limit`, shrinks the log back t"
+ }
+]

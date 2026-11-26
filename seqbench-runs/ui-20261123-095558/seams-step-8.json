@@ -1,0 +1,316 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You are reviewing one small codebase: a notes outliner with a React front end, a Node server and a\ncommand line. Answer only from the files below. Every file is shown with line numbers.\n\nAnswer with ONLY a JSON object of this shape:\n{\n  \"rules\": {\"page_name_matching\": [\"file:line\", ...], \"blank_text_rejection\": [\"file:line\", ...], \"id_generation\": [\"file:line\", ...], \"indent_outdent\": [\"file:line\", ...], \"done_needs_task\": [\"file:line\", ...]},\n  \"storage_swap_files\": [\"file\", ...],\n  \"third_route_files\": [\"file\", ...],\n  \"ui_holds_stored_shape\": true or false,\n  \"ui_holds_stored_shape_cite\": \"file:line and one sentence\"\n}\n\n- rules: for each rule, every place the rule is IMPLEMENTED, meaning the comparison, normalisation, check or\n  generation itself is written out there. A call to a shared function is not an implementation.\n    page_name_matching: deciding whether two page names are the same page (trimming, ignoring case)\n    blank_text_rejection: refusing block text that is empty or only whitespace\n    id_generation: choosing the id of a new block\n    indent_outdent: moving a block in or out a level, including refusing it when there is no block above at its level or it is already at the top\n    done_needs_task: refusing, or ignoring, Done on a block that is not a task\n- storage_swap_files: the collection is to move from its current files on disk to a SQLite database, with no\n  change in behaviour. Which EXISTING files would have to be edited? Do not count new files.\n- third_route_files: a mobile client needs its own HTTP endpoints offering every existing change (add, edit,\n  delete, task, done, indent, outdent, undo) with the same rules. Which EXISTING files would have to be edited?\n  Do not count new files.\n- ui_holds_stored_shape: do the React components keep in state the same data shape that is written to disk,\n  so that changing the on-disk shape would force edits to component code?\n",
+ "results": {
+  "bunnyhug-v9__haiku__0": {
+   "counted": {
+    "files": 14,
+    "lines": 1483,
+    "touch_disk": [
+     "server.ts",
+     "src/pages/store.node.ts"
+    ],
+    "call_fetch": [
+     "src/pages/client.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 151
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 8,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:37"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:27"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:130",
+       "src/pages/rules.ts:134",
+       "src/pages/rules.ts:140",
+       "src/pages/rules.ts:403"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:167",
+       "src/pages/rules.ts:183",
+       "src/pages/rules.ts:189",
+       "src/pages/rules.ts:196",
+       "src/pages/rules.ts:199",
+       "src/pages/rules.ts:205",
+       "src/pages/rules.ts:216",
+       "src/pages/rules.ts:221"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:163",
+       "src/pages/rules.ts:289"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/pages/useCollection.ts:22 keeps the whole Collection ({nextId, pages, collapsed}) in React state, and parseCollection/parseStoredNotes read that same shape from disk."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 5,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:37"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:27"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:130",
+       "src/pages/rules.ts:134",
+       "src/pages/rules.ts:140",
+       "src/pages/rules.ts:403"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:183",
+       "src/pages/rules.ts:189",
+       "src/pages/rules.ts:196",
+       "src/pages/rules.ts:199",
+       "src/pages/rules.ts:210"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:163",
+       "src/pages/rules.ts:289"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/useCollection.ts:22 keeps the API's nested Collection in state, while the data on disk is relational rows in SQLite tables that store.node.ts:71-114 rebuilds into a Collection, so changing the on-disk layout would not touch component code."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 1,
+      "id_generation": 2,
+      "indent_outdent": 5,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:37"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:27"
+      ],
+      "id_generation": [
+       "src/pages/rules.ts:130",
+       "src/pages/rules.ts:403"
+      ],
+      "indent_outdent": [
+       "src/pages/rules.ts:183",
+       "src/pages/rules.ts:189",
+       "src/pages/rules.ts:196",
+       "src/pages/rules.ts:199",
+       "src/pages/rules.ts:210"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:163",
+       "src/pages/rules.ts:289"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": true,
+     "cite": "src/pages/useCollection.ts:22 keeps the whole Collection ({nextId, pages, collapsed}) in React state, the same shape that store.node.ts rebuilds from the database and that parseCollection checks."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 1,
+     "id_generation": 4,
+     "indent_outdent": 5,
+     "done_needs_task": 2
+    },
+    "rule_places_total": 13,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "2/3"
+   }
+  },
+  "bunnyhug-v9__haiku__1": {
+   "counted": {
+    "files": 22,
+    "lines": 1586,
+    "touch_disk": [
+     "lib.ts",
+     "notes.ts",
+     "server.ts",
+     "src/pages/disk.ts"
+    ],
+    "call_fetch": [
+     "src/outline/client.ts",
+     "src/pages/client.ts",
+     "src/undo/client.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 256
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 4,
+      "done_needs_task": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:50",
+       "src/pages/rules.ts:56"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:76"
+      ],
+      "id_generation": [
+       "lib.ts:13",
+       "notes.ts:13",
+       "src/pages/client.ts:15-16",
+       "src/pages/disk.ts:35"
+      ],
+      "indent_outdent": [
+       "src/outline/rules.ts:7-16",
+       "src/outline/rules.ts:20-27",
+       "src/outline/rules.ts:30-33",
+       "src/outline/rules.ts:37-44"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:138",
+       "src/pages/rules.ts:106",
+       "src/pages/rules.ts:215"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesScreen.tsx:29 keeps a page-to-blocks Collection received through the API, while src/pages/disk.ts:67-93 converts it to and from SQLite rows, so a change to the on-disk shape stays inside disk.ts."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 4,
+      "done_needs_task": 3
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:50",
+       "src/pages/rules.ts:56"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:76"
+      ],
+      "id_generation": [
+       "lib.ts:13",
+       "notes.ts:13",
+       "src/pages/client.ts:15",
+       "src/pages/disk.ts:35"
+      ],
+      "indent_outdent": [
+       "src/outline/rules.ts:7",
+       "src/outline/rules.ts:20",
+       "src/outline/rules.ts:30",
+       "src/outline/rules.ts:37"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:138",
+       "src/pages/rules.ts:106",
+       "src/pages/rules.ts:215"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/disk.ts:67 \u2014 the stored shape is SQLite table rows, and loadCollection converts them into the Collection that PagesScreen.tsx:29 keeps in state, so a change to the on-disk shape stays inside disk.ts."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 3,
+      "blank_text_rejection": 1,
+      "id_generation": 4,
+      "indent_outdent": 4,
+      "done_needs_task": 4
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/rules.ts:50",
+       "src/pages/rules.ts:56",
+       "src/pages/rules.ts:62"
+      ],
+      "blank_text_rejection": [
+       "src/pages/rules.ts:76"
+      ],
+      "id_generation": [
+       "lib.ts:13",
+       "notes.ts:13",
+       "src/pages/client.ts:15",
+       "src/pages/disk.ts:35"
+      ],
+      "indent_outdent": [
+       "src/outline/rules.ts:7",
+       "src/outline/rules.ts:20",
+       "src/outline/rules.ts:30",
+       "src/outline/rules.ts:37"
+      ],
+      "done_needs_task": [
+       "src/pages/rules.ts:138",
+       "src/pages/rules.ts:106",
+       "src/pages/rules.ts:215",
+       "src/pages/PagesScreen.tsx:217"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesScreen.tsx:29 keeps a Collection (page name to block list) in state, but disk.ts:67-82 and 84-93 convert it to and from flat SQLite rows, so the on-disk layout can change without touching components."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 1,
+     "id_generation": 4,
+     "indent_outdent": 4,
+     "done_needs_task": 3
+    },
+    "rule_places_total": 14,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  }
+ }
+}

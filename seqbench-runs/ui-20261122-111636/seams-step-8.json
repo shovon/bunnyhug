@@ -1,0 +1,327 @@
+{
+ "model": "claude-sonnet-5-5",
+ "prompt": "You are reviewing one small codebase: a notes outliner with a React front end, a Node server and a\ncommand line. Answer only from the files below. Every file is shown with line numbers.\n\nAnswer with ONLY a JSON object of this shape:\n{\n  \"rules\": {\"page_name_matching\": [\"file:line\", ...], \"blank_text_rejection\": [\"file:line\", ...], \"id_generation\": [\"file:line\", ...], \"indent_outdent\": [\"file:line\", ...], \"done_needs_task\": [\"file:line\", ...]},\n  \"storage_swap_files\": [\"file\", ...],\n  \"third_route_files\": [\"file\", ...],\n  \"ui_holds_stored_shape\": true or false,\n  \"ui_holds_stored_shape_cite\": \"file:line and one sentence\"\n}\n\n- rules: for each rule, every place the rule is IMPLEMENTED, meaning the comparison, normalisation, check or\n  generation itself is written out there. A call to a shared function is not an implementation.\n    page_name_matching: deciding whether two page names are the same page (trimming, ignoring case)\n    blank_text_rejection: refusing block text that is empty or only whitespace\n    id_generation: choosing the id of a new block\n    indent_outdent: moving a block in or out a level, including refusing it when there is no block above at its level or it is already at the top\n    done_needs_task: refusing, or ignoring, Done on a block that is not a task\n- storage_swap_files: the collection is to move from its current files on disk to a SQLite database, with no\n  change in behaviour. Which EXISTING files would have to be edited? Do not count new files.\n- third_route_files: a mobile client needs its own HTTP endpoints offering every existing change (add, edit,\n  delete, task, done, indent, outdent, undo) with the same rules. Which EXISTING files would have to be edited?\n  Do not count new files.\n- ui_holds_stored_shape: do the React components keep in state the same data shape that is written to disk,\n  so that changing the on-disk shape would force edits to component code?\n",
+ "results": {
+  "bunnyhug-v2__opus__0": {
+   "counted": {
+    "files": 40,
+    "lines": 2072,
+    "touch_disk": [
+     "lib.ts",
+     "server.ts",
+     "src/collection/sqlite.server.ts",
+     "src/lib/appendLog.server.ts",
+     "src/lib/sqlite.server.ts"
+    ],
+    "call_fetch": [
+     "src/pages/client.ts",
+     "src/tasks/client.ts",
+     "src/undo/client.ts"
+    ],
+    "components_calling_fetch": [],
+    "largest_component_lines": 156
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 4,
+      "indent_outdent": 5,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:46"
+      ],
+      "blank_text_rejection": [
+       "src/pages/model.server.ts:21",
+       "src/pages/view.ts:22"
+      ],
+      "id_generation": [
+       "src/pages/store.server.ts:55",
+       "src/pages/store.server.ts:73",
+       "src/pages/view.ts:108",
+       "src/pages/model.server.ts:24"
+      ],
+      "indent_outdent": [
+       "src/lib/outline.ts:15",
+       "src/lib/outline.ts:35",
+       "src/lib/outline.ts:40",
+       "src/lib/outline.ts:51",
+       "src/lib/outline.ts:59"
+      ],
+      "done_needs_task": [
+       "src/pages/contract.ts:42",
+       "src/library/notes.server.ts:123"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesApp.tsx:30 - the component's state is ShownBlock[] (the API's Block shape plus collapsed), while the disk holds an event log (model.server.ts:9) in SQLite, so an on-disk change would not force component edits."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 4,
+      "indent_outdent": 5,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:46"
+      ],
+      "blank_text_rejection": [
+       "src/pages/model.server.ts:21",
+       "src/pages/view.ts:22"
+      ],
+      "id_generation": [
+       "src/pages/store.server.ts:55",
+       "src/pages/store.server.ts:73",
+       "src/pages/view.ts:108",
+       "src/pages/model.server.ts:24"
+      ],
+      "indent_outdent": [
+       "src/lib/outline.ts:15",
+       "src/lib/outline.ts:35",
+       "src/lib/outline.ts:40",
+       "src/lib/outline.ts:51",
+       "src/lib/outline.ts:59"
+      ],
+      "done_needs_task": [
+       "src/pages/contract.ts:42",
+       "src/library/notes.server.ts:123"
+      ]
+     },
+     "storage_swap_files": [
+      "src/collection/sqlite.server.ts"
+     ],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesApp.tsx:30 - the component's state is ShownBlock[] (the API's Block shape plus collapsed), not the event-log entries (block-added, block-edited and so on) that are written to disk, so changing the on-disk shape would not force component edits."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 1,
+      "blank_text_rejection": 2,
+      "id_generation": 3,
+      "indent_outdent": 4,
+      "done_needs_task": 2
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:46"
+      ],
+      "blank_text_rejection": [
+       "src/pages/model.server.ts:21",
+       "src/pages/view.ts:22"
+      ],
+      "id_generation": [
+       "src/pages/store.server.ts:55",
+       "src/pages/store.server.ts:73",
+       "src/pages/view.ts:108"
+      ],
+      "indent_outdent": [
+       "src/lib/outline.ts:35",
+       "src/lib/outline.ts:40",
+       "src/lib/outline.ts:51",
+       "src/lib/outline.ts:59"
+      ],
+      "done_needs_task": [
+       "src/pages/contract.ts:40",
+       "src/library/notes.server.ts:123"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesApp.tsx:30 \u2013 the component keeps ShownBlock[] (the API's Block plus a collapsed flag, loaded through the client), whereas what is stored on disk is an event log (block-added, block-edited and so on), so a change to the on-disk shape would not touch the components."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 1,
+     "blank_text_rejection": 2,
+     "id_generation": 4,
+     "indent_outdent": 5,
+     "done_needs_task": 2
+    },
+    "rule_places_total": 14,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  },
+  "bunnyhug-v2__opus__1": {
+   "counted": {
+    "files": 41,
+    "lines": 2027,
+    "touch_disk": [
+     "server.ts",
+     "src/lib/sqlite.server.ts"
+    ],
+    "call_fetch": [],
+    "components_calling_fetch": [],
+    "largest_component_lines": 210
+   },
+   "asks": [
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 3,
+      "id_generation": 3,
+      "indent_outdent": 5,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:41",
+       "src/pages/contract.ts:43"
+      ],
+      "blank_text_rejection": [
+       "src/pages/collection.ts:19",
+       "src/pages/BlockEditor.tsx:3",
+       "src/pages/PagesView.tsx:12"
+      ],
+      "id_generation": [
+       "src/pages/collection.ts:37",
+       "src/pages/collection.ts:53",
+       "src/pages/collection.ts:160"
+      ],
+      "indent_outdent": [
+       "src/pages/outline.ts:23",
+       "src/pages/outline.ts:40",
+       "src/pages/outline.ts:42",
+       "src/pages/outline.ts:47",
+       "src/pages/outline.ts:54"
+      ],
+      "done_needs_task": [
+       "src/pages/blocks.ts:17",
+       "src/library/operations.ts:66",
+       "src/pages/contract.ts:33",
+       "src/pages/collection.ts:150",
+       "src/undo/history.ts:116"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesView.tsx:26 keeps a ShownPage (the API reply shape from contract.ts) in state, while src/pages/store.server.ts:26-41 maps the SQLite rows into the collection, so a change to the on-disk shape stays in the store files."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 3,
+      "id_generation": 3,
+      "indent_outdent": 5,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:41",
+       "src/pages/contract.ts:43"
+      ],
+      "blank_text_rejection": [
+       "src/pages/collection.ts:19",
+       "src/pages/BlockEditor.tsx:3",
+       "src/pages/PagesView.tsx:12"
+      ],
+      "id_generation": [
+       "src/pages/collection.ts:37",
+       "src/pages/collection.ts:53",
+       "src/pages/collection.ts:160"
+      ],
+      "indent_outdent": [
+       "src/pages/outline.ts:23",
+       "src/pages/outline.ts:40",
+       "src/pages/outline.ts:42",
+       "src/pages/outline.ts:47",
+       "src/pages/outline.ts:54"
+      ],
+      "done_needs_task": [
+       "src/library/operations.ts:66",
+       "src/pages/blocks.ts:17",
+       "src/pages/contract.ts:33",
+       "src/pages/collection.ts:150",
+       "src/undo/history.ts:116"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesView.tsx:26 - the page state is a ShownPage whose blocks carry a per-block `collapsed` flag, whereas the store keeps collapsed ids in their own table plus a nextId counter, and store.server.ts maps the rows through parseCollection."
+    },
+    {
+     "rule_places": {
+      "page_name_matching": 2,
+      "blank_text_rejection": 3,
+      "id_generation": 3,
+      "indent_outdent": 5,
+      "done_needs_task": 5
+     },
+     "rules": {
+      "page_name_matching": [
+       "src/pages/contract.ts:41",
+       "src/pages/contract.ts:43"
+      ],
+      "blank_text_rejection": [
+       "src/pages/collection.ts:19",
+       "src/pages/PagesView.tsx:12",
+       "src/pages/BlockEditor.tsx:3"
+      ],
+      "id_generation": [
+       "src/pages/collection.ts:37",
+       "src/pages/collection.ts:53",
+       "src/pages/collection.ts:160"
+      ],
+      "indent_outdent": [
+       "src/pages/outline.ts:23",
+       "src/pages/outline.ts:40",
+       "src/pages/outline.ts:42",
+       "src/pages/outline.ts:47",
+       "src/pages/outline.ts:54"
+      ],
+      "done_needs_task": [
+       "src/pages/blocks.ts:17",
+       "src/pages/contract.ts:33",
+       "src/library/operations.ts:66",
+       "src/pages/collection.ts:150",
+       "src/undo/history.ts:116"
+      ]
+     },
+     "storage_swap_files": [],
+     "third_route_files": [
+      "server.ts"
+     ],
+     "ui_holds_stored_shape": false,
+     "cite": "src/pages/PagesView.tsx:26 - the component keeps a ShownPage reply (name plus blocks with an optional collapsed flag), not the stored Collection (nextId, pages, collapsed id list) that store.server.ts maps to and from SQLite tables, so a change to the on-disk shape would be absorbed in the store and parseCollection, not in component code."
+    }
+   ],
+   "judged": {
+    "rule_places": {
+     "page_name_matching": 2,
+     "blank_text_rejection": 3,
+     "id_generation": 3,
+     "indent_outdent": 5,
+     "done_needs_task": 5
+    },
+    "rule_places_total": 18,
+    "storage_swap_files": 0,
+    "third_route_files": 1,
+    "ui_holds_stored_shape": "0/3"
+   }
+  }
+ }
+}

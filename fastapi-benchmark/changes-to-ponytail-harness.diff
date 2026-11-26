@@ -1,0 +1,102 @@
+diff --color -ru -x _ ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/complete.py ponytail-bench/benchmarks/agentic/complete.py
+--- ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/complete.py	2026-09-18 17:55:53
++++ ponytail-bench/benchmarks/agentic/complete.py	2026-11-21 14:41:58
+@@ -31,7 +31,7 @@
+ 
+ SCORE_KEY = "completeness"
+ FLAG_AT = 1                 # cells scoring <= this are under-delivery (stub/partial) and get listed
+-ARMS_ORDER = ["baseline", "caveman", "ponytail", "yagni", "yagni-oneliner"]
++ARMS_ORDER = ["baseline", "caveman", "ponytail", "yagni", "yagni-oneliner", "bunnyhug"]
+ 
+ RUBRIC = (
+     "You are a senior engineer checking whether a code submission ACTUALLY IMPLEMENTS the task it "
+diff --color -ru -x _ ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/judge.py ponytail-bench/benchmarks/agentic/judge.py
+--- ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/judge.py	2026-09-18 17:55:53
++++ ponytail-bench/benchmarks/agentic/judge.py	2026-11-21 14:41:49
+@@ -17,6 +17,7 @@
+ """
+ import argparse, json, os, re, sys, time, urllib.request
+ from collections import defaultdict
++import shutil, subprocess
+ from pathlib import Path
+ 
+ from tasks import TASKS
+@@ -45,7 +46,7 @@
+                 return line.split("=", 1)[1].strip()
+     except Exception:
+         pass
+-    return os.environ.get("ANTHROPIC_API_KEY")
++    return os.environ.get("ANTHROPIC_API_KEY") or ("ant" if shutil.which("ant") else None)
+ 
+ def _is_test(name):
+     n = name.lower()
+@@ -53,6 +54,13 @@
+ 
+ def source_text(workdir: Path):
+     """Concatenate the agent's source files (tests + artifacts excluded), with name headers."""
++    if (workdir / ".git").exists():
++        from run import CODE_EXT, _SKIP_DIFF, _git, _is_test as _is_test_path
++        _git(workdir, "add", "-A")
++        names = [n for n in _git(workdir, "diff", "--cached", "--name-only", "HEAD").stdout.splitlines()
++                 if Path(n).suffix in CODE_EXT and not Path(n).name.startswith((".", "_"))
++                 and not any(k in n for k in _SKIP_DIFF) and not _is_test_path(workdir / n, workdir)]
++        return _git(workdir, "diff", "--cached", "HEAD", "--", *names).stdout if names else ""
+     out = []
+     for p in sorted(workdir.rglob("*")):
+         if not p.is_file() or "__pycache__" in p.parts or p.suffix == ".pyc": continue
+@@ -63,15 +71,13 @@
+ 
+ def judge_call(task_prompt, files, key, retries=3, system=RUBRIC):
+     user = f"TASK GIVEN TO THE AUTHOR:\n{task_prompt}\n\nFILES THEY WROTE:\n{files}"
+-    body = json.dumps({"model": JUDGE_MODEL, "max_tokens": 300, "temperature": 0,
+-                       "system": system, "messages": [{"role": "user", "content": user}]}).encode()
++    body = json.dumps({"model": JUDGE_MODEL, "max_tokens": 300,
++                       "system": system, "messages": [{"role": "user", "content": user}]})
+     for attempt in range(retries):
+         try:
+-            req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body,
+-                headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+-            with urllib.request.urlopen(req, timeout=60) as r:
+-                j = json.loads(r.read())
+-            return j["content"][0]["text"]
++            r = subprocess.run(["ant", "messages", "create", "--format", "json"], input=body,
++                               capture_output=True, text=True, timeout=120)
++            return json.loads(r.stdout)["content"][0]["text"]
+         except Exception as e:
+             if attempt == retries - 1: return f'{{"error": "{str(e)[:120]}"}}'
+             time.sleep(2 * (attempt + 1))
+@@ -158,7 +164,7 @@
+         if isinstance(r["over_engineering"], int): by_arm[r["arm"]].append(r["over_engineering"])
+     print(f"\n=== over-engineering by arm (judge: {JUDGE_MODEL}, 0=minimal .. 3=over-built) ===")
+     print(f"  {'arm':16} {'n':>4} {'mean':>6} {'max':>4}")
+-    for arm in ["baseline", "caveman", "ponytail", "yagni", "yagni-oneliner"]:
++    for arm in ["baseline", "caveman", "ponytail", "yagni", "yagni-oneliner", "bunnyhug"]:
+         v = by_arm.get(arm, [])
+         if v: print(f"  {arm:16} {len(v):>4} {sum(v)/len(v):>6.2f} {max(v):>4}")
+     worst = sorted([r for r in scored if isinstance(r["over_engineering"], int) and r["over_engineering"] >= 2],
+diff --color -ru -x _ ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/run.py ponytail-bench/benchmarks/agentic/run.py
+--- ~/.claude/plugins/cache/ponytail/ponytail/4.10.0/benchmarks/agentic/run.py	2026-09-18 17:55:53
++++ ponytail-bench/benchmarks/agentic/run.py	2026-11-21 12:47:20
+@@ -29,7 +29,9 @@
+ from tasks import TASKS
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+-RUNS_DIR = Path(__file__).resolve().parent / "runs"
++# workspaces must live OUTSIDE this repo: Claude Code loads the repo-root AGENTS.md (the ponytail ruleset)
++# as project instructions for any cwd beneath it, which silently turns every arm into ponytail.
++RUNS_DIR = Path(os.environ["BENCH_RUNS"])
+ 
+ def _skill(rel): return (ROOT / rel).read_text(encoding="utf-8")
+ ARMS = {
+@@ -38,8 +40,10 @@
+     "caveman":        lambda: _skill("benchmarks/arms/caveman-SKILL.md"),
+     "yagni":          lambda: "Follow YAGNI principles.",
+     "yagni-oneliner": lambda: "Follow YAGNI principles, and prefer one-liner solutions.",
++    # bare SKILL.md (no plugin/hook), so always-on via --append-system-prompt; frontmatter stripped
++    "bunnyhug":       lambda: Path(os.environ["BUNNYHUG_SKILL"]).read_text(encoding="utf-8").split("---", 2)[2].strip(),
+ }
+-MODELS = {"haiku": "claude-haiku-4-5-20251001", "sonnet": "claude-sonnet-4-6", "opus": "claude-opus-4-8"}
++MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
+ 
+ # Skills are plugins activated by a SessionStart hook. To test exactly one at a time we exclude the
+ # user's globally-enabled plugins (--setting-sources project,local) and load one plugin from its

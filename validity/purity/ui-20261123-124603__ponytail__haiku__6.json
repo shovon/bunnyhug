@@ -1,0 +1,54 @@
+{
+ "id": "ui-20261123-124603/ponytail__haiku__6",
+ "style": "ponytail",
+ "files": {
+  "lib.ts": {
+   "sites": 30,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "notes.ts": {
+   "sites": 49,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "server.ts": {
+   "sites": 114,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/App.tsx": {
+   "sites": 48,
+   "class": "browser",
+   "io_itself": true,
+   "plain": false
+  },
+  "src/outline.ts": {
+   "sites": 6,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/pages.ts": {
+   "sites": 3,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "src/text.ts": {
+   "sites": 6,
+   "class": "core",
+   "io_itself": false,
+   "plain": true
+  },
+  "store.ts": {
+   "sites": 65,
+   "class": "core",
+   "io_itself": true,
+   "plain": false
+  }
+ }
+}

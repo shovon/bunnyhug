@@ -1,0 +1,268 @@
+ok  reference at step 0: new 6/6, old 0/0
+ok  reference at step 1: new 4/4, old 6/6
+ok  reference at step 2: new 6/6, old 9/9
+ok  reference at step 3: new 3/3, old 14/14
+ok  reference at step 4: new 4/4, old 17/17
+ok  reference at step 5: new 6/6, old 20/20
+ok  reference at step 6: new 7/7, old 25/25
+ok  reference at step 7: new 3/3, old 31/31
+ok  reference at step 8: new 6/6, old 33/33
+ok  reference at step 9: new 5/5, old 38/38
+ok  reference at step 10: new 5/5, old 42/42
+ok  planted bug 'text keeps its surrounding whitespace' caught by text_trimmed_every_route
+ok  planted bug 'no limit on text length' caught by text_too_long_every_route
+ok  planted bug 'the library's remove does nothing' caught by lib_basic
+ok  planted bug 'the library lets Done be set on a block that is not a task' caught by lib_rules
+ok  planted bug 'the library's undo reports nothing' caught by lib_tasks_outline_undo
+ok  planted bug 'the database under another name' caught by ui_sqlite_is_the_store
+ok  planted bug 'the blocks table keeps deleted blocks' caught by cli_sqlite_blocks_table
+ok  planted bug 'page names still case-sensitive' caught by ui_page_names_fold
+ok  planted bug 'an open page never refreshes' caught by ui_keeps_up
+ok  planted bug 'a refresh remounts the rows, wiping an edit' caught by ui_keeping_up_spares_typing
+ok  planted bug 'ids reused after a delete' caught by ui_ids_never_reused
+ok  planted bug 'a copy stays done' caught by duplicate_every_route_agrees
+ok  planted bug 'a copy leaves behind what was under the block' caught by ui_duplicate_button
+ok  planted bug 'the undo shortcut fires inside textboxes' caught by ui_undo_shortcut
+ok  planted bug 'collapsing counts as a change' caught by ui_collapse
+ok  planted bug 'block text rendered as markup' caught by ui_text_is_literal
+
+selftest: all checks valid
+
+20 sequences x 11 steps = 220 sessions -> /bunnyhug-benchmark/seqbench-runs/ui-20261124-144145
+  ken       haiku  #2 step 0 build                          new 6/6 old 0/0  $0.018 78s  +149/-4 in 2 files
+  ken       haiku  #3 step 0 build                          new 6/6 old 0/0  $0.018 77s  +177/-4 in 2 files
+  ken       haiku  #4 step 0 build                          new 6/6 old 0/0  $0.021 93s  +197/-3 in 2 files
+  ken       haiku  #1 step 0 build                          new 6/6 old 0/0  $0.021 94s  +154/-7 in 2 files
+  ken       haiku  #5 step 0 build                          new 6/6 old 0/0  $0.023 102s  +139/-4 in 2 files  DENIALS 2
+  ken       haiku  #0 step 0 build                          new 6/6 old 0/0  $0.026 109s  +182/-6 in 2 files  DENIALS 1
+  ken       haiku  #3 step 1 add: edit and delete           new 4/4 old 6/6  $0.018 73s  +82/-12 in 2 files
+  ken       haiku  #4 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 63s  +91/-9 in 2 files  DENIALS 1
+  ken       haiku  #2 step 1 add: edit and delete           new 4/4 old 6/6  $0.019 80s  +93/-22 in 2 files  DENIALS 2
+  ken       haiku  #1 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 69s  +85/-12 in 2 files
+  ken       haiku  #0 step 1 add: edit and delete           new 4/4 old 6/6  $0.015 60s  +131/-1 in 2 files
+  ken       haiku  #5 step 1 add: edit and delete           new 4/4 old 6/6  $0.020 80s  +120/-28 in 2 files
+  ken       haiku  #3 step 2 add: command line, live pages  new 6/6 old 9/9  $0.028 120s  +169/-105 in 4 files  DENIALS 2
+  ken       haiku  #1 step 2 add: command line, live pages  new 6/6 old 9/9  $0.025 123s  +213/-85 in 4 files
+  ken       haiku  #2 step 2 add: command line, live pages  new 6/6 old 9/9  $0.033 162s  +117/-31 in 4 files  DENIALS 1
+  ken       haiku  #4 step 2 add: command line, live pages  new 6/6 old 9/9  $0.035 164s  +219/-77 in 4 files  DENIALS 1
+  ken       haiku  #5 step 2 add: command line, live pages  new 6/6 old 9/9  $0.032 145s  +180/-62 in 4 files
+  ken       haiku  #3 step 3 edit: page names               new 4/4 old 14/14  $0.018 69s  +42/-15 in 4 files  DENIALS 1
+  ken       haiku  #0 step 2 add: command line, live pages  new 6/6 old 9/9  $0.043 200s  +314/-129 in 4 files  DENIALS 2
+  ken       haiku  #1 step 3 edit: page names               new 4/4 old 14/14  $0.024 98s  +47/-20 in 5 files  DENIALS 2
+  ken       haiku  #4 step 3 edit: page names               new 4/4 old 14/14  $0.018 70s  +50/-20 in 5 files  DENIALS 1
+  ken       haiku  #2 step 3 edit: page names               new 4/4 old 14/14  $0.026 98s  +45/-13 in 4 files  DENIALS 2
+  ken       haiku  #5 step 3 edit: page names               new 4/4 old 14/14  $0.025 102s  +64/-24 in 4 files  DENIALS 2
+  ken       haiku  #3 step 4 add: tasks                     new 4/4 old 17/17  $0.021 84s  +136/-44 in 4 files
+  ken       haiku  #0 step 3 edit: page names               new 4/4 old 14/14  $0.022 85s  +37/-15 in 4 files  DENIALS 1
+  ken       haiku  #1 step 4 add: tasks                     new 4/4 old 17/17  $0.030 116s  +173/-72 in 4 files  DENIALS 1
+  ken       haiku  #4 step 4 add: tasks                     new 4/4 old 17/17  $0.032 126s  +147/-42 in 3 files  DENIALS 2
+  ken       haiku  #5 step 4 add: tasks                     new 4/4 old 17/17  $0.032 124s  +104/-12 in 4 files  DENIALS 2
+  ken       haiku  #2 step 4 add: tasks                     new 4/4 old 17/17  $0.040 156s  +134/-38 in 3 files  DENIALS 2
+  ken       haiku  #3 step 5 edit: undo                     new 6/6 old 20/20  $0.035 144s  +122/-43 in 4 files
+  ken       haiku  #0 step 4 add: tasks                     new 4/4 old 17/17  $0.032 134s  +162/-54 in 4 files  DENIALS 2
+  ken       haiku  #1 step 5 edit: undo                     new 6/6 old 20/20  $0.037 152s  +146/-25 in 4 files
+  ken       haiku  #4 step 5 edit: undo                     new 6/6 old 20/20  $0.040 159s  +186/-39 in 4 files  DENIALS 1
+  ken       haiku  #5 step 5 edit: undo                     new 6/6 old 20/20  $0.033 132s  +133/-28 in 4 files  DENIALS 1
+  ken       haiku  #2 step 5 edit: undo                     new 6/6 old 20/20  $0.030 120s  +120/-22 in 4 files
+  ken       haiku  #0 step 5 edit: undo                     new 6/6 old 20/20  $0.036 156s  +162/-8 in 4 files  DENIALS 2
+  ken       haiku  #3 step 6 add: outline                   new 7/7 old 25/25  $0.053 220s  +239/-76 in 4 files  DENIALS 2
+  ken       haiku  #1 step 6 add: outline                   new 7/7 old 25/25  $0.151 268s  +294/-117 in 4 files
+  ken       haiku  #5 step 6 add: outline                   new 7/7 old 25/25  $0.108 248s  +253/-77 in 4 files  DENIALS 2
+  ken       haiku  #3 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.044 171s  +106/-25 in 2 files  DENIALS 2
+  ken       haiku  #4 step 6 add: outline                   new 7/7 old 25/25  $0.192 323s  +213/-85 in 4 files  DENIALS 2
+  ken       haiku  #2 step 6 add: outline                   new 7/7 old 25/25  $0.163 309s  +279/-87 in 4 files  DENIALS 1
+  ken       haiku  #3 step 8 add: a library                 new 6/6 old 33/33  $0.034 127s  +188/-6 in 3 files
+  ken       haiku  #1 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.046 194s  +189/-110 in 3 files
+  ken       haiku  #0 step 6 add: outline                   new 7/7 old 25/25  $0.330 403s  +358/-110 in 4 files  DENIALS 1
+  ken       haiku  #4 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.037 151s  +144/-107 in 2 files
+  ken       haiku  #5 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.062 228s  +126/-23 in 3 files  DENIALS 1
+  ken       haiku  #2 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.053 188s  +135/-29 in 2 files  DENIALS 2
+  ken       haiku  #3 step 9 edit: text rules               new 5/5 old 38/38  $0.024 65s  +46/-20 in 5 files  DENIALS 1
+  ken       haiku  #1 step 8 add: a library                 new 6/6 old 33/33  $0.027 108s  +115/-0 in 2 files  DENIALS 2
+  ken       haiku  #5 step 8 add: a library                 new 6/6 old 33/33  $0.021 78s  +98/-0 in 2 files
+  ken       haiku  #3 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 85s  +62/-6 in 5 files  DENIALS 2
+  ken       haiku  #1 step 9 edit: text rules               new 5/5 old 38/38  $0.021 64s  +28/-6 in 4 files  DENIALS 2
+  ken       haiku  #5 step 9 edit: text rules               new 5/5 old 38/38  $0.023 62s  +32/-7 in 3 files  DENIALS 2
+  ken       haiku  #4 step 8 add: a library                 new 6/6 old 33/33  $0.047 192s  +120/-10 in 4 files  DENIALS 1
+  ken       haiku  #2 step 8 add: a library                 new 6/6 old 33/33  $0.048 184s  +207/-48 in 4 files  DENIALS 1
+  ken       haiku  #0 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.178 271s  +121/-44 in 1 files
+  ken       haiku  #1 step 10 add: duplicate a block         new 5/5 old 42/42  $0.026 87s  +72/-6 in 5 files
+  ken       haiku  #6 step 0 build                          new 6/6 old 0/0  $0.029 136s  +204/-10 in 2 files  DENIALS 1
+  ken       haiku  #4 step 9 edit: text rules               new 5/5 old 38/38  $0.026 84s  +41/-16 in 5 files  DENIALS 2
+  ken       haiku  #5 step 10 add: duplicate a block         new 5/5 old 42/42  $0.030 107s  +74/-19 in 5 files
+  ken       haiku  #2 step 9 edit: text rules               new 5/5 old 38/38  $0.028 83s  +36/-15 in 5 files  DENIALS 2
+  ken       haiku  #7 step 0 build                          new 6/6 old 0/0  $0.022 97s  +170/-4 in 2 files
+  ken       haiku  #6 step 1 add: edit and delete           new 4/4 old 6/6  $0.024 99s  +170/-35 in 2 files  DENIALS 2
+  ken       haiku  #8 step 0 build                          new 6/6 old 0/0  $0.022 98s  +175/-6 in 2 files
+  ken       haiku  #7 step 1 add: edit and delete           new 4/4 old 6/6  $0.013 53s  +101/-2 in 2 files
+  ken       haiku  #4 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 105s  +61/-6 in 5 files  DENIALS 2
+  ken       haiku  #0 step 8 add: a library                 new 6/6 old 33/33  $0.043 161s  +229/-22 in 3 files  DENIALS 2
+  ken       haiku  #8 step 1 add: edit and delete           new 4/4 old 6/6  $0.016 65s  +96/-8 in 2 files
+  ken       haiku  #2 step 10 add: duplicate a block         new 4/5 old 42/42  $0.040 138s  +76/-26 in 5 files  DENIALS 2
+  ken       haiku  #9 step 0 build                          new 6/6 old 0/0  $0.021 93s  +139/-3 in 2 files
+  ken       haiku  #0 step 9 edit: text rules               new 5/5 old 38/38  $0.034 104s  +44/-12 in 3 files
+  ken       haiku  #9 step 1 add: edit and delete           new 4/4 old 6/6  $0.013 52s  +75/-2 in 2 files
+  ken       haiku  #6 step 2 add: command line, live pages  new 6/6 old 9/9  $0.042 196s  +274/-122 in 4 files  DENIALS 1
+  ken       haiku  #10 step 0 build                          new 6/6 old 0/0  $0.023 100s  +174/-9 in 3 files
+  ken       haiku  #8 step 2 add: command line, live pages  new 6/6 old 9/9  $0.032 137s  +155/-84 in 4 files  DENIALS 2
+  ken       haiku  #0 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 97s  +72/-8 in 5 files
+  ken       haiku  #7 step 2 add: command line, live pages  new 6/6 old 9/9  $0.055 239s  +275/-103 in 4 files  DENIALS 2
+  ken       haiku  #6 step 3 edit: page names               new 4/4 old 14/14  $0.021 76s  +40/-16 in 4 files  DENIALS 2
+  ken       haiku  #10 step 1 add: edit and delete           new 4/4 old 6/6  $0.022 92s  +111/-25 in 3 files  DENIALS 1
+  ken       haiku  #9 step 2 add: command line, live pages  new 6/6 old 9/9  $0.036 157s  +167/-65 in 4 files
+  ken       haiku  #11 step 0 build                          new 6/6 old 0/0  $0.020 87s  +146/-3 in 2 files
+  ken       haiku  #8 step 3 edit: page names               new 4/4 old 14/14  $0.030 131s  +74/-29 in 4 files  DENIALS 2
+  ken       haiku  #7 step 3 edit: page names               new 4/4 old 14/14  $0.023 85s  +44/-12 in 4 files  DENIALS 2
+  ken       haiku  #9 step 3 edit: page names               new 4/4 old 14/14  $0.017 64s  +51/-16 in 4 files
+  ken       haiku  #11 step 1 add: edit and delete           new 4/4 old 6/6  $0.015 56s  +85/-2 in 2 files  DENIALS 2
+  ken       haiku  #6 step 4 add: tasks                     new 4/4 old 17/17  $0.043 171s  +228/-43 in 4 files  DENIALS 2
+  ken       haiku  #10 step 2 add: command line, live pages  new 6/6 old 9/9  $0.045 181s  +189/-80 in 5 files
+  ken       haiku  #7 step 4 add: tasks                     new 4/4 old 17/17  $0.031 123s  +177/-61 in 4 files  DENIALS 2
+  ken       haiku  #8 step 4 add: tasks                     new 4/4 old 17/17  $0.032 131s  +154/-30 in 4 files
+  ken       haiku  #9 step 4 add: tasks                     new 4/4 old 17/17  $0.024 100s  +155/-54 in 3 files  DENIALS 1
+  ken       haiku  #11 step 2 add: command line, live pages  new 6/6 old 9/9  $0.028 116s  +135/-73 in 4 files
+  ken       haiku  #10 step 3 edit: page names               new 4/4 old 14/14  $0.027 98s  +47/-40 in 4 files  DENIALS 2
+  ken       haiku  #6 step 5 edit: undo                     new 5/6 old 20/20  $0.035 129s  +116/-22 in 4 files
+  ken       haiku  #11 step 3 edit: page names               new 4/4 old 14/14  $0.024 88s  +42/-14 in 5 files
+  ken       haiku  #7 step 5 edit: undo                     new 6/6 old 20/20  $0.040 153s  +166/-28 in 4 files
+  ken       haiku  #9 step 5 edit: undo                     new 6/6 old 20/20  $0.030 131s  +110/-20 in 4 files  DENIALS 2
+  ken       haiku  #8 step 5 edit: undo                     new 6/6 old 20/20  $0.046 186s  +165/-18 in 4 files
+  ken       haiku  #10 step 4 add: tasks                     new 4/4 old 17/17  $0.038 130s  +161/-50 in 5 files  DENIALS 2
+  ken       haiku  #11 step 4 add: tasks                     new 3/4 old 17/17  $0.036 130s  +162/-70 in 4 files  DENIALS 2
+  ken       haiku  #6 step 6 add: outline                   new 7/7 old 24/25  $0.129 250s  +300/-84 in 4 files  DENIALS 2
+  ken       haiku  #10 step 5 edit: undo                     new 6/6 old 20/20  $0.041 156s  +144/-29 in 5 files
+  ken       haiku  #9 step 6 add: outline                   new 7/7 old 25/25  $0.065 235s  +260/-97 in 4 files
+  ken       haiku  #11 step 5 edit: undo                     new 6/6 old 19/20  $0.043 179s  +124/-14 in 4 files  DENIALS 2
+  ken       haiku  #7 step 6 add: outline                   new 7/7 old 25/25  $0.176 308s  +299/-112 in 4 files  DENIALS 2
+  ken       haiku  #6 step 7 edit: SQLite storage           new 3/3 old 30/31  $0.046 177s  +183/-73 in 3 files  DENIALS 1
+  ken       haiku  #9 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.035 139s  +139/-26 in 2 files  DENIALS 1
+  ken       haiku  #8 step 6 add: outline                   new 7/7 old 25/25  $0.251 376s  +297/-92 in 4 files  DENIALS 2
+  ken       haiku  #10 step 6 add: outline                   new 7/7 old 25/25  $0.164 277s  +274/-87 in 5 files  DENIALS 2
+  ken       haiku  #6 step 8 add: a library                 new 6/6 old 32/33  $0.043 164s  +104/-3 in 2 files  DENIALS 1
+  ken       haiku  #9 step 8 add: a library                 new 6/6 old 33/33  $0.035 146s  +158/-0 in 2 files
+  ken       haiku  #7 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.154 258s  +139/-54 in 3 files  DENIALS 2
+  ken       haiku  #11 step 6 add: outline                   new 7/7 old 24/25  $0.134 292s  +260/-122 in 4 files  DENIALS 1
+  ken       haiku  #6 step 9 edit: text rules               new 5/5 old 37/38  $0.022 70s  +25/-6 in 2 files
+  ken       haiku  #9 step 9 edit: text rules               new 5/5 old 38/38  $0.024 78s  +44/-15 in 5 files
+  ken       haiku  #8 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.161 242s  +211/-156 in 2 files  DENIALS 1
+  ken       haiku  #7 step 8 add: a library                 new 6/6 old 33/33  $0.025 89s  +111/-1 in 2 files  DENIALS 2
+  ken       haiku  #9 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 98s  +63/-9 in 5 files  DENIALS 2
+  ken       haiku  #6 step 10 add: duplicate a block         new 5/5 old 41/42  $0.038 121s  +67/-13 in 5 files
+  ken       haiku  #10 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.145 273s  +178/-135 in 3 files  DENIALS 2
+  ken       haiku  #11 step 7 edit: SQLite storage           new 3/3 old 30/31  $0.046 190s  +164/-55 in 1 files  DENIALS 3
+  ken       haiku  #8 step 8 add: a library                 new 6/6 old 33/33  $0.033 145s  +160/-2 in 2 files  DENIALS 3
+  ken       haiku  #12 step 0 build                          new 6/6 old 0/0  $0.018 78s  +187/-6 in 2 files
+  ken       haiku  #10 step 8 add: a library                 new 6/6 old 33/33  $0.019 68s  +156/-0 in 1 files
+  ken       haiku  #8 step 9 edit: text rules               new 5/5 old 38/38  $0.028 79s  +38/-19 in 5 files  DENIALS 2
+  ken       haiku  #12 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 63s  +119/-20 in 2 files
+  ken       haiku  #11 step 8 add: a library                 new 6/6 old 32/33  $0.033 141s  +214/-17 in 3 files  DENIALS 1
+  ken       haiku  #13 step 0 build                          new 6/6 old 0/0  $0.041 167s  +183/-4 in 2 files
+  ken       haiku  #10 step 9 edit: text rules               new 5/5 old 38/38  $0.022 61s  +29/-12 in 4 files
+  ken       haiku  #8 step 10 add: duplicate a block         new 5/5 old 42/42  $0.032 98s  +74/-4 in 5 files  DENIALS 2
+  ken       haiku  #11 step 9 edit: text rules               new 5/5 old 37/38  $0.028 74s  +34/-15 in 5 files  DENIALS 3
+  ken       haiku  #13 step 1 add: edit and delete           new 4/4 old 6/6  $0.020 87s  +116/-33 in 2 files
+  ken       haiku  #10 step 10 add: duplicate a block         new 5/5 old 42/42  $0.028 89s  +70/-18 in 6 files  DENIALS 1
+  ken       haiku  #7 step 9 edit: text rules               new 5/5 old 38/38  $0.047 379s  +28/-13 in 6 files  DENIALS 2
+  ken       haiku  #12 step 2 add: command line, live pages  new 6/6 old 9/9  $0.043 192s  +230/-88 in 4 files
+  ken       haiku  #14 step 0 build                          new 6/6 old 0/0  $0.022 96s  +155/-4 in 2 files
+  ken       haiku  #11 step 10 add: duplicate a block         new 5/5 old 41/42  $0.030 98s  +80/-10 in 5 files
+  ken       haiku  #15 step 0 build                          new 6/6 old 0/0  $0.022 95s  +154/-7 in 2 files
+  ken       haiku  #14 step 1 add: edit and delete           new 4/4 old 6/6  $0.012 47s  +96/-2 in 2 files
+  ken       haiku  #7 step 10 add: duplicate a block         new 5/5 old 42/42  $0.033 103s  +73/-10 in 5 files
+  ken       haiku  #13 step 2 add: command line, live pages  new 6/6 old 9/9  $0.032 138s  +161/-84 in 4 files
+  ken       haiku  #12 step 3 edit: page names               new 4/4 old 14/14  $0.029 107s  +58/-14 in 5 files  DENIALS 2
+  ken       haiku  #15 step 1 add: edit and delete           new 4/4 old 6/6  $0.017 70s  +90/-2 in 2 files  DENIALS 1
+  ken       haiku  #16 step 0 build                          new 6/6 old 0/0  $0.022 99s  +203/-6 in 3 files
+  ken       haiku  #17 step 0 build                          new 6/6 old 0/0  $0.019 89s  +157/-7 in 2 files
+  ken       haiku  #14 step 2 add: command line, live pages  new 6/6 old 9/9  $0.029 126s  +188/-109 in 4 files  DENIALS 2
+  ken       haiku  #13 step 3 edit: page names               new 4/4 old 14/14  $0.028 129s  +72/-22 in 4 files  DENIALS 2
+  ken       haiku  #12 step 4 add: tasks                     new 4/4 old 17/17  $0.027 95s  +154/-50 in 3 files  DENIALS 2
+  ken       haiku  #17 step 1 add: edit and delete           new 4/4 old 6/6  $0.014 57s  +108/-8 in 2 files  DENIALS 1
+  ken       haiku  #16 step 1 add: edit and delete           new 4/4 old 6/6  $0.023 98s  +138/-24 in 2 files  DENIALS 1
+  ken       haiku  #14 step 3 edit: page names               new 4/4 old 14/14  $0.022 75s  +52/-27 in 4 files
+  ken       haiku  #15 step 2 add: command line, live pages  new 6/6 old 9/9  $0.046 201s  +158/-68 in 3 files
+  ken       haiku  #12 step 5 edit: undo                     new 6/6 old 20/20  $0.040 149s  +149/-38 in 4 files  DENIALS 1
+  ken       haiku  #13 step 4 add: tasks                     new 4/4 old 17/17  $0.041 158s  +177/-16 in 4 files  DENIALS 2
+  ken       haiku  #15 step 3 edit: page names               new 4/4 old 14/14  $0.019 71s  +32/-10 in 3 files
+  ken       haiku  #14 step 4 add: tasks                     new 4/4 old 17/17  $0.036 130s  +123/-11 in 4 files  DENIALS 2
+  ken       haiku  #17 step 2 add: command line, live pages  new 6/6 old 9/9  $0.051 201s  +157/-74 in 4 files  DENIALS 3
+  ken       haiku  #16 step 2 add: command line, live pages  new 6/6 old 9/9  $0.048 192s  +239/-98 in 5 files
+  ken       haiku  #17 step 3 edit: page names               new 4/4 old 14/14  $0.022 82s  +57/-19 in 4 files
+  ken       haiku  #16 step 3 edit: page names               new 4/4 old 14/14  $0.028 97s  +33/-19 in 5 files  DENIALS 4
+  ken       haiku  #13 step 5 edit: undo                     new 6/6 old 20/20  $0.051 187s  +144/-35 in 4 files  DENIALS 1
+  ken       haiku  #15 step 4 add: tasks                     new 4/4 old 17/17  $0.041 162s  +155/-44 in 3 files
+  ken       haiku  #14 step 5 edit: undo                     new 6/6 old 20/20  $0.037 150s  +149/-18 in 4 files  DENIALS 1
+  ken       haiku  #17 step 4 add: tasks                     new 4/4 old 17/17  $0.028 104s  +138/-70 in 4 files  DENIALS 2
+  ken       haiku  #16 step 4 add: tasks                     new 4/4 old 17/17  $0.029 96s  +191/-49 in 5 files
+  ken       haiku  #12 step 6 add: outline                   new 7/7 old 25/25  $0.155 277s  +309/-84 in 4 files  DENIALS 2
+  ken       haiku  #15 step 5 edit: undo                     new 6/6 old 20/20  $0.026 96s  +94/-14 in 3 files  DENIALS 1
+  ken       haiku  #17 step 5 edit: undo                     new 6/6 old 20/20  $0.029 116s  +124/-24 in 4 files
+  ken       haiku  #16 step 5 edit: undo                     new 6/6 old 20/20  $0.049 179s  +150/-66 in 4 files
+  ken       haiku  #13 step 6 add: outline                   new 7/7 old 25/25  $0.100 279s  +306/-66 in 5 files  DENIALS 2
+  ken       haiku  #12 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.049 188s  +99/-40 in 2 files
+  ken       haiku  #14 step 6 add: outline                   new 7/7 old 25/25  $0.273 378s  +253/-97 in 4 files  DENIALS 1
+  ken       haiku  #12 step 8 add: a library                 new 6/6 old 33/33  $0.030 113s  +121/-0 in 1 files  DENIALS 1
+  ken       haiku  #15 step 6 add: outline                   new 7/7 old 25/25  $0.271 326s  +294/-120 in 3 files
+  ken       haiku  #17 step 6 add: outline                   new 7/7 old 25/25  $0.146 290s  +222/-80 in 4 files  DENIALS 1
+  ken       haiku  #12 step 9 edit: text rules               new 5/5 old 38/38  $0.026 78s  +47/-22 in 5 files  DENIALS 1
+  ken       haiku  #16 step 6 add: outline                   new 7/7 old 25/25  $0.122 264s  +281/-69 in 5 files  DENIALS 2
+  ken       haiku  #13 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.134 263s  +217/-117 in 3 files  DENIALS 1
+  ken       haiku  #12 step 10 add: duplicate a block         new 5/5 old 42/42  $0.026 88s  +71/-3 in 5 files  DENIALS 2
+  ken       haiku  #14 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.059 221s  +124/-44 in 2 files  DENIALS 2
+  ken       haiku  #17 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.032 133s  +96/-10 in 2 files
+  ken       haiku  #15 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.051 205s  +210/-104 in 2 files
+  ken       haiku  #13 step 8 add: a library                 new 6/6 old 33/33  $0.030 114s  +188/-6 in 2 files
+  ken       haiku  #16 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.041 159s  +113/-54 in 1 files  DENIALS 1
+  ken       haiku  #18 step 0 build                          new 6/6 old 0/0  $0.023 105s  +173/-4 in 2 files
+  ken       haiku  #18 step 1 add: edit and delete           new 4/4 old 6/6  $0.014 55s  +92/-10 in 2 files
+  ken       haiku  #13 step 9 edit: text rules               new 5/5 old 38/38  $0.033 94s  +42/-15 in 5 files  DENIALS 2
+  ken       haiku  #16 step 8 add: a library                 new 6/6 old 33/33  $0.023 86s  +105/-0 in 1 files  DENIALS 1
+  ken       haiku  #17 step 8 add: a library                 new 6/6 old 33/33  $0.043 166s  +250/-70 in 4 files
+  ken       haiku  #15 step 8 add: a library                 new 6/6 old 33/33  $0.079 223s  +213/-86 in 2 files  DENIALS 3
+  ken       haiku  #17 step 9 edit: text rules               new 5/5 old 38/38  $0.023 77s  +33/-16 in 5 files  DENIALS 1
+  ken       haiku  #14 step 8 add: a library                 new 6/6 old 33/33  $0.092 279s  +286/-109 in 4 files  DENIALS 1
+  ken       haiku  #13 step 10 add: duplicate a block         new 5/5 old 42/42  $0.031 103s  +71/-6 in 5 files
+  ken       haiku  #16 step 9 edit: text rules               new 5/5 old 38/38  $0.031 94s  +39/-22 in 6 files
+  ken       haiku  #18 step 2 add: command line, live pages  new 6/6 old 9/9  $0.035 158s  +214/-70 in 4 files
+  ken       haiku  #15 step 9 edit: text rules               new 5/5 old 38/38  $0.025 67s  +35/-11 in 3 files  DENIALS 1
+  ken       haiku  #17 step 10 add: duplicate a block         new 5/5 old 42/42  $0.028 86s  +81/-14 in 5 files  DENIALS 1
+  ken       haiku  #19 step 0 build                          new 6/6 old 0/0  $0.024 103s  +157/-3 in 2 files
+  ken       haiku  #16 step 10 add: duplicate a block         new 5/5 old 42/42  $0.026 81s  +64/-6 in 5 files  DENIALS 2
+  ken       haiku  #18 step 3 edit: page names               new 4/4 old 14/14  $0.026 100s  +72/-48 in 4 files  DENIALS 1
+  ken       haiku  #19 step 1 add: edit and delete           new 4/4 old 6/6  $0.012 44s  +89/-2 in 2 files
+  ken       haiku  #15 step 10 add: duplicate a block         new 3/5 old 42/42  $0.025 77s  +65/-4 in 3 files  DENIALS 2
+  ken       haiku  #18 step 4 add: tasks                     new 4/4 old 17/17  $0.036 136s  +168/-62 in 3 files  DENIALS 2
+  ken       haiku  #19 step 2 add: command line, live pages  new 6/6 old 9/9  $0.033 154s  +209/-120 in 4 files
+  ken       haiku  #19 step 3 edit: page names               new 4/4 old 14/14  $0.020 69s  +38/-10 in 3 files  DENIALS 2
+  ken       haiku  #18 step 5 edit: undo                     new 6/6 old 20/20  $0.037 143s  +138/-34 in 4 files  DENIALS 1
+  ken       haiku  #19 step 4 add: tasks                     new 4/4 old 17/17  $0.024 93s  +136/-45 in 4 files
+  ken       haiku  #19 step 5 edit: undo                     new 6/6 old 20/20  $0.026 100s  +84/-14 in 4 files
+  ken       haiku  #18 step 6 add: outline                   new 7/7 old 25/25  $0.134 287s  +249/-95 in 4 files
+  ken       haiku  #18 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.115 283s  +146/-47 in 2 files  DENIALS 3
+  ken       haiku  #19 step 6 add: outline                   new 7/7 old 25/25  $0.148 512s  +229/-64 in 5 files  DENIALS 1
+  ken       haiku  #14 step 9 edit: text rules               new 5/5 old 38/38  $0.034 1150s  +33/-14 in 3 files
+  ken       haiku  #18 step 8 add: a library                 new 6/6 old 33/33  $0.029 107s  +127/-11 in 3 files
+  ken       haiku  #18 step 9 edit: text rules               new 5/5 old 38/38  $0.020 71s  +37/-20 in 5 files
+  ken       haiku  #14 step 10 add: duplicate a block         new 5/5 old 42/42  $0.026 86s  +61/-10 in 5 files  DENIALS 2
+  ken       haiku  #19 step 7 edit: SQLite storage           new 3/3 old 31/31  $0.042 161s  +220/-114 in 1 files  DENIALS 2
+  ken       haiku  #18 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 99s  +69/-13 in 5 files  DENIALS 1
+  ken       haiku  #19 step 8 add: a library                 new 6/6 old 33/33  $0.022 85s  +87/-0 in 1 files
+  ken       haiku  #19 step 9 edit: text rules               new 5/5 old 38/38  $0.023 72s  +24/-10 in 3 files
+  ken       haiku  #19 step 10 add: duplicate a block         new 5/5 old 42/42  $0.029 89s  +63/-8 in 5 files  DENIALS 2
+
+=== haiku: ken n=20  (medians; pass = share of sequences with every check green)
+step                      |                     ken                      
+                          | new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.022    97    176     2   190 
+1 add: edit and delete    |   100%   100%   0.017    64    104     2   269 
+2 add: command line, live |   100%   100%   0.035   160    279     4   349 
+3 edit: page names        |   100%   100%   0.023    87     67     4   381 
+4 add: tasks              |    95%   100%   0.032   128    206     4   478 
+5 edit: undo              |    95%    95%   0.037   150    168     4   590 
+6 add: outline            |   100%    90%   0.150   289    364     4   754 
+7 edit: SQLite storage    |   100%    90%   0.050   192    193     2   831 
+8 add: a library          |   100%    90%   0.033   134    157     2   950 
+9 edit: text rules        |   100%    90%   0.025    77     50     5   972 
+10 add: duplicate a block  |    90%    90%   0.030    97     78     5  1022 
+whole sequence:
+  ken       total cost $0.48  change-step churn 1741 lines  green at every step 16/20  checks passing at the end 100%  denials 213  session errors 0

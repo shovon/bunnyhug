@@ -1,0 +1,50 @@
+{
+  "nextId": 2,
+  "pages": {
+    "Inbox": [
+      {
+        "id": "1",
+        "text": "buy milk"
+      }
+    ]
+  },
+  "history": [
+    {
+      "kind": "add",
+      "page": "Inbox",
+      "id": "1"
+    },
+    {
+      "kind": "task",
+      "page": "Inbox",
+      "id": "1",
+      "task": null
+    },
+    {
+      "kind": "done",
+      "page": "Inbox",
+      "id": "1",
+      "done": false
+    },
+    {
+      "kind": "done",
+      "page": "Inbox",
+      "id": "1",
+      "done": true
+    },
+    {
+      "kind": "done",
+      "page": "Inbox",
+      "id": "1",
+      "done": false
+    },
+    {
+      "kind": "task",
+      "page": "Inbox",
+      "id": "1",
+      "task": {
+        "done": true
+      }
+    }
+  ]
+}

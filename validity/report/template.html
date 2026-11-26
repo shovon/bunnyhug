@@ -1,0 +1,376 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Judging the Judges</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* layout: one reading column; each section opens with its finding, then the chart or table that supports it */
+:root {
+  --bg: #fcfcfb; --fg: #1b1a18; --muted: #5f5c57; --line: #e4e1db; --panel: #ffffff; --grid: #ebe8e2; --axis: #b9b5ad; --band: #f1efea;
+  --c-bunnyhug: #2a78d6; --c-ponytail: #eb6834; --c-ken: #1baf7a; --c-baseline: #6f6a64;
+  --good: #0a7d0a; --warn: #8a5d00; --bad: #c23333; --good-bg: #e7f4e7; --warn-bg: #fbf0d6; --bad-bg: #fae6e6;
+  --text: "Inter", system-ui, sans-serif; --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1a1a19; --fg: #f0efec; --muted: #b5b3aa; --line: #34332f; --panel: #242422; --grid: #2c2b28; --axis: #5d5b55; --band: #252523;
+  --c-bunnyhug: #3987e5; --c-ponytail: #d95926; --c-ken: #199e70; --c-baseline: #c9c5bf;
+  --good: #4fc24f; --warn: #e3b043; --bad: #ef7f7f; --good-bg: #17301a; --warn-bg: #35290f; --bad-bg: #3a1c1c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #1a1a19; --fg: #f0efec; --muted: #b5b3aa; --line: #34332f; --panel: #242422; --grid: #2c2b28; --axis: #5d5b55; --band: #252523;
+  --c-bunnyhug: #3987e5; --c-ponytail: #d95926; --c-ken: #199e70; --c-baseline: #c9c5bf;
+  --good: #4fc24f; --warn: #e3b043; --bad: #ef7f7f; --good-bg: #17301a; --warn-bg: #35290f; --bad-bg: #3a1c1c; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 16px; line-height: 1.55; }
+.page { max-width: 860px; margin: 0 auto; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 52px; }
+header, section, .block { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+section { gap: 26px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 3vw, 26px); line-height: 1.2; margin: 0; padding-top: 22px; border-top: 1px solid var(--line); text-wrap: balance; }
+h3 { font-size: 17px; font-weight: 600; line-height: 1.35; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: clamp(17px, 2vw, 19px); }
+.cap, .keys { font-size: 13.5px; color: var(--muted); max-width: 74ch; }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
+.keys li { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.ring { background: var(--bg); box-shadow: inset 0 0 0 2px var(--fg); }
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+td.t, th.t { text-align: left; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.chip.good { color: var(--good); background: var(--good-bg); } .chip.warn { color: var(--warn); background: var(--warn-bg); } .chip.bad { color: var(--bad); background: var(--bad-bg); }
+.chip.wait { color: var(--muted); background: var(--band); }
+.chart { position: relative; min-width: 0; }
+.facets { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 28px; }
+svg.c { display: block; width: 100%; height: auto; overflow: visible; font-variant-numeric: tabular-nums; }
+svg.c text { font-family: var(--text); font-size: 12.5px; fill: var(--fg); }
+svg.c .facet { font-size: 13px; font-weight: 600; }
+svg.c .tick { font-size: 11.5px; fill: var(--muted); }
+svg.c .grid { stroke: var(--grid); stroke-width: 1; fill: none; }
+svg.c .axis { stroke: var(--axis); stroke-width: 1; fill: none; }
+svg.c .hit { fill: transparent; }
+.tip { position: absolute; z-index: 2; pointer-events: none; max-width: 270px; padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgb(0 0 0 / 0.14); font-size: 12.5px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.tip b { display: block; } .tip span { display: block; color: var(--muted); }
+.lol { display: flex; flex-direction: column; }
+.lol-row { display: grid; grid-template-columns: minmax(0, 1fr) 250px 92px; gap: 6px 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.lol-head { font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--axis); }
+.lol-name b { font-weight: 600; text-transform: capitalize; } .lol-name span { display: block; font-size: 13.5px; color: var(--muted); }
+.lol-val { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); } .lol-val b { color: var(--fg); font-weight: 600; }
+@media (max-width: 640px) { .lol-row { grid-template-columns: minmax(0, 1fr) 84px; } .lol-name { grid-column: 1 / -1; } .lol-head .lol-name { display: none; } }
+details { border-top: 1px solid var(--line); padding-top: 16px; } summary { cursor: pointer; font-weight: 600; }
+details ul { margin: 12px 0 0; padding-left: 20px; max-width: 74ch; display: flex; flex-direction: column; gap: 8px; }
+.block > ul:not(.keys) { margin: 0; padding-left: 20px; max-width: 68ch; display: flex; flex-direction: column; gap: 8px; }
+code { font-size: 0.9em; }
+</style>
+
+<main class="page">
+  <header>
+    <h1>Judging the judges</h1>
+    <!--LEDE-->
+    <ul class="keys" aria-label="Colour of each style">
+      <li><i class="sw" style="background:var(--c-bunnyhug)"></i>Bunnyhug</li>
+      <li><i class="sw" style="background:var(--c-ponytail)"></i>Ponytail</li>
+      <li><i class="sw" style="background:var(--c-ken)"></i>Ken</li>
+      <li><i class="sw" style="background:var(--c-baseline)"></i>Baseline: Claude Code with no skill</li>
+    </ul>
+  </header>
+
+  <section id="verdict">
+    <h2>The verdict, criterion by criterion</h2>
+    <div class="scroll"><table id="verdict-table">
+      <thead><tr><th>Criterion</th><th class="t">Does the score follow what it is about?</th><th class="t">What was measured</th></tr></thead>
+      <tbody><!--VERDICT--></tbody>
+    </table></div>
+    <!--VERDICT-CAP-->
+  </section>
+
+  <section id="repeat">
+    <h2>Does the earlier result hold on other builds?</h2>
+    <!--REPEAT-->
+    <div class="block">
+      <h3 id="repeat-h"></h3>
+      <ul class="keys" aria-label="Rank given by the judge"><li><i class="sw" style="background:var(--fg);border-radius:2px"></i>ranked first</li><li><i class="sw" style="background:var(--fg);opacity:.62;border-radius:2px"></i>second</li><li><i class="sw" style="background:var(--fg);opacity:.36;border-radius:2px"></i>third</li><li><i class="sw" style="background:var(--fg);opacity:.16;border-radius:2px"></i>last</li></ul>
+      <div class="chart" data-chart="ranks"></div>
+      <p class="cap">Share of asks in which each style's build was ranked first, second, third and last. Each ask shows one judge four builds, one per style, under labels A to D; twenty different sets of builds, each asked once of each judge. The order shown rotates so every style holds every label five times.</p>
+    </div>
+    <div class="block">
+      <h3>The scores, averaged over those asks</h3>
+      <div class="scroll"><table id="scores-table"></table></div>
+      <p class="cap">Mean score out of 10 over both judges' asks. A score only means something beside the other builds in the same prompt.</p>
+    </div>
+  </section>
+
+  <section id="follow">
+    <h2>Does each score follow the thing it is about?</h2>
+    <!--FOLLOW-->
+    <div class="block">
+      <ul class="keys" aria-label="Marks in the chart"><li><i class="sw" style="background:var(--fg)"></i>across all 80 builds</li><li><i class="sw ring"></i>among builds of the same style</li><li><i class="sw" style="background:var(--band);border-radius:2px;width:18px;box-shadow:inset 0 0 0 1px var(--line)"></i>could be chance</li></ul>
+      <div class="lol" id="lol"></div>
+      <p class="cap">Rank correlation between a build's score and a measurement of the same build, signed so that right of the centre line means the score moves the way the criterion claims. A dot inside the shaded band is no stronger than chance would give for that many builds. The filled dot uses each build's scores from the mixed prompts, so it also carries the differences between styles. The ring uses the prompts that hold four builds of one style, each score taken relative to its own prompt, and asks whether the judge can tell those builds apart. For lines of test code there is no claimed direction: right means more test code, higher score.</p>
+    </div>
+    <div class="block">
+      <h3 id="robust-h"></h3>
+      <div class="scroll"><table id="robust-table"></table></div>
+      <!--ROBUST-CAP-->
+    </div>
+  </section>
+
+  <section id="maintain">
+    <h2>What a neutral maintainer paid</h2>
+    <!--MAINTAIN-->
+    <div class="block">
+      <h3 id="m-cost-h"></h3>
+      <div class="chart" data-chart="strip" data-key="m_cost" data-fmt="usd3" data-label="Cost of the five changes"></div>
+      <p class="cap">Each dot is one repository: the cost of five sessions, one per ticket, by Haiku with no skill. Seven repositories per style, all of them builds in which no check had found a fault.</p>
+    </div>
+    <div class="block">
+      <h3 id="m-lines-h"></h3>
+      <div class="chart" data-chart="strip" data-key="m_lines" data-fmt="int" data-label="Source lines changed by the five changes"></div>
+      <p class="cap">Source lines added or removed over the five tickets, tests not counted.</p>
+    </div>
+    <div class="block">
+      <h3 id="m-table-h"></h3>
+      <div class="scroll"><table id="m-table"></table></div>
+      <!--MAINTAIN-CAP-->
+    </div>
+  </section>
+
+  <section id="opus-built">
+    <h2>The same test on Opus-built code</h2>
+    <!--OPUS-->
+    <div class="block">
+      <h3 id="o-h-h"></h3>
+      <div class="chart" data-chart="strip" data-src="opus_repos" data-key="h_cost" data-fmt="usd3" data-label="Cost of the five changes, Haiku as maintainer"></div>
+      <p class="cap">Each dot is one Opus-built repository: the cost of five sessions by Haiku with no skill.</p>
+    </div>
+    <div class="block">
+      <h3 id="o-o-h"></h3>
+      <div class="chart" data-chart="strip" data-src="opus_repos" data-key="o_cost" data-fmt="usd2" data-label="Cost of the five changes, Opus as maintainer"></div>
+      <p class="cap">The same repositories and tickets with Opus, no skill, as the maintainer.</p>
+    </div>
+    <div class="block">
+      <div class="scroll"><table id="o-table"></table></div>
+      <!--OPUS-CAP-->
+    </div>
+  </section>
+
+  <section id="bugs">
+    <h2>Planted bugs: what the tests and the type check catch</h2>
+    <!--BUGS-->
+    <div class="block" id="bugs-core">
+      <h3 id="b-core-h"></h3>
+      <div class="chart" data-chart="strip" data-key="core_catch_t" data-fmt="pct" data-label="Planted bugs caught by tests or the type check, outside browser code" data-max="100"></div>
+      <p class="cap">Each dot is one Haiku-built repository: of 25 one-token changes to code that runs without a browser, the share its own tests or its own type check caught.</p>
+    </div>
+    <div class="block" id="bugs-browser">
+      <h3 id="b-browser-h"></h3>
+      <div class="chart" data-chart="strip" data-key="browser_catch_t" data-fmt="pct" data-label="Planted bugs caught by tests or the type check, browser code" data-max="100"></div>
+      <p class="cap">The same for 15 changes to code that only the browser bundle runs. No style wrote a test that renders a component, so nearly everything caught here is caught by the type check.</p>
+    </div>
+    <div class="block">
+      <h3>Haiku builds: tests alone against tests or the type check</h3>
+      <div class="scroll"><table id="b-table"></table></div>
+    </div>
+    <div class="block">
+      <h3 id="b-reach-h"></h3>
+      <div class="scroll"><table id="b-reach"></table></div>
+      <!--REACH-CAP-->
+    </div>
+    <div class="block">
+      <h3 id="b-opus-h"></h3>
+      <div class="scroll"><table id="b-opus"></table></div>
+      <!--BUGS-OPUS-CAP-->
+    </div>
+  </section>
+
+  <section id="regress">
+    <h2>Regressions: did a later change break what already worked?</h2>
+    <!--REGRESS-->
+  </section>
+
+  <section id="plain">
+    <h2>How much of the code could a plain unit test reach?</h2>
+    <!--PLAIN-->
+  </section>
+
+  <section id="guided">
+    <h2>Scattered edits: guided or unguided?</h2>
+    <!--GUIDED-->
+  </section>
+
+  <section id="coverage">
+    <h2>The coverage rule: what does enforcing unit tests cost, and buy?</h2>
+    <!--COVERAGE-->
+  </section>
+
+  <section id="when">
+    <h2>When would Bunnyhug be worth what it costs?</h2>
+    <!--WHEN-->
+  </section>
+
+  <section id="quiz">
+    <h2>The reading quiz</h2>
+    <!--QUIZ-->
+    <div class="scroll"><table id="quiz-table"></table></div>
+    <p class="cap">One read-only Haiku session per repository answered fourteen questions about the code without seeing the brief. Seven repositories per style.</p>
+  </section>
+
+  <section id="predictions">
+    <h2>Predictions written beforehand</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Prediction</th><th class="t">Outcome</th><th class="t">What happened</th></tr></thead>
+      <tbody><!--PREDICTIONS--></tbody>
+    </table></div>
+    <p class="cap">Each prediction was written into the benchmark's README before the experiment it concerns ran. Three sets were written after a trial on one or two repositories, and the README says so.</p>
+  </section>
+
+  <details>
+    <summary>How this was done, and its limits</summary>
+    <ul><!--NOTES--></ul>
+  </details>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function () {
+  const D = /*DATA*/null;
+  const STYLES = D.styles, NAME = D.names, COLOR = (s) => 'var(--c-' + s + ')';
+  const FMT = {int: d3.format(',.0f'), d1: d3.format('.1f'), d2: d3.format('.2f'), usd3: (v) => '$' + d3.format('.3f')(v), usd2: (v) => '$' + d3.format('.2f')(v), pct: (v) => d3.format('.0f')(v) + '%'};
+  const TICK = {int: d3.format(',.0f'), usd3: (v) => '$' + String(+v.toPrecision(2)), usd2: (v) => '$' + String(+v.toPrecision(2)), pct: (v) => v + '%'};
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  function makeTip(host) {
+    const tip = el('div', 'tip'); tip.hidden = true; host.appendChild(tip);
+    return {show(ev, title, lines) {
+      tip.replaceChildren(el('b', '', title), ...lines.map((l) => el('span', '', l))); tip.hidden = false;
+      const b = host.getBoundingClientRect();
+      tip.style.left = Math.max(0, Math.min(ev.clientX - b.left + 14, b.width - tip.offsetWidth - 2)) + 'px';
+      tip.style.top = (ev.clientY - b.top + 18) + 'px';
+    }, hide() { tip.hidden = true; }};
+  }
+  function textW(svg, str, cls) { const t = svg.append('text').attr('class', cls || null).text(str); const w = t.node().getComputedTextLength() || String(str).length * 6.8; t.remove(); return w; }
+
+  // one row per style, one dot per repository
+  function strip(host) {
+    const key = host.dataset.key, fmt = FMT[host.dataset.fmt], tick = TICK[host.dataset.fmt];
+    const groups = STYLES.map((s) => ({s: s, v: (D[host.dataset.src || 'repos'] || []).filter((r) => r.style === s && r[key] != null).map((r) => r[key])})).filter((g) => g.v.length);
+    host.replaceChildren();
+    if (!groups.length) return host.appendChild(el('p', 'cap', 'Not measured yet.'));
+    const tip = makeTip(host), W = host.clientWidth || 600;
+    const svg = d3.select(host).append('svg').attr('class', 'c').attr('role', 'img').attr('aria-label', host.dataset.label + ', by the style that built the repository');
+    const val = (g) => 'mean ' + fmt(d3.mean(g.v));
+    const labW = d3.max(groups, (g) => textW(svg, NAME[g.s])), valW = d3.max(groups, (g) => textW(svg, val(g)));
+    const m = {t: 8, l: Math.ceil(labW) + 14, r: Math.ceil(valW) + 16, b: 24}, rh = 30, H = m.t + groups.length * rh + m.b;
+    svg.attr('viewBox', '0 0 ' + W + ' ' + H);
+    const x = d3.scaleLinear().domain([0, +host.dataset.max || d3.max(groups, (g) => d3.max(g.v))]).range([m.l, Math.max(m.l + 40, W - m.r)]);
+    if (!host.dataset.max) x.nice(4);
+    const ticks = x.ticks(Math.max(2, Math.min(5, Math.floor((W - m.l - m.r) / 64))));
+    const gr = svg.append('g');
+    gr.selectAll('line').data(ticks).join('line').attr('class', (t) => t === 0 ? 'axis' : 'grid').attr('x1', (t) => x(t)).attr('x2', (t) => x(t)).attr('y1', m.t - 2).attr('y2', H - m.b + 2);
+    gr.selectAll('text').data(ticks).join('text').attr('class', 'tick').attr('text-anchor', 'middle').attr('x', (t) => x(t)).attr('y', H - m.b + 17).text((t) => tick(t));
+    const row = svg.append('g').selectAll('g').data(groups).join('g').attr('transform', (g, i) => 'translate(0,' + (m.t + i * rh) + ')');
+    row.append('text').attr('x', 0).attr('y', rh / 2 + 4).text((g) => NAME[g.s]);
+    row.each(function (g) {
+      const s = d3.select(this);
+      s.append('line').attr('x1', x(d3.min(g.v))).attr('x2', x(d3.max(g.v))).attr('y1', rh / 2).attr('y2', rh / 2).style('stroke', COLOR(g.s)).style('stroke-width', 2).style('opacity', 0.45);
+      s.selectAll('circle').data(g.v).join('circle').attr('cx', (v) => x(v)).attr('cy', rh / 2).attr('r', 4.5).style('fill', COLOR(g.s)).style('stroke', 'var(--bg)').style('stroke-width', 1.5);
+      s.append('line').attr('x1', x(d3.mean(g.v))).attr('x2', x(d3.mean(g.v))).attr('y1', 3).attr('y2', rh - 3).style('stroke', 'var(--fg)').style('stroke-width', 2);
+      s.append('text').attr('x', W - m.r + 10).attr('y', rh / 2 + 4).text(val(g));
+      s.append('rect').attr('class', 'hit').attr('width', W).attr('height', rh)
+        .on('pointerenter pointermove', (ev) => tip.show(ev, NAME[g.s], [host.dataset.label, g.v.length + ' repositories, mean ' + fmt(d3.mean(g.v)), 'lowest ' + fmt(d3.min(g.v)) + ', highest ' + fmt(d3.max(g.v))]))
+        .on('pointerleave', () => tip.hide());
+    });
+  }
+
+  // how each judge ranked each style's build: a stacked bar of ranks per style, a facet per judge
+  function ranks(host) {
+    const wrap = el('div', 'facets'); host.replaceChildren(wrap);
+    const tip = makeTip(host), full = host.clientWidth || 600, gap = 28, cols = full >= 2 * 320 + gap ? 2 : 1, W = Math.floor((full - gap * (cols - 1)) / cols);
+    wrap.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
+    const OP = [1, 0.62, 0.36, 0.16];
+    [['claude-sonnet-5-5', 'Sonnet 5.5'], ['claude-opus-5-5', 'Opus 5.5']].forEach(([key, title]) => {
+      const j = D.judges[key]; if (!j) return;
+      const svg = d3.select(wrap).append('svg').attr('class', 'c').attr('role', 'img').attr('aria-label', 'Ranks given by ' + title + ' to each style');
+      const val = (s) => 'first in ' + j.styles[s].first + ' of ' + j.asks;
+      const labW = d3.max(STYLES, (s) => textW(svg, NAME[s])), valW = d3.max(STYLES, (s) => textW(svg, val(s)));
+      const m = {t: 28, l: Math.ceil(labW) + 14, r: Math.ceil(valW) + 16, b: 6}, rh = 30, H = m.t + STYLES.length * rh + m.b;
+      svg.attr('viewBox', '0 0 ' + W + ' ' + H);
+      const x = d3.scaleLinear().domain([0, j.asks]).range([m.l, Math.max(m.l + 40, W - m.r)]);
+      svg.append('text').attr('class', 'facet').attr('x', 0).attr('y', 14).text(title + ', ' + j.asks + ' asks');
+      const row = svg.append('g').selectAll('g').data(STYLES).join('g').attr('transform', (s, i) => 'translate(0,' + (m.t + i * rh) + ')');
+      row.append('text').attr('x', 0).attr('y', rh / 2 + 4).text((s) => NAME[s]);
+      row.each(function (s) {
+        const g = d3.select(this), c = j.styles[s].ranks; let at = 0;
+        c.forEach((n, k) => { if (n) { const x0 = x(at) + (at ? 2 : 0), x1 = x(at + n); g.append('rect').attr('x', x0).attr('y', rh / 2 - 7).attr('width', Math.max(1, x1 - x0)).attr('height', 14).attr('rx', 2).style('fill', COLOR(s)).style('opacity', OP[k]); } at += n; });
+        g.append('text').attr('x', W - m.r + 10).attr('y', rh / 2 + 4).text(val(s));
+        g.append('rect').attr('class', 'hit').attr('width', W).attr('height', rh)
+          .on('pointerenter pointermove', (ev) => tip.show(ev, NAME[s] + ', ' + title, ['first ' + c[0] + ', second ' + c[1] + ', third ' + c[2] + ', last ' + c[3], 'mean rank ' + FMT.d2(j.styles[s].mean_rank)]))
+          .on('pointerleave', () => tip.hide());
+      });
+    });
+  }
+
+  // criterion against measurement: one row per pair, signed so that right means the score follows the measure
+  function lol() {
+    const host = document.getElementById('lol'); host.replaceChildren();
+    const head = el('div', 'lol-row lol-head'); head.append(el('div', 'lol-name', 'Score, and the measurement it is compared with'), el('div', '', 'opposite  ←  0  →  follows'), el('div', 'lol-val', 'all / same style'));
+    host.appendChild(head);
+    const tip = makeTip(host); host.style.position = 'relative';
+    D.validity.forEach((v) => {
+      const sign = v.expected_sign || 1, a = v.across == null ? null : v.across * sign, w = v.within == null ? null : v.within * sign;
+      const row = el('div', 'lol-row'), name = el('div', 'lol-name');
+      name.append(el('b', '', v.criterion), el('span', '', 'against ' + v.label));
+      const W = 250, H = 26, x = d3.scaleLinear().domain([-1, 1]).range([8, W - 8]);
+      const svg = d3.create('svg').attr('class', 'c').attr('viewBox', '0 0 ' + W + ' ' + H).attr('role', 'img')
+        .attr('aria-label', v.criterion + ' against ' + v.label + ': ' + (a == null ? 'not measured yet' : 'correlation ' + FMT.d2(a) + ' across all builds, ' + (w == null ? 'not available' : FMT.d2(w)) + ' among builds of the same style'));
+      if (v.n >= 8) { const band = 1.96 / Math.sqrt(v.n - 1); svg.append('rect').attr('x', x(-band)).attr('width', x(band) - x(-band)).attr('y', 3).attr('height', H - 6).attr('rx', 3).style('fill', 'var(--band)').style('stroke', 'var(--line)'); }
+      svg.append('line').attr('class', 'grid').attr('x1', x(-1)).attr('x2', x(1)).attr('y1', H / 2).attr('y2', H / 2);
+      svg.append('line').attr('class', 'axis').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 1).attr('y2', H - 1);
+      if (w != null) svg.append('circle').attr('cx', x(w)).attr('cy', H / 2).attr('r', 5).style('fill', 'var(--bg)').style('stroke', 'var(--fg)').style('stroke-width', 2);
+      if (a != null) svg.append('circle').attr('cx', x(a)).attr('cy', H / 2).attr('r', 5.5).style('fill', 'var(--fg)').style('stroke', 'var(--bg)').style('stroke-width', 1.5);
+      const val = el('div', 'lol-val');
+      if (a == null) val.textContent = 'pending'; else { val.append(el('b', '', FMT.d2(a)), document.createTextNode(' / ' + (w == null ? '–' : FMT.d2(w)))); }
+      const track = el('div'); track.appendChild(svg.node());
+      row.append(name, track, val); host.appendChild(row);
+      row.addEventListener('pointermove', (ev) => tip.show(ev, v.criterion + ' against ' + v.label, a == null ? ['Not measured yet'] : [
+        'Across all ' + v.n + ' builds: ' + FMT.d2(a), 'Among builds of the same style: ' + (w == null ? 'not available' : FMT.d2(w)),
+        'Chance alone stays within ±' + FMT.d2(1.96 / Math.sqrt(v.n - 1)) + ' for ' + v.n + ' builds']));
+      row.addEventListener('pointerleave', () => tip.hide());
+    });
+  }
+
+  function table(id, head, rows) {
+    const t = document.getElementById(id); if (!t) return;
+    const tr = (cells, tag) => { const r = el('tr'); cells.forEach((c, i) => { const td = el(tag, c && c.t ? 't' : '', c && c.v != null ? c.v : c); r.appendChild(td); }); return r; };
+    const thead = el('thead'), tbody = el('tbody'); thead.appendChild(tr(head, 'th')); rows.forEach((r) => tbody.appendChild(tr(r, 'td')));
+    t.replaceChildren(thead, tbody);
+  }
+  const nn = (v, f) => v == null ? '–' : f(v);
+  const B = D.judges.both;
+  if (B) table('scores-table', ['Style'].concat(D.criteria.map((c) => c[0].toUpperCase() + c.slice(1))), STYLES.map((s) => [NAME[s]].concat(D.criteria.map((c) => FMT.d1(B.styles[s][c])))));
+  table('robust-table', ['Style', 'Builds with no fault found', 'Their mean robustness score', 'Builds with a fault found', 'Their mean robustness score'],
+    STYLES.map((s) => { const r = D.robustness.mixed_mean[s]; return [NAME[s], r.n_clean, nn(r.clean, FMT.d1), r.n_faulty, nn(r.faulty, FMT.d1)]; }));
+  const T = {'shorter-ids': 'Shorter ids', 'huge-database': 'Huge database', 'blank-in-browser': 'Empty blocks in the browser', 'tidy-pages': 'Tidy the Pages list', 'count': 'Count the blocks'};
+  table('m-table', ['Ticket'].concat(STYLES.map((s) => NAME[s])), Object.keys(T).map((t) => [T[t]].concat(STYLES.map((s) => { const c = D.maintain.tickets[t][s]; return c.n ? FMT.usd3(c.cost) + ', ' + FMT.int(c.lines) + ' lines' + (c.failed ? ', ' + c.failed + ' of ' + c.n + ' failed a check' : '') : '–'; })))
+    .concat([['All five'].concat(STYLES.map((s) => { const c = D.maintain.all[s]; return c.n ? FMT.usd3(c.cost) + ', ' + FMT.int(c.lines) + ' lines, ' + c.failed + ' of ' + c.n + ' failed a check' : '–'; }))]));
+  if (D.opus_built) table('o-table', ['Built by', 'Repositories', 'Haiku maintains: cost a session', 'Lines changed', 'Failed a check', 'Opus maintains: cost a session', 'Lines changed', 'Failed a check'],
+    STYLES.map((s) => { const h = D.opus_built.haiku[s], o = D.opus_built.opus[s]; return [NAME[s], D.opus_repos.filter((r) => r.style === s).length,
+      nn(h.cost, FMT.usd3), nn(h.lines, FMT.int), h.n ? h.failed + ' of ' + h.n : '–', nn(o.cost, FMT.usd2), nn(o.lines, FMT.int), o.n ? o.failed + ' of ' + o.n : '–']; }));
+  table('quiz-table', ['Built by', 'Repositories', 'Right answers of 14', 'Cost per repository', 'Tokens read', 'Turns'],
+    STYLES.map((s) => { const q = D.quiz[s]; return [NAME[s], q.n, nn(q.right, FMT.d1), nn(q.cost, (v) => '$' + d3.format('.4f')(v)), nn(q.tokens_read, FMT.int), nn(q.turns, FMT.d1)]; }));
+
+  const pc = (v) => v == null ? '–' : d3.format('.0f')(v) + '%';
+  table('b-table', ['Built by', 'Repositories', 'Outside browser code: tests alone', 'Tests or type check', 'Browser code: tests alone', 'Tests or type check'],
+    STYLES.map((s) => { const m = D.mutation[s]; return [NAME[s], m.repos, pc(m.core_catch), pc(m.core_catch_t), pc(m.browser_catch), pc(m.browser_catch_t)]; }));
+  const PART = [['run', 'A spot the tests run'], ['server_not_run', 'A server-side spot no test runs'], ['components_not_run', 'A component spot no test runs']];
+  const cell = (c) => c && c.planted ? pc(c.tests_or_types) + ' of ' + FMT.int(c.planted) : '–';
+  table('b-reach', ['Where the bug was planted'].concat(STYLES.map((s) => NAME[s])), PART.map((p) => [p[1]].concat(STYLES.map((s) => cell((D.reach.haiku[s] || {})[p[0]])))));
+  table('b-opus', ['Built by', 'Repositories', 'Outside browser code: tests alone', 'Tests or type check', 'Browser code: tests alone', 'Tests or type check', 'Left out'],
+    STYLES.map((s) => { const m = D.mutation_opus.styles[s]; return [NAME[s], m.repos, pc(m.core_catch), pc(m.core_catch_t), pc(m.browser_catch), pc(m.browser_catch_t), m.left_out]; }));
+
+  const DRAW = {strip: strip, ranks: ranks};
+  function run() { document.querySelectorAll('.chart[data-chart]').forEach((h) => DRAW[h.dataset.chart](h)); lol(); }
+  let width = 0;
+  window.addEventListener('resize', () => { if (document.documentElement.clientWidth !== width) { width = document.documentElement.clientWidth; run(); } });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { width = document.documentElement.clientWidth; run(); });
+})();
+</script>

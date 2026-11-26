@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "baseline",
+  "agent": "baseline",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "shorter-ids",
+  "cost": 0.01744952,
+  "seconds": 51.613582134246826,
+  "out_tokens": 9529,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 21,
+  "src_deleted": 4,
+  "src_touched": 1,
+  "test_added": 120,
+  "test_deleted": 0,
+  "agent_said": "Block ids are now 8 letters and digits for every new block, whether it's added or copied. `npm run build` passes and `npm test` passes all 55 tests, including a new `test/short-ids.test.ts`. I didn't commit.\n\n- **Where:** `store.ts` mints ids in two places, `addBlock` and `duplicateBlock`. Both now call one generator, so the command line, the server and the library all get the short form.\n- **Uniqueness:** the generator checks the whole collection, not just the page, because `pageOf` looks ids up across every page. A copy's ids are also checked against each other within the same change.\n- **Existing blocks:** ids already on disk are untouched, including the long ids from before and the `legacy-\u2026` ids from very old page files. Only new blocks get short ids.\n- **Tests:** the new tests cover format and uniqueness through the store, through `notes.ts add` and `duplicate`, and through `POST /api/duplicate`."
+ }
+]

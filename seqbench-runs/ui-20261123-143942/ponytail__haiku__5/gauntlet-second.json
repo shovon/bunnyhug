@@ -1,0 +1,22 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 0,
+  "broke": 0,
+  "first": []
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": false,
+   "detail": "20 adds reported success, 18 blocks exist | 18 !== 20"
+  },
+  "writers_at_once_mixed": {
+   "pass": false,
+   "detail": "11 of 16 accepted writes are missing"
+  },
+  "command_line_misuse": {
+   "pass": false,
+   "detail": "`add Inbox x --parent` should fail with one line of JSON, got exit 0: {\"id\":\"fa27cac0-e534-41ce-a5a6-c2c64933473b\"}"
+  }
+ }
+}

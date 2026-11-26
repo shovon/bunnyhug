@@ -1,0 +1,349 @@
+{
+ "build": null,
+ "sequences": {
+  "total": 40,
+  "broke": 2,
+  "first": [
+   {
+    "sequence": 14,
+    "ok": false,
+    "at": 36,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "  Beta ",
+     "index": 2
+    },
+    "why": "the collection differs afterwards",
+    "page": "Beta",
+    "expected": [
+     [
+      "x < y & z 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 28",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "x < y & z 1",
+      0,
+      false,
+      false
+     ],
+     [
+      "\u65e5\u672c\u8a9e 2",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "milk 14",
+      0,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 8",
+      0,
+      false,
+      false
+     ],
+     [
+      "ship it 12",
+      1,
+      false,
+      false
+     ],
+     [
+      "ship it 28",
+      0,
+      false,
+      false
+     ]
+    ]
+   },
+   {
+    "sequence": 36,
+    "ok": false,
+    "at": 38,
+    "op": {
+     "route": "lib",
+     "op": "duplicate",
+     "page": "beta",
+     "index": 4
+    },
+    "why": "the collection differs afterwards",
+    "page": "Beta",
+    "expected": [
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 30",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 31",
+      1,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 30",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 31",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 25",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 36",
+      0,
+      false,
+      false
+     ]
+    ],
+    "actual": [
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "\"quoted\" 17",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 30",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 31",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 11",
+      0,
+      false,
+      false
+     ],
+     [
+      "a  b 25",
+      0,
+      false,
+      false
+     ],
+     [
+      "na\u00efve caf\u00e9 30",
+      0,
+      true,
+      false
+     ],
+     [
+      "\"quoted\" 5",
+      1,
+      false,
+      false
+     ],
+     [
+      "call Mira 31",
+      1,
+      false,
+      false
+     ],
+     [
+      "a  b 36",
+      0,
+      false,
+      false
+     ]
+    ]
+   }
+  ]
+ },
+ "probes": {
+  "writers_at_once_cli": {
+   "pass": true,
+   "detail": "20 of 20 simultaneous adds accepted, all kept"
+  },
+  "writers_at_once_mixed": {
+   "pass": true,
+   "detail": "16 of 16 accepted, all kept"
+  },
+  "killed_mid_write": {
+   "pass": true,
+   "detail": "12 adds acknowledged before a kill, all kept; collection readable"
+  },
+  "damaged_file_is_reported": {
+   "pass": true,
+   "detail": "refused, and the damaged file left as it was"
+  },
+  "large_collection": {
+   "pass": true,
+   "detail": "1500 adds in 2s; then list 0.1s, add 0.1s, undo 0.1s; database 0.3 MB"
+  },
+  "command_line_misuse": {
+   "pass": true,
+   "detail": "six malformed commands, each refused with a JSON error"
+  },
+  "library_misuse": {
+   "pass": true,
+   "detail": "seven calls with the wrong kind of value, each thrown back"
+  },
+  "awkward_page_names": {
+   "pass": true,
+   "detail": "eight awkward names, each its own page"
+  },
+  "awkward_text": {
+   "pass": true,
+   "detail": "eight awkward texts stored and returned exactly"
+  },
+  "server_serves_only_the_app": {
+   "pass": true,
+   "detail": "seven attempts to reach files outside the app, none served"
+  },
+  "browser_fast_typing": {
+   "pass": true,
+   "detail": "15 blocks typed back to back, all saved in order"
+  },
+  "browser_two_tabs_one_block": {
+   "pass": true,
+   "detail": "an edit to a block deleted in another tab: both tabs end up showing the truth"
+  },
+  "browser_server_goes_away": {
+   "pass": true,
+   "detail": "server stopped and restarted under an open page: page and collection agree (1 blocks), page recovered"
+  }
+ }
+}

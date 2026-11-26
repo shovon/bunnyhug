@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v8",
+  "agent": "bunnyhug-v8",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "tidy-pages",
+  "cost": 0.01501233,
+  "seconds": 30.487380981445312,
+  "out_tokens": 6043,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   48,
+   48
+  ],
+  "detail": [],
+  "src_added": 16,
+  "src_deleted": 1,
+  "src_touched": 2,
+  "test_added": 16,
+  "test_deleted": 0,
+  "agent_said": "I added a \"Find a page\" search box above the Pages list. It narrows the list as you type, ignoring case and surrounding spaces. `npm run build` passes and `npm test` passes all 51 tests, including two new ones for the filter rule.\n\n\"Tidy up\" was open to several readings, so I took the one that fixes \"hard to find anything\" without changing any data:\n\n- **Filter, not removal.** Nothing is deleted or hidden. Pages with no blocks were already left out of the list, so I didn't add a second rule for \"unused\" pages. Removing or archiving pages would be destructive and needs a decision from you about what counts as unused.\n- **The filter is view state.** Like the draft in \"New block\", it isn't saved to `--dir`, and it clears on reload. The page you're viewing stays shown even when the list is narrowed.\n- **Control and name.** The box is `<input type=\"search\">` with the accessible name \"Find a page\", so it has the `searchbox` role. If your tests look for `textbox`, that will need changing.\n\nThe matching rule is `pagesMatching` in `src/pages/rules.ts`, called from `PagesView.tsx`. The changes are uncommitted, and the new test is `test/page-filter.test.ts`."
+ }
+]

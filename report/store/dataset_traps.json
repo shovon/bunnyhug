@@ -1,0 +1,15 @@
+{
+ "title": "Trap tickets, by agent and model",
+ "description": "Totals over the trap-ticket sessions for each agent and model.",
+ "source": {
+  "kind": "file",
+  "url": "/_blob/926c8cffa07866cd07b29b0fc78deced",
+  "name": "traps.json",
+  "format": "json"
+ },
+ "updated": {
+  "at": "2026-11-23T05:20:06Z",
+  "by": "Claude Code"
+ },
+ "fixed": true
+}

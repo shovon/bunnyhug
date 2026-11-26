@@ -1,0 +1,7 @@
+sequence,files_touching_disk,files_calling_fetch,components_calling_fetch,largest_component_lines,judged_rule_copies_total,judged_page_name_matching,judged_blank_text_rejection,judged_id_generation,judged_storage_swap_files,judged_third_route_files,judged_ui_holds_stored_shape,asks
+baseline haiku #0,2,1,1,399,10,2,6,2,1,1,0/3,3
+baseline haiku #1,2,1,0,370,5,1,3,1,1,1,3/3,3
+bunnyhug haiku #0,2,1,0,362,6,1,2,3,3,1,0/3,3
+bunnyhug haiku #1,3,1,0,284,4,1,1,2,3,2,3/3,3
+ponytail haiku #0,2,1,1,187,9,2,5,2,1,1,3/3,3
+ponytail haiku #1,2,1,1,254,12,4,5,3,1,1,3/3,3

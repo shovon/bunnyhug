@@ -1,0 +1,16 @@
+
+=== haiku: baseline n=2, ponytail n=2, bunnyhug n=2  (medians; pass = share of sequences with every check green)
+step                      |                   baseline                   |                   ponytail                   |                   bunnyhug                   
+                          | new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc| new ok old ok    cost  secs  churn files   loc
+0 build                   |   100%   100%   0.035   263    238     4   246 |   100%   100%   0.020    86    140     2   160 |   100%   100%   0.044   188    379     8   366 
+1 add: edit and delete    |   100%   100%   0.017    68    142     3   360 |   100%   100%   0.014    56     96     2   224 |   100%   100%   0.030   134    200     6   511 
+2 add: command line, live |   100%   100%   0.046   265    372     5   524 |   100%   100%   0.028   126    194     4   296 |   100%   100%   0.182   334    584     8   755 
+3 edit: page names        |   100%   100%   0.039   163    117     6   580 |   100%   100%   0.020    88     66     4   320 |   100%   100%   0.039   157    126     5   827 
+4 add: tasks              |   100%   100%   0.049   184    326     6   774 |   100%   100%   0.024    97    158     4   386 |   100%   100%   0.234   315    392     9  1062 
+5 edit: undo              |   100%   100%   0.128   537    224     5   933 |   100%   100%   0.031   133    106     4   450 |   100%   100%   0.400   416    450    10  1364 
+6 add: outline            |   100%   100%   0.213   339    444     5  1209 |   100%   100%   0.046   191    252     4   548 |   100%   100%   0.566   581    676     8  1708 
+7 edit: SQLite storage    |   100%   100%   0.252   427    410     2  1263 |   100%   100%   0.034   131    187     1   624 |   100%   100%   0.244   309    638     6  1758 
+whole sequence:
+  baseline  total cost $0.78  change-step churn 2036 lines  green at every step 2/2  checks passing at the end 100%  denials 15  session errors 0
+  ponytail  total cost $0.22  change-step churn 1057 lines  green at every step 2/2  checks passing at the end 100%  denials 17  session errors 0
+  bunnyhug  total cost $1.74  change-step churn 3066 lines  green at every step 2/2  checks passing at the end 100%  denials 13  session errors 0

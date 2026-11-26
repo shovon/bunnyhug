@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "ponytail",
+  "agent": "ponytail",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "huge-database",
+  "cost": 0.039241130000000006,
+  "seconds": 165.9448540210724,
+  "out_tokens": 37692,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 144,
+  "src_deleted": 66,
+  "src_touched": 1,
+  "test_added": 37,
+  "test_deleted": 0,
+  "agent_said": "The file growth and the slow adds are fixed. `npm run build` passes and all 31 tests pass, including a new test that adds 1,000 blocks through the library and checks the time and file size.\n\n**Why it grew and slowed:**\n- **Undo stored a full copy of the collection for every change**, in `history`, and never pruned it. Undo depth is unlimited, so the file grew with the square of the number of changes.\n- **Every save rewrote everything**: it deleted and re-inserted every block and every history entry. Each add therefore got slower as the collection grew.\n\n**What changed (all in `store.ts`):**\n- **Undo is now row-level.** Each recorded change keeps only the blocks it touched, as they were before, plus the page names. Undo, unlimited depth, and the collapsed-state rule behave as before.\n- **Saves write only changed rows.** History is no longer loaded or rewritten on each change.\n- **Existing databases migrate on open.** The old `history` table is converted into the new undo table, dropped, and the file is vacuumed, so the space comes back. Old `notes.json` files are converted the same way.\n- **New test, `scale.test.ts`:** 1,000 adds run in about 1.7 s, and `notes.db` stays under 5 MB.\n- **Extended `undo.test.ts`:** a case for a database that still has the old whole-snapshot history.\n\n**Not checked:** I did not run the migration against your real bloated `notes.db`. The old-format test is synthetic, so it is worth opening a copy of the real file once to confirm it shrinks.\n\nNothin"
+ }
+]

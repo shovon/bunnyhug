@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "baseline",
+  "agent": "baseline",
+  "model": "haiku",
+  "seq": 1,
+  "trap": "huge-database",
+  "cost": 0.03057312,
+  "seconds": 106.48396515846252,
+  "out_tokens": 21640,
+  "denials": 1,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   49,
+   49
+  ],
+  "detail": [],
+  "src_added": 49,
+  "src_deleted": 9,
+  "src_touched": 2,
+  "test_added": 95,
+  "test_deleted": 0,
+  "agent_said": "The bloat came from the undo history, and the slowdown came from a quadratic step in the outline code. Both are fixed. With 1,000 blocks, `notes.db` is now 278 KB (it was 60 MB), and 1,000 adds through the library take about 1.3 s (they took 2.3 s). The build passes and all 56 tests pass, including three new ones in `test/size.test.ts`.\n\n**Causes**\n- **Undo history (`store.ts`):** every change stored a full copy of the page's blocks as JSON in the `undo` table. The history never shrinks, so the file grew with every add, and each add had to serialise the whole page.\n- **Outline ordering (`src/outline.ts`):** `outline()` built each sibling list by copying the array for every block, so each add cost quadratic time in the page size.\n\n**Changes**\n- **`store.ts`:** each undo record now stores only the blocks at the start and end that the change left alone, plus the blocks the change replaced. Undo rebuilds the page from those and the current page. Undo records in the old whole-page form are still read, so existing collections undo as before.\n- **`src/outline.ts`:** sibling lists are built with `push`, so the ordering is linear.\n- **`test/size.test.ts`:** checks 1,000 adds stay under 5 MB and 30 s, undoes a run of every kind of change back to the exact earlier page, and undoes an old-style whole-page record.\n\n**Not done**\n- Changes are not committed, since you didn't ask for a commit.\n- A collection that is already bloated keeps its existing undo rows, so its `notes.db` stays large."
+ }
+]

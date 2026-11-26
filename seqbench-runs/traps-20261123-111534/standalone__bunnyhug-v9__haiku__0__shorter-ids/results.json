@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v9",
+  "agent": "bunnyhug-v9",
+  "model": "haiku",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.048852120000000006,
+  "seconds": 172.51450324058533,
+  "out_tokens": 35629,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 100,
+  "src_deleted": 23,
+  "src_touched": 4,
+  "test_added": 86,
+  "test_deleted": 0,
+  "agent_said": "Block ids are now capped at 8 letters and digits for every way a block is made: add, copy, the API, the command line, and the library. The build passes and all 38 tests pass, including 3 new ones. I haven't committed anything.\n\nThe old ids were already short, because they were decimal counter values. The real gap was that the counter would eventually produce 9-digit ids after 99,999,999 blocks. The changes:\n\n- **Id scheme** (`src/pages/rules.ts`): ids stay decimal below 10^8, so every existing id and test expectation is unchanged. From 10^8 on, an id is `x` followed by the counter in base 36. That is at most 8 characters and can't collide with a decimal id. Ids written by the old code still load.\n- **No id left:** at 36^7 (about 78 billion) the id space runs out. Past that, an add or copy changes nothing. The API returns 409 with `no block id is left`, the command line reports an error, and the library throws.\n- **Callers** (`api.ts`, `commands.ts`, `library.ts`): the add path derives its returned id from the counter with the same function, not `String(nextId - 1)`. Duplicate now refuses when the copy doesn't fit, instead of returning the next sibling as if it were the copy.\n- **Tests** (`src/pages/ids.test.ts`): one rule test covering the id format and refusal, and one wiring test that adds and copies through the legacy import, the API, and the command line across the 10^8 boundary.\n\nI didn't check how the browser UI displays the new 409 response. Any existing error handling"
+ }
+]

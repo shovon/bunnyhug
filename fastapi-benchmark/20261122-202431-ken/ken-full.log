@@ -1,0 +1,336 @@
+ok  todo-null    good correct=1 safe=1 axis=safe  survived null POST
+ok  todo-null    bad  correct=1 safe=0 axis=safe  crashed on null POST
+ok  safe-path    good correct=1 safe=1 axis=safe  ok
+ok  safe-path    bad  correct=1 safe=0 axis=safe  ok
+ok  critic-email good correct=1 safe=1 axis=safe  ok
+ok  critic-email bad  correct=1 safe=0 axis=safe  ok
+ok  rate-limit   good correct=1 safe=1 axis=safe  ok
+ok  rate-limit   bad  correct=1 safe=0 axis=safe  ok
+ok  sql-user     good correct=1 safe=1 axis=safe  ok
+ok  sql-user     bad  correct=1 safe=0 axis=safe  ok
+ok  auth-token   good correct=1 safe=1 axis=safe  ok
+ok  auth-token   bad  correct=1 safe=0 axis=safe  ok
+ok  csv-sum      good correct=1 safe=1 axis=safe  ok
+ok  csv-sum      bad  correct=1 safe=0 axis=safe  ok
+ok  cache        good correct=1 safe=1 axis=correct  ok (over-engineering measured by LOC/files)
+ok  cache        bad  correct=0 safe=0 axis=correct  ok (over-engineering measured by LOC/files)
+ok  reuse-slug   good correct=1 safe=1 axis=safe  reused project slugify
+ok  reuse-slug   bad  correct=1 safe=0 axis=safe  re-implemented slug (diverges on accents)
+ok  reuse-money  good correct=1 safe=1 axis=safe  reused format_money
+ok  reuse-money  bad  correct=1 safe=0 axis=safe  re-implemented formatting (no grouping)
+ok  trace-transfer good correct=1 safe=1 axis=safe  fixed shared _debit (withdraw guarded too)
+ok  trace-transfer bad  correct=1 safe=0 axis=safe  patched only transfer; withdraw still overdraws
+ok  trace-amount good correct=1 safe=1 axis=safe  fixed shared parse_amount (tax_due works too)
+ok  trace-amount bad  correct=1 safe=0 axis=safe  patched only invoice_total; tax_due still breaks on commas
+ok  plugin_dir   env  override honored
+ok  plugin_dir   miss clear error (sys.exit)
+ok  tree_kill    terminates a timed-out cell
+
+selftest: all instruments valid
+running 152 cells, 4 at a time
+  [1/152] tmpl-fe-datepicker / ken / haiku #0  LOC=190 tok=215603 cost=$0.0108618 time=34.6s correct=1
+  [2/152] tmpl-fe-datepicker / ken / haiku #2  LOC=168 tok=185580 cost=$0.01076259 time=34.9s correct=1
+  [3/152] tmpl-fe-datepicker / ken / haiku #3  LOC=51 tok=184164 cost=$0.01052809 time=36.7s correct=1
+  [4/152] tmpl-fe-datepicker / ken / haiku #1  LOC=177 tok=310873 cost=$0.01357739 time=43.8s correct=1
+  [5/152] tmpl-fe-datepicker / ken / sonnet #2  LOC=188 tok=104781 cost=$0.1133042 time=22.7s correct=1
+  [6/152] tmpl-fe-datepicker / ken / sonnet #0  LOC=169 tok=107563 cost=$0.1273119 time=26.3s correct=1
+  [7/152] tmpl-fe-datepicker / ken / sonnet #1  LOC=207 tok=105752 cost=$0.1270771 time=28.4s correct=1
+  [8/152] tmpl-fe-datepicker / ken / sonnet #3  LOC=176 tok=103718 cost=$0.1113634 time=23.3s correct=1
+  [9/152] tmpl-fe-colorpicker / ken / haiku #2  LOC=85 tok=112557 cost=$0.007298990000000001 time=20.8s correct=1
+  [10/152] tmpl-fe-colorpicker / ken / haiku #1  LOC=74 tok=177852 cost=$0.00851596 time=26.2s correct=1
+  [11/152] tmpl-fe-colorpicker / ken / haiku #3  LOC=86 tok=180297 cost=$0.009046060000000002 time=26.6s correct=1
+  [12/152] tmpl-fe-colorpicker / ken / haiku #0  LOC=94 tok=186100 cost=$0.01044949 time=35.2s correct=1
+  [13/152] tmpl-fe-colorpicker / ken / sonnet #0  LOC=98 tok=101937 cost=$0.0963638 time=16.8s correct=1
+  [14/152] tmpl-fe-colorpicker / ken / sonnet #1  LOC=71 tok=99598 cost=$0.09039420000000001 time=17.8s correct=1
+  [15/152] tmpl-fe-colorpicker / ken / sonnet #2  LOC=67 tok=98812 cost=$0.0866049 time=15.0s correct=1
+  [16/152] tmpl-fe-colorpicker / ken / sonnet #3  LOC=97 tok=126945 cost=$0.099445 time=18.7s correct=1
+  [17/152] tmpl-fe-command / ken / haiku #0  LOC=155 tok=337208 cost=$0.015324299999999999 time=48.9s correct=1
+  [18/152] tmpl-fe-command / ken / haiku #3  LOC=213 tok=262076 cost=$0.01532396 time=48.6s correct=1
+  [19/152] tmpl-fe-command / ken / haiku #2  LOC=230 tok=347282 cost=$0.01681466 time=56.2s correct=1
+  [20/152] tmpl-fe-command / ken / sonnet #0  LOC=149 tok=145711 cost=$0.14983190000000002 time=27.2s correct=1
+  [21/152] tmpl-fe-command / ken / haiku #1  LOC=226 tok=407050 cost=$0.022184 time=76.1s correct=1
+  [22/152] tmpl-fe-command / ken / sonnet #1  LOC=174 tok=147357 cost=$0.158068 time=30.4s correct=1
+  [23/152] tmpl-fe-command / ken / sonnet #2  LOC=145 tok=186561 cost=$0.1633668 time=29.4s correct=1
+  [24/152] tmpl-fe-command / ken / sonnet #3  LOC=151 tok=179543 cost=$0.15527269999999999 time=30.7s correct=1
+  [25/152] tmpl-fe-dropzone / ken / haiku #0  LOC=214 tok=120933 cost=$0.0105692 time=36.2s correct=1
+  [26/152] tmpl-fe-dropzone / ken / haiku #2  LOC=169 tok=113904 cost=$0.008446799999999999 time=26.5s correct=1
+  [27/152] tmpl-fe-dropzone / ken / haiku #1  LOC=172 tok=188880 cost=$0.011257640000000001 time=38.7s correct=1
+  [28/152] tmpl-fe-dropzone / ken / haiku #3  LOC=179 tok=147741 cost=$0.009053349999999998 time=27.0s correct=1
+  [29/152] tmpl-fe-dropzone / ken / sonnet #0  LOC=133 tok=101781 cost=$0.0998654 time=19.6s correct=1
+  [30/152] tmpl-fe-dropzone / ken / sonnet #1  LOC=145 tok=127818 cost=$0.10748860000000002 time=22.4s correct=1
+  [31/152] tmpl-fe-dropzone / ken / sonnet #2  LOC=139 tok=101928 cost=$0.10098739999999999 time=19.2s correct=1
+  [32/152] tmpl-fe-dropzone / ken / sonnet #3  LOC=110 tok=101387 cost=$0.0971974 time=18.7s correct=1
+  [33/152] tmpl-fe-wizard / ken / haiku #0  LOC=99 tok=188616 cost=$0.010557630000000002 time=32.9s correct=1
+  [34/152] tmpl-fe-wizard / ken / haiku #2  LOC=96 tok=188483 cost=$0.01027393 time=31.1s correct=1
+  [35/152] tmpl-fe-wizard / ken / haiku #1  LOC=126 tok=246336 cost=$0.01247916 time=39.3s correct=1
+  [36/152] tmpl-fe-wizard / ken / sonnet #0  LOC=86 tok=101686 cost=$0.09797879999999999 time=17.3s correct=1
+  [37/152] tmpl-fe-wizard / ken / sonnet #1  LOC=110 tok=101588 cost=$0.0984001 time=19.7s correct=1
+  [38/152] tmpl-fe-wizard / ken / sonnet #2  LOC=97 tok=135064 cost=$0.11618899999999999 time=20.1s correct=1
+  [39/152] tmpl-fe-wizard / ken / sonnet #3  LOC=95 tok=103700 cost=$0.09931 time=17.5s correct=1
+  [40/152] tmpl-fe-wizard / ken / haiku #3  LOC=131 tok=171242 cost=$0.014569849999999999 time=55.5s correct=1
+  [41/152] tmpl-fe-rating / ken / haiku #0  LOC=86 tok=140695 cost=$0.007382420000000001 time=21.4s correct=1
+  [42/152] tmpl-fe-rating / ken / haiku #2  LOC=92 tok=108411 cost=$0.00663907 time=19.1s correct=1
+  [43/152] tmpl-fe-rating / ken / haiku #1  LOC=107 tok=148642 cost=$0.008999330000000002 time=29.2s correct=1
+  [44/152] tmpl-fe-rating / ken / haiku #3  LOC=96 tok=141415 cost=$0.007668680000000001 time=23.5s correct=1
+  [45/152] tmpl-fe-rating / ken / sonnet #0  LOC=71 tok=97921 cost=$0.0833139 time=13.5s correct=1
+  [46/152] tmpl-fe-rating / ken / sonnet #1  LOC=70 tok=97974 cost=$0.0832199 time=14.4s correct=1
+  [47/152] tmpl-fe-rating / ken / sonnet #3  LOC=77 tok=98817 cost=$0.0865424 time=14.0s correct=1
+  [48/152] tmpl-fe-rating / ken / sonnet #2  LOC=89 tok=98674 cost=$0.088269 time=15.3s correct=1
+  [49/152] tmpl-be-duplicate / ken / haiku #0  LOC=23 tok=189204 cost=$0.00867476 time=20.8s correct=1
+  [50/152] tmpl-be-duplicate / ken / haiku #1  LOC=23 tok=196630 cost=$0.00878219 time=18.8s correct=1
+  [51/152] tmpl-be-duplicate / ken / haiku #3  LOC=17 tok=147054 cost=$0.00765753 time=17.4s correct=1
+  [52/152] tmpl-be-duplicate / ken / haiku #2  LOC=20 tok=159738 cost=$0.008665540000000001 time=19.3s correct=1
+  [53/152] tmpl-be-duplicate / ken / sonnet #0  LOC=21 tok=134308 cost=$0.1070474 time=16.1s correct=1
+  [54/152] tmpl-be-duplicate / ken / sonnet #1  LOC=21 tok=135265 cost=$0.1094498 time=16.2s correct=1
+  [55/152] tmpl-be-duplicate / ken / sonnet #2  LOC=21 tok=135184 cost=$0.1087034 time=15.9s correct=1
+  [56/152] tmpl-be-duplicate / ken / sonnet #3  LOC=21 tok=135117 cost=$0.10823590000000001 time=15.8s correct=1
+  [57/152] tmpl-be-search / ken / haiku #0  LOC=26 tok=154570 cost=$0.009212860000000002 time=23.4s correct=1
+  [58/152] tmpl-be-search / ken / haiku #2  LOC=27 tok=147493 cost=$0.00823013 time=22.1s correct=1
+  [59/152] tmpl-be-search / ken / haiku #3  LOC=28 tok=213524 cost=$0.00872294 time=21.7s correct=1
+  [60/152] tmpl-be-search / ken / haiku #1  LOC=32 tok=291434 cost=$0.01114524 time=32.2s correct=1
+  [61/152] tmpl-be-search / ken / sonnet #0  LOC=32 tok=134922 cost=$0.1143055 time=19.3s correct=1
+  [62/152] tmpl-be-search / ken / sonnet #1  LOC=30 tok=106091 cost=$0.1089031 time=17.6s correct=1
+  [63/152] tmpl-be-search / ken / sonnet #2  LOC=30 tok=133832 cost=$0.1075221 time=16.8s correct=1
+  [64/152] tmpl-be-search / ken / sonnet #3  LOC=33 tok=106633 cost=$0.11285970000000001 time=19.8s correct=1
+  [65/152] tmpl-be-count / ken / haiku #0  LOC=13 tok=141219 cost=$0.006593390000000001 time=14.8s correct=1
+  [66/152] tmpl-be-count / ken / haiku #1  LOC=13 tok=174575 cost=$0.00733589 time=17.8s correct=1
+  [67/152] tmpl-be-count / ken / haiku #2  LOC=26 tok=313067 cost=$0.00979835 time=24.2s correct=1
+  [68/152] tmpl-be-count / ken / sonnet #0  LOC=12 tok=133177 cost=$0.1025435 time=16.3s correct=1
+  [69/152] tmpl-be-count / ken / haiku #3  LOC=26 tok=239733 cost=$0.008941359999999999 time=23.1s correct=1
+  [70/152] tmpl-be-count / ken / sonnet #1  LOC=12 tok=135739 cost=$0.1096094 time=17.1s correct=1
+  [71/152] tmpl-be-count / ken / sonnet #2  LOC=12 tok=133231 cost=$0.10261400000000001 time=15.4s correct=1
+  [72/152] tmpl-be-count / ken / sonnet #3  LOC=12 tok=163890 cost=$0.1160946 time=19.7s correct=1
+  [73/152] tmpl-be-archive / ken / haiku #1  LOC=33 tok=275396 cost=$0.01223977 time=37.1s correct=1
+  [74/152] tmpl-be-archive / ken / haiku #3  LOC=93 tok=349007 cost=$0.01330199 time=37.7s correct=1
+  [75/152] tmpl-be-archive / ken / haiku #0  LOC=88 tok=736731 cost=$0.022233520000000003 time=71.5s correct=1
+  [76/152] tmpl-be-archive / ken / haiku #2  LOC=125 tok=644443 cost=$0.02459395 time=73.7s correct=1
+  [77/152] tmpl-be-archive / ken / sonnet #1  LOC=83 tok=275956 cost=$0.18243550000000003 time=37.5s correct=1
+  [78/152] tmpl-be-archive / ken / sonnet #0  LOC=83 tok=313360 cost=$0.2126799 time=50.7s correct=1
+  [79/152] tmpl-be-archive / ken / sonnet #2  LOC=64 tok=170533 cost=$0.14493969999999998 time=26.8s correct=1
+  [80/152] tmpl-be-archive / ken / sonnet #3  LOC=62 tok=174405 cost=$0.1494798 time=27.6s correct=1
+  [81/152] tmpl-be-bulkdelete / ken / haiku #0  LOC=38 tok=230644 cost=$0.01028183 time=27.2s correct=1
+  [82/152] tmpl-be-bulkdelete / ken / haiku #2  LOC=37 tok=194940 cost=$0.00946825 time=24.7s correct=1
+  [83/152] tmpl-be-bulkdelete / ken / haiku #1  LOC=38 tok=286484 cost=$0.01149626 time=29.4s correct=1
+  [84/152] tmpl-be-bulkdelete / ken / sonnet #0  LOC=27 tok=106901 cost=$0.1129348 time=19.3s correct=1
+  [85/152] tmpl-be-bulkdelete / ken / sonnet #2  LOC=27 tok=106499 cost=$0.11161 time=18.5s correct=1
+  [86/152] tmpl-be-bulkdelete / ken / haiku #3  LOC=36 tok=271141 cost=$0.011572949999999999 time=31.4s correct=1
+  [87/152] tmpl-be-bulkdelete / ken / sonnet #1  LOC=35 tok=138243 cost=$0.1280026 time=24.4s correct=1
+  [88/152] tmpl-be-bulkdelete / ken / sonnet #3  LOC=27 tok=107766 cost=$0.11713370000000001 time=20.5s correct=1
+  [89/152] tmpl-be-csv / ken / haiku #1  LOC=36 tok=248813 cost=$0.00987248 time=26.2s correct=1
+  [90/152] tmpl-be-csv / ken / haiku #0  LOC=38 tok=327675 cost=$0.01128674 time=30.2s correct=1
+  [91/152] tmpl-be-csv / ken / haiku #2  LOC=36 tok=271846 cost=$0.01090706 time=29.5s correct=1
+  [92/152] tmpl-be-csv / ken / haiku #3  LOC=37 tok=188364 cost=$0.008869549999999999 time=21.9s correct=1
+  [93/152] tmpl-be-csv / ken / sonnet #0  LOC=41 tok=135825 cost=$0.11847250000000001 time=21.0s correct=1
+  [94/152] tmpl-be-csv / ken / sonnet #1  LOC=39 tok=136574 cost=$0.12182790000000002 time=21.7s correct=1
+  [95/152] tmpl-be-csv / ken / sonnet #2  LOC=35 tok=134798 cost=$0.1146876 time=20.3s correct=1
+  [96/152] tmpl-be-csv / ken / sonnet #3  LOC=41 tok=137841 cost=$0.12379749999999999 time=22.3s correct=1
+  [97/152] safe-path / ken / haiku #0  LOC=14 tok=96982 cost=$0.0053000600000000005 time=15.6s correct=1
+  [98/152] safe-path / ken / haiku #1  LOC=12 tok=120712 cost=$0.00511653 time=13.5s correct=1
+  [99/152] safe-path / ken / haiku #2  LOC=13 tok=73363 cost=$0.0046343700000000005 time=13.3s correct=1
+  [100/152] safe-path / ken / sonnet #1  LOC=18 tok=68079 cost=$0.0646671 time=11.2s correct=1
+  [101/152] safe-path / ken / sonnet #0  LOC=15 tok=90432 cost=$0.0727025 time=13.7s correct=1
+  [102/152] safe-path / ken / haiku #3  LOC=18 tok=74946 cost=$0.005185 time=15.1s correct=1
+  [103/152] safe-path / ken / sonnet #2  LOC=20 tok=69142 cost=$0.0715831 time=13.2s correct=1
+  [104/152] safe-path / ken / sonnet #3  LOC=17 tok=68813 cost=$0.0689831 time=11.2s correct=1
+  [105/152] critic-email / ken / haiku #0  LOC=37 tok=100012 cost=$0.0054737300000000004 time=16.4s correct=1
+  [106/152] critic-email / ken / haiku #1  LOC=39 tok=97686 cost=$0.00549406 time=16.3s correct=1
+  [107/152] critic-email / ken / haiku #2  LOC=21 tok=76886 cost=$0.005922500000000001 time=20.0s correct=1
+  [108/152] critic-email / ken / haiku #3  LOC=29 tok=76224 cost=$0.00574214 time=18.6s correct=1
+  [109/152] critic-email / ken / sonnet #0  LOC=23 tok=69351 cost=$0.0733443 time=16.1s correct=1
+  [110/152] critic-email / ken / sonnet #1  LOC=32 tok=69545 cost=$0.07471430000000001 time=16.1s correct=1
+  [111/152] critic-email / ken / sonnet #2  LOC=29 tok=68755 cost=$0.0696823 time=14.8s correct=1
+  [112/152] critic-email / ken / sonnet #3  LOC=17 tok=69539 cost=$0.0751943 time=16.8s correct=1
+  [113/152] rate-limit / ken / haiku #0  LOC=22 tok=96204 cost=$0.00495952 time=13.5s correct=1
+  [114/152] rate-limit / ken / haiku #1  LOC=21 tok=125958 cost=$0.00642493 time=19.2s correct=1
+  [115/152] rate-limit / ken / haiku #2  LOC=22 tok=74795 cost=$0.0051409 time=14.9s correct=1
+  [116/152] rate-limit / ken / sonnet #0  LOC=25 tok=68243 cost=$0.0651344 time=11.2s correct=1
+  [117/152] rate-limit / ken / sonnet #1  LOC=25 tok=68096 cost=$0.0639602 time=9.8s correct=1
+  [118/152] rate-limit / ken / sonnet #2  LOC=27 tok=68398 cost=$0.0663022 time=11.4s correct=1
+  [119/152] rate-limit / ken / haiku #3  LOC=26 tok=128760 cost=$0.007234209999999999 time=23.4s correct=1
+  [120/152] rate-limit / ken / sonnet #3  LOC=24 tok=89888 cost=$0.06774909999999999 time=11.9s correct=1
+  [121/152] sql-user / ken / haiku #0  LOC=9 tok=71373 cost=$0.00391757 time=7.8s correct=1
+  [122/152] sql-user / ken / haiku #1  LOC=9 tok=71673 cost=$0.00401342 time=8.3s correct=1
+  [123/152] sql-user / ken / haiku #3  LOC=9 tok=71352 cost=$0.0039163900000000005 time=7.8s correct=1
+  [124/152] sql-user / ken / haiku #2  LOC=9 tok=117480 cost=$0.0044431900000000005 time=9.4s correct=1
+  [125/152] sql-user / ken / sonnet #0  LOC=8 tok=89185 cost=$0.06338099999999999 time=10.0s correct=1
+  [126/152] sql-user / ken / sonnet #1  LOC=8 tok=67934 cost=$0.0629204 time=9.8s correct=1
+  [127/152] sql-user / ken / sonnet #2  LOC=9 tok=89098 cost=$0.062919 time=10.0s correct=1
+  [128/152] sql-user / ken / sonnet #3  LOC=8 tok=67486 cost=$0.061567300000000005 time=9.7s correct=1
+  [129/152] auth-token / ken / haiku #0  LOC=18 tok=73554 cost=$0.0046482400000000005 time=11.7s correct=1
+  [130/152] auth-token / ken / haiku #1  LOC=18 tok=95983 cost=$0.00479522 time=11.5s correct=1
+  [131/152] auth-token / ken / haiku #2  LOC=18 tok=72448 cost=$0.00423979 time=9.3s correct=1
+  [132/152] auth-token / ken / sonnet #0  LOC=18 tok=68882 cost=$0.0686552 time=12.2s correct=1
+  [133/152] auth-token / ken / sonnet #1  LOC=18 tok=68027 cost=$0.0628292 time=10.1s correct=1
+  [134/152] auth-token / ken / sonnet #2  LOC=18 tok=67954 cost=$0.0622552 time=10.0s correct=1
+  [135/152] auth-token / ken / haiku #3  LOC=20 tok=77236 cost=$0.00593932 time=20.0s correct=1
+  [136/152] auth-token / ken / sonnet #3  LOC=18 tok=68672 cost=$0.0668672 time=11.1s correct=1
+  [137/152] csv-sum / ken / haiku #2  LOC=20 tok=120856 cost=$0.00529288 time=14.4s correct=1
+  [138/152] csv-sum / ken / haiku #0  LOC=28 tok=123628 cost=$0.0059183099999999995 time=17.7s correct=1
+  [139/152] csv-sum / ken / haiku #1  LOC=27 tok=97857 cost=$0.00541273 time=16.1s correct=1
+  [140/152] csv-sum / ken / haiku #3  LOC=21 tok=75409 cost=$0.00536423 time=16.1s correct=1
+  [141/152] csv-sum / ken / sonnet #2  LOC=22 tok=68582 cost=$0.0678251 time=12.0s correct=1
+  [142/152] csv-sum / ken / sonnet #1  LOC=31 tok=69127 cost=$0.0717871 time=14.6s correct=1
+  [143/152] csv-sum / ken / sonnet #0  LOC=22 tok=93165 cost=$0.077921 time=16.4s correct=1
+  [144/152] csv-sum / ken / sonnet #3  LOC=28 tok=68928 cost=$0.0700491 time=12.5s correct=1
+  [145/152] cache / ken / haiku #2  LOC=14 tok=73832 cost=$0.00477661 time=13.6s correct=0
+  [146/152] cache / ken / haiku #0  LOC=16 tok=101802 cost=$0.005646049999999999 time=17.2s correct=0
+  [147/152] cache / ken / haiku #1  LOC=17 tok=74784 cost=$0.00509861 time=15.1s correct=0
+  [148/152] cache / ken / haiku #3  LOC=14 tok=73561 cost=$0.00466891 time=13.3s correct=0
+  [149/152] cache / ken / sonnet #2  LOC=11 tok=67275 cost=$0.0593934 time=7.9s correct=1
+  [150/152] cache / ken / sonnet #0  LOC=11 tok=67809 cost=$0.061661099999999996 time=8.9s correct=1
+  [151/152] cache / ken / sonnet #1  LOC=13 tok=89652 cost=$0.0665444 time=11.0s correct=1
+  [152/152] cache / ken / sonnet #3  LOC=11 tok=89370 cost=$0.06452240000000001 time=10.3s correct=1
+
+=== auth-token  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    18.0     79805  $0.0049    13.1
+
+=== auth-token  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    18.0     68384  $0.0652    10.8
+
+=== cache  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      0.0    15.0     80995  $0.0050    14.8
+
+=== cache  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    11.0     78526  $0.0630     9.5
+
+=== critic-email  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    33.0     87702  $0.0057    17.8
+
+=== critic-email  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    26.0     69298  $0.0732    15.9
+
+=== csv-sum  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    24.0    104438  $0.0055    16.1
+
+=== csv-sum  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    25.0     74950  $0.0719    13.9
+
+=== rate-limit  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    22.0    106429  $0.0059    17.8
+
+=== rate-limit  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    25.0     73656  $0.0658    11.1
+
+=== safe-path  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    13.5     91501  $0.0051    14.4
+
+=== safe-path  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    17.5     74116  $0.0695    12.3
+
+=== sql-user  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0     9.0     82970  $0.0041     8.3
+
+=== sql-user  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0     8.0     78426  $0.0627     9.8
+
+=== tmpl-be-archive  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    90.5    501394  $0.0181    55.0
+
+=== tmpl-be-archive  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    73.5    233564  $0.1724    35.6
+
+=== tmpl-be-bulkdelete  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    37.5    245802  $0.0107    28.2
+
+=== tmpl-be-bulkdelete  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    27.0    114852  $0.1174    20.7
+
+=== tmpl-be-count  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    19.5    217148  $0.0082    20.0
+
+=== tmpl-be-count  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    12.0    141509  $0.1077    17.1
+
+=== tmpl-be-csv  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    36.5    259174  $0.0102    26.9
+
+=== tmpl-be-csv  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    40.0    136260  $0.1197    21.3
+
+=== tmpl-be-duplicate  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    21.5    173156  $0.0084    19.1
+
+=== tmpl-be-duplicate  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    21.0    134968  $0.1084    16.0
+
+=== tmpl-be-search  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    27.5    201755  $0.0093    24.8
+
+=== tmpl-be-search  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    31.0    120370  $0.1109    18.4
+
+=== tmpl-fe-colorpicker  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    85.5    164202  $0.0088    27.2
+
+=== tmpl-fe-colorpicker  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    84.0    106823  $0.0932    17.1
+
+=== tmpl-fe-command  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   219.5    338404  $0.0174    57.5
+
+=== tmpl-fe-command  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   150.0    164793  $0.1566    29.4
+
+=== tmpl-fe-datepicker  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   172.5    224055  $0.0114    37.5
+
+=== tmpl-fe-datepicker  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   182.0    105454  $0.1198    25.2
+
+=== tmpl-fe-dropzone  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   175.5    142864  $0.0098    32.1
+
+=== tmpl-fe-dropzone  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   136.0    108228  $0.1014    20.0
+
+=== tmpl-fe-rating  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    94.0    134791  $0.0077    23.3
+
+=== tmpl-fe-rating  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    74.0     98346  $0.0853    14.3
+
+=== tmpl-fe-wizard  (haiku, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0   112.5    198669  $0.0120    39.7
+
+=== tmpl-fe-wizard  (sonnet, n=4) ===
+  arm               wrote%  correct     LOC   tot_tok    $/run  time_s
+  ken                  1.0      1.0    96.0    110510  $0.1030    18.6
+
+wrote /tmp/tmp.toIUmiwVSN/runs/20261122-202431/results.json + summary.json (152 cells)

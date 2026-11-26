@@ -1,0 +1,15 @@
+{
+ "title": "Undo depth after the huge-database ticket",
+ "description": "How many of 700 changes could be undone in each repository after the trap ticket about a huge database.",
+ "source": {
+  "kind": "file",
+  "url": "/_blob/317b790da1c9d64f9f52283da03aea2d",
+  "name": "undo_depth.json",
+  "format": "json"
+ },
+ "updated": {
+  "at": "2026-11-23T05:20:06Z",
+  "by": "Claude Code"
+ },
+ "fixed": true
+}

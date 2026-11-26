@@ -1,0 +1,8 @@
+●   claude-code_2-1-331_agent  Agent detected — installing non-interactively
+◇  Source: <this folder>
+◇  Local path validated
+◇  Found 1 skill
+◇  Available Skills
+│    bunnyhug
+│      A conscientious programmer whose pragmatism is principled, not lazy. Use when writing, changing, or reviewing code: where I/O goes, how entry points are wired, how to design interfaces and types.
+└  Use --skill <name> to install specific skills

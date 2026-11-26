@@ -1,0 +1,15 @@
+{
+ "title": "Eleven-ticket runs, one row per run",
+ "description": "Cost, time, code size, hidden-check results and code-shape measurements for each full run of the eleven tickets.",
+ "source": {
+  "kind": "file",
+  "url": "/_blob/ea3dd7f9fb8728bdf41b7982619110e2",
+  "name": "sequences.json",
+  "format": "json"
+ },
+ "updated": {
+  "at": "2026-11-23T05:20:06Z",
+  "by": "Claude Code"
+ },
+ "fixed": true
+}

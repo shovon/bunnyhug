@@ -1,0 +1,28 @@
+{
+ "id": "ui-20261122-202815/ken__opus__0",
+ "built_by": "ken",
+ "n": 0,
+ "ticket": "shorter-ids",
+ "maintainer": "haiku",
+ "cost": 0.02562048,
+ "seconds": 98.92040801048279,
+ "out_tokens": 17592,
+ "denials": 2,
+ "session_error": false,
+ "turns": 27,
+ "tokens_read": 643372,
+ "asked_failed": [],
+ "kept_failed": [],
+ "earlier_failed": [],
+ "tolerated": [],
+ "checks": [
+  50,
+  50
+ ],
+ "detail": [],
+ "src_added": 16,
+ "src_deleted": 3,
+ "src_touched": 1,
+ "test_added": 76,
+ "test_deleted": 0
+}

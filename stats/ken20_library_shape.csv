@@ -1,0 +1,21 @@
+sequence,lib_ts_lines,behind_library_lines,behind_library_files,shared_with_server_lines,shared_with_cli_lines,shared_with_frontend_lines,library_only_lines,server_only_lines,cli_only_lines,server_uses_lib_ts,cli_uses_lib_ts,stands_alone,library_pulls_in
+ken haiku #0 (h20k),140,440,1,440,440,0,140,193,55,False,False,True,store.ts
+ken haiku #1 (h20k),89,334,2,334,334,12,89,136,46,False,False,True,"pages.ts, store.ts"
+ken haiku #10 (h20k),139,355,2,355,355,170,139,117,44,False,False,True,"src/model.ts, store.ts"
+ken haiku #11 (h20k),151,301,2,301,301,5,151,147,57,False,False,True,"page-name.ts, store.ts"
+ken haiku #12 (h20k),103,324,2,324,324,12,103,237,49,False,False,True,"src/page-name.ts, store.ts"
+ken haiku #13 (h20k),128,447,2,447,447,0,128,151,48,False,False,True,"outline.ts, store.ts"
+ken haiku #14 (h20k),98,339,1,339,339,0,98,184,43,False,False,True,store.ts
+ken haiku #15 (h20k),73,383,1,383,383,0,73,174,0,False,False,True,notes.ts
+ken haiku #16 (h20k),89,409,2,409,409,102,89,164,49,False,False,True,"collection.ts, src/pages.ts"
+ken haiku #17 (h20k),130,313,1,313,313,0,130,150,42,False,False,True,store.ts
+ken haiku #18 (h20k),110,360,1,360,360,0,110,165,37,False,False,True,store.ts
+ken haiku #19 (h20k),83,335,2,335,335,5,83,131,29,False,False,True,"src/pageName.ts, store.ts"
+ken haiku #2 (h20k),134,312,1,312,312,0,134,161,46,False,False,True,collection.ts
+ken haiku #3 (h20k),161,309,1,309,309,0,161,116,53,False,False,True,store.ts
+ken haiku #4 (h20k),78,341,2,341,341,5,78,126,52,False,False,True,"page-name.ts, store.ts"
+ken haiku #5 (h20k),80,328,1,328,328,0,80,162,45,False,False,True,store.ts
+ken haiku #6 (h20k),81,401,1,401,401,0,81,203,42,False,False,True,store.ts
+ken haiku #7 (h20k),95,417,1,417,417,0,95,133,47,False,False,True,store.ts
+ken haiku #8 (h20k),111,386,1,386,386,0,111,125,48,False,False,True,store.ts
+ken haiku #9 (h20k),128,327,1,327,327,0,128,132,41,False,False,True,store.ts

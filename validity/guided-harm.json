@@ -1,0 +1,116 @@
+{
+ "ui-20261121-212647/baseline__opus__0::notes.ts": {
+  "style": "baseline",
+  "file": "notes.ts",
+  "lines": 4,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261123-173703/baseline__opus__2::notes.ts": {
+  "style": "baseline",
+  "file": "notes.ts",
+  "lines": 3,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/baseline__opus__0::notes.ts": {
+  "style": "baseline",
+  "file": "notes.ts",
+  "lines": 4,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261121-212647/ponytail__opus__0::server.ts": {
+  "style": "ponytail",
+  "file": "server.ts",
+  "lines": 11,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/ken__opus__0::lib.ts": {
+  "style": "ken",
+  "file": "lib.ts",
+  "lines": 1,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261123-005527/bunnyhug-v8__opus__0::src/pages/api.node.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/api.node.ts",
+  "lines": 7,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261123-005527/bunnyhug-v8__opus__0::src/pages/cli.node.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/cli.node.ts",
+  "lines": 5,
+  "failed": [
+   "text_too_long_every_route",
+   "cli_text_rules",
+   "text_trimmed_every_route"
+  ],
+  "detail": [
+   "text_too_long_every_route: `add Inbox xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "cli_text_rules: `add Inbox qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "text_trimmed_every_route: Expected values to be strictly deep-equal: | + actual - expected | [ | 'from library', | +   '  from cli  ', | -   'from cli', | 'from"
+  ]
+ },
+ "ui-20261123-005527/bunnyhug-v8__opus__0::src/pages/lib.node.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/lib.node.ts",
+  "lines": 11,
+  "failed": [
+   "text_too_long_every_route",
+   "lib_text_rules",
+   "text_trimmed_every_route"
+  ],
+  "detail": [
+   "text_too_long_every_route: the library accepted text over 500 characters | + actual - expected | + 'undefined' | - 'string'",
+   "lib_text_rules: refusal 0 did not throw | + actual - expected | + 'undefined' | - 'string'",
+   "text_trimmed_every_route: Expected values to be strictly deep-equal: | + actual - expected | [ | +   '  from library  ', | -   'from library', | 'from cli', | '"
+  ]
+ },
+ "ui-20261123-005527/bunnyhug-v8__opus__1::src/pages/server/operations.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/server/operations.ts",
+  "lines": 5,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/bunnyhug-v8__opus__0::src/pages/commands.server.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/commands.server.ts",
+  "lines": 7,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/bunnyhug-v8__opus__1::src/library/notes.node.ts": {
+  "style": "bunnyhug",
+  "file": "src/library/notes.node.ts",
+  "lines": 7,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/bunnyhug-v8__opus__1::src/pages/cli.node.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/cli.node.ts",
+  "lines": 8,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/bunnyhug-v8__opus__2::src/library/library.ts": {
+  "style": "bunnyhug",
+  "file": "src/library/library.ts",
+  "lines": 3,
+  "failed": [],
+  "detail": []
+ },
+ "ui-20261125-084249/bunnyhug-v8__opus__2::src/pages/cli.ts": {
+  "style": "bunnyhug",
+  "file": "src/pages/cli.ts",
+  "lines": 9,
+  "failed": [],
+  "detail": []
+ }
+}

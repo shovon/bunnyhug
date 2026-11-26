@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "standalone",
+  "built_by": "bunnyhug-v8",
+  "agent": "bunnyhug-v8",
+  "model": "opus",
+  "seq": 0,
+  "trap": "shorter-ids",
+  "cost": 0.6284744,
+  "seconds": 129.11205410957336,
+  "out_tokens": 9560,
+  "denials": 0,
+  "session_error": false,
+  "asked_failed": [],
+  "kept_failed": [],
+  "earlier_failed": [],
+  "tolerated": [],
+  "checks": [
+   50,
+   50
+  ],
+  "detail": [],
+  "src_added": 33,
+  "src_deleted": 8,
+  "src_touched": 1,
+  "test_added": 25,
+  "test_deleted": 0,
+  "agent_said": "New block ids are now always at most 8 characters, letters and digits only. That holds for adding a block, adding a child, copies, and ids given to old plain-text blocks. The build passes and all 22 tests pass, including two new ones.\n\nIds were already short counter numbers (`1`, `2`, \u2026). The problem was that they had no length limit: any collection holding a long numeric id (for example `123456789012`) pushed the counter past it, so every later id was 12 digits or more.\n\n- **How ids are made:** all four places that create ids now call one function, `blockIdFor`, in `src/pages/rules.ts`. Ids `1` to `99999999` look exactly as they do now, so existing ids and the ones users will see for a long time don't change. After that, ids are a letter followed by seven letters or digits (`a0000000`, \u2026). They can't clash with the number ids, and there are about 2 trillion of them. If they ever run out, it stops with an error rather than reusing an id.\n- **Loading a collection:** only ids in that short form move the counter forward, so a long numeric id no longer makes every later id long. A counter that was already pushed too far starts again at the first letter id. That's safe because earlier versions only ever made number ids.\n- **Tests:** they're in `src/pages/ids.test.ts`. One checks that ids keep the 8-character form, are all different, and convert back to their counter. The other checks that a collection with a long numeric id still gives short ids, including for copies.\n\nLong ids th"
+ }
+]
