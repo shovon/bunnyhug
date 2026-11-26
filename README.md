@@ -12,24 +12,36 @@ The whole skill is one file: [`skills/bunnyhug/SKILL.md`](skills/bunnyhug/SKILL.
 npx skills add shovon/bunnyhug        # later: npx skills update
 ```
 
-That copies the skill into your project where Claude Code and other agents look for skills. To do it by hand, copy
-`skills/bunnyhug/SKILL.md` to `.claude/skills/bunnyhug/SKILL.md` in a project, or under `~/.claude/skills/` for
-every project.
+Run it in your project. It asks which agents you use and copies the skill to where each one looks:
+
+| Agent | Where the skill goes | By hand |
+|---|---|---|
+| Claude Code | `.claude/skills/bunnyhug/` | copy `SKILL.md` there, or under `~/.claude/skills/bunnyhug/` for every project |
+| GitHub Copilot in VS Code | `.agents/skills/bunnyhug/` | copy `SKILL.md` to `.github/skills/bunnyhug/`, or under `~/.copilot/skills/bunnyhug/` for every project |
+
+Add `-a claude-code` or `-a github-copilot` to skip the question. Commit the folder and everyone on the project
+has the skill.
+
+On Copilot, check it took: type `/` in the chat box and `bunnyhug` should be in the list. If it is not, copy the
+file to `.github/skills/bunnyhug/SKILL.md`, the folder VS Code's documentation names for Copilot.
 
 ## Getting it to load
 
 An installed skill is offered to the agent by name and description, and the agent decides whether to read the
-rest. Given an ordinary coding task with no mention of the skill, Opus loaded it both times it was tried and
-Haiku once in two. So on a small model it can sit installed and unused.
+rest. In Claude Code, given an ordinary coding task with no mention of the skill, Opus loaded it both times it was
+tried and Haiku once in two. So it can sit installed and unused, more so on a small model.
 
-To make it certain, start the session with `/bunnyhug`, or import it from your project's `CLAUDE.md` so it is part
+To make it certain, either start the chat with `/bunnyhug` (Claude Code and Copilot both), or make its text part
 of every session:
 
-```md
-@.claude/skills/bunnyhug/SKILL.md
-```
+- **Claude Code:** add the line `@.claude/skills/bunnyhug/SKILL.md` to the project's `CLAUDE.md`.
+- **Copilot:** paste the text of `SKILL.md`, without the header between the `---` lines, into
+  `.github/copilot-instructions.md`.
 
-The second is how it was benchmarked: the skill's text was in every session from the start.
+The second way is how it was benchmarked: the skill's text was in every session from the start.
+
+Everything measured below was measured in Claude Code with Claude models. Under Copilot the install was checked
+and nothing else: not whether Copilot picks the skill up by itself, and not what it does with other models.
 
 ## What to expect
 
