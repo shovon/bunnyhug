@@ -2,10 +2,19 @@
 
 For a Claude Code session that resumes here. The guide for people is `README.md`.
 
+## Two tiers (2026-11-26, at the author's request)
+
+The repository root is the skill: `README.md` (what it is, how to install it, what to expect) and
+`skills/bunnyhug/SKILL.md`. Everything else is in `benchmark/`, moved there whole, and every path in this note
+and in `benchmark/README.md` is relative to `benchmark/`. `install-check*` came along as
+`benchmark/install-check*`; `skills/README.md` was deleted (the root README replaces it). Do not put a
+`CLAUDE.md` or `AGENTS.md` at the root: `validity/quiz.py` treats one in any parent folder as a leak.
+It is a git repository now, with `origin` at `shovon/bunnyhug` (public, no licence file).
+
 ## Resume the same conversation
 
 ```sh
-cd ~/bunnyhug-benchmark
+cd ~/bunnyhug-benchmark/benchmark
 claude --resume 9db5b61e-3788-4e3b-80a6-b97053f69c6b
 ```
 
@@ -87,7 +96,7 @@ Done:
   predictions section is headed "Predictions written beforehand" (they were Claude's, not the author's).
   The dashboard artifact (EEoFsP4...) has not been republished and still says v8.
 
-- The skill is installable (2026-11-26). `skills/bunnyhug/SKILL.md` is the tested text with a `name` and
+- The skill is installable (2026-11-26). `../skills/bunnyhug/SKILL.md` is the tested text with a `name` and
   `description` header (the first version's); `contenders/bunnyhug-v8/SKILL.md` has the same header and stays as
   the benchmark's frozen copy (the runner strips a header, and the text it gives the agent was checked to be
   unchanged). Tested with `npx skills` 1.9.0, telemetry off: pointed at this folder it lists exactly one skill,
@@ -98,8 +107,8 @@ Done:
 
 - Receipts for a sceptic (2026-11-26, the author asked whether someone inspecting the skill's repository finds
   the evidence). The README has a section "If you doubt it" that maps each kind of doubt to a file, with links;
-  `skills/README.md` points to it. `skills/install-check.sh` (15 cents) re-does the install-and-load test and keeps
-  each session's record in `skills/install-check/`, with the first record cut down and names and paths removed,
+  `skills/README.md` pointed to it (since deleted). `install-check.sh` (15 cents) re-does the install-and-load test and keeps
+  each session's record in `install-check/`, with the first record cut down and names and paths removed,
   because the raw one lists the machine's own skills and plugins. On its kept run Opus loaded the skill and
   Haiku did not; earlier the same day both had. So: Opus 2 of 2, Haiku 1 of 2. The README says that.
 
@@ -107,7 +116,6 @@ Not started (also in the README under "What is not done yet"):
 
 - A run manifest, so the statistics scripts stop naming the November run folders.
 - A script that makes `validity/repos.json`.
-- Whether to make this a git repository and where the saved runs should live. It is not one yet.
 
 ## The blog post
 

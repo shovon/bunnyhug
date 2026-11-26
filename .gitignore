@@ -1,18 +1,1 @@
-# The saved workspaces as ordinary repositories: a local copy of seqbench-runs/histories.bundle, put back by
-# `python3 seqbench/histories.py restore` and removed by `clear`. The bundle and the logs beside it are tracked.
-seqbench-runs/*/*/ws/
-
-# Packages: install with `npm ci` in seqbench/ and seqbench/ui_seed/.
-node_modules/
-
-# The judges' prompts as sent (20 MB): made again by validity/judge_many.py from the saved builds.
-validity/judge/prompts/
-
-# Scratch
-__pycache__/
-*.pyc
 .DS_Store
-validity/*.log
-validity/*.done
-validity/report/preview.html
-preview/
